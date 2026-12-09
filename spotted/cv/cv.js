@@ -22,7 +22,7 @@
   /* шапка: имя и фраза, контакты */
   h.push('<header class="hero">');
   h.push('<h1 class="name">' + esc(String(me.name || C.name).toLowerCase()) + '</h1>');
-  h.push('<div class="side"><p class="pitch">' + tx(C.pitch) + '</p>');
+  h.push('<div class="side">' + (C.photo ? '<img class="photo" src="' + esc(C.photo) + '" alt="' + esc(me.name || C.name) + '" width="480" height="480">' : '') + '<p class="pitch">' + tx(C.pitch) + '</p>');
   h.push('<div class="contacts">' +
     '<a class="pill main keep" href="' + esc(C.contacts.telegram) + '">telegram ↗</a>' +
     '<a class="pill keep" href="mailto:' + esc(C.contacts.email) + '">' + esc(C.contacts.email) + '</a>' +
@@ -49,6 +49,9 @@
     h.push('</div>');
   });
   h.push('</section>');
+
+  /* обо мне */
+  if (C.about) h.push('<section class="row about"><div class="lbl">' + esc(UI("обо мне")) + '</div><div class="body"><p>' + tx(C.about) + '</p></div></section>');
 
   /* опыт */
   h.push('<section class="row"><div class="lbl">' + esc(UI("опыт")) + '</div><div class="body">');
