@@ -1,7 +1,7 @@
 /* Настройки сайта. Этот файл переписывает пульт viaspinosa.art/panel — руками его править не нужно. */
 window.SITE = {
   "version": 1,
-  "updated": "2026-11-18T05:57:29.655Z",
+  "updated": "2026-12-09T18:58:54.624Z",
   "status": {
     "n": {
       "on": true,
@@ -72,11 +72,6 @@ window.SITE = {
       "channel": "https://t.me/strangejell_stuff"
     }
   },
-  "phrases": [
-    "[фраза 1]",
-    "[фраза 2]",
-    "[фраза 3]"
-  ],
   "panel": {
     "endpoint": "https://script.google.com/macros/s/AKfycbwn4LDeT_qIsh8gDlt0MysYa0uy2z4BK2Kioiagf9HL-kIXN62LIuBaFjHJ52J_dDeV/exec"
   }
