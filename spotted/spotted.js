@@ -58,7 +58,7 @@
     var p = P[i], nx = P[(i + 1) % P.length];
     document.title = String(V.pick(p.title)).replace(/[\[\]]/g, "") + " · " + (me.name || "Сергей Потапов") + " · viaspinosa.art";
     var g = [draft, top(p.cat)];
-    g.push('<div class="ptitle"><a class="back" href="/spotted/#' + p.cat + '">← ' + esc(UI("все проекты")) + '</a><h1>' + tx(p.title) + '</h1>' +
+    g.push('<div class="ptitle"><a class="back" href="/spotted/#' + p.cat + '">← ' + esc(UI("все проекты")) + '</a><h1>' + V.title(p.title) + '</h1>' +
       (p.concept ? '<span class="tag concept">' + esc(UI("концепт, не внедрён")) + '</span>' : '') +
       (p.demo && /^\/spotted\/demo\//.test(p.demo) ? '<div class="pills" style="margin-top:22px"><a class="pill main" href="' + esc(p.demo) + '">' + esc(UI("демо")) + ' →</a></div>' : '') + '</div>');
     g.push('<div class="pmeta"><div>' + esc(UI("Год")) + '<b>' + tx(p.year || "[год]") + '</b></div><div>' + esc(UI("Где")) + '<b>' + tx(p.where || "[где]") + '</b></div>' +

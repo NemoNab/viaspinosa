@@ -111,7 +111,7 @@
     var w = W[i], nx = W[(i + 1) % W.length], x = kx(w.kind) || {}, kn = K.indexOf(x) + 1;
     document.title = V.pick(w.title).replace(/[\[\]]/g, "") + " · " + (me.name || "Лиза Конышева") + " · viaspinosa.art";
     var g = [draft, top(x.k)];
-    g.push('<div class="ptitle"><a class="back" href="' + BASE + (kn ? '#k' + kn : '') + '">← ' + esc(UI("все работы")) + '</a><h1>' + tx(w.title) + '</h1></div>');
+    g.push('<div class="ptitle"><a class="back" href="' + BASE + (kn ? '#k' + kn : '') + '">← ' + esc(UI("все работы")) + '</a><h1>' + V.title(w.title) + '</h1></div>');
     g.push('<div class="pmeta"><div>' + esc(UI("Год")) + '<b>' + tx(w.year || "[год]") + '</b></div><div>' + esc(UI("Роль")) + '<b>' + tx(w.role || "[роль]") + '</b></div>' +
       '<div>' + esc(UI("Для кого")) + '<b>' + tx(w.client || "[для кого]") + '</b></div><div>' + esc(UI("Направление")) + '<b>' + esc(kl(w.kind)) + '</b></div></div>');
     g.push('<div class="pbody"><div class="theses"><div><div class="n">01</div><h3>' + esc(UI("о работе")) + '</h3><p>' + tx(w.text || w.line || "[текст]") + '</p>' +

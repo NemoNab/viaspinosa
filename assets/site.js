@@ -33,6 +33,8 @@
       return /^(PR|Д|А|Т|Ш|И|О|С|К|Л|A|I|T|D|S|C|P)$/.test(x) ? m : '<span class="ph-t">' + x + '</span>';
     });
   }
+  /* заголовок без переносов внутри слов: слова через дефис не рвутся */
+  function title(v) { return tx(v).replace(/([^\s<>]+-[^\s<>]+)(?![^<]*>)/g, '<span class="nw">$1</span>'); }
   function safe(u) { return typeof u === "string" && /^(https?:|mailto:|tg:)/i.test(u); }
   function setLang(l) {
     try { localStorage.setItem("lang", l); sessionStorage.setItem("skipIntro", "1"); } catch (e) {}
@@ -142,5 +144,5 @@
       img.src = cv.getAttribute("data-photo");
     });
   }
-  window.V = { lang: lang, pick: pick, nb: nb, esc: esc, tx: tx, safe: safe, setLang: setLang, langSwitch: langSwitch, UI: UI, person: person, status: status, img: img, typo: typo, gava: gava };
+  window.V = { lang: lang, pick: pick, nb: nb, esc: esc, tx: tx, safe: safe, setLang: setLang, langSwitch: langSwitch, UI: UI, person: person, status: status, img: img, typo: typo, gava: gava, title: title };
 })();
