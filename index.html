@@ -51,12 +51,11 @@ if (!window.PALETTES.length) window.PALETTES = [{ name: "ночь", by: "n", bg:
     r.setProperty(prefix + "ink", l ? "#1c1a16" : "#e9e6df");
     r.setProperty(prefix + "mute", l ? "#6f6a5f" : "#8b8880");
     r.setProperty(prefix + "line", l ? "rgba(28,26,22,.14)" : "rgba(233,230,223,.12)");
-    // зерно: как было изначально, на «средних» палитрах вдвое тише (значение grain у палитры)
-    r.setProperty(prefix + "g-img", "url(/assets/grain.png)");
-    r.setProperty(prefix + "g-a", String(pal.grain));
   }
   window.PAL = { intro: intro, n: pick("n"), l: pick("l") };
-  set("--", intro); r.setProperty("--g-img0", r.getPropertyValue("--g-img")); r.setProperty("--g-a0", r.getPropertyValue("--g-a")); set("--n-", window.PAL.n); set("--l-", window.PAL.l);
+  set("--", intro); set("--n-", window.PAL.n); set("--l-", window.PAL.l);
+  /* зерно — только на первом экране; сила задаётся у палитры (grain) */
+  r.setProperty("--g-img", "url(/assets/grain.png)"); r.setProperty("--g-a", String(intro.grain == null ? .3 : intro.grain));
   var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", intro.bg);
 })();
 </script>
@@ -76,7 +75,6 @@ if (!window.PALETTES.length) window.PALETTES = [{ name: "ночь", by: "n", bg:
   a { color: inherit; }
 
   /* ---------- первый экран ---------- */
-  #intro { --g-img: var(--g-img0); --g-a: var(--g-a0); }
   #intro { position: fixed; inset: 0; z-index: 10; background: var(--bg); color: var(--ink); cursor: pointer;
            transition: opacity .7s ease, visibility 0s linear .7s; }
   #intro.out { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -93,10 +91,8 @@ if (!window.PALETTES.length) window.PALETTES = [{ name: "ночь", by: "n", bg:
 
   /* ---------- развилка ---------- */
   #home { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; min-height: 100svh; }
-  .half { --g-img: var(--n-g-img); --g-a: var(--n-g-a); }
-  .half.l { --g-img: var(--l-g-img); --g-a: var(--l-g-a); }
   .half { --b: var(--n-bg); --f: var(--n-fg); --i: var(--n-ink); --m: var(--n-mute); --ln: var(--n-line);
-          background: var(--b); color: var(--i); display: flex; flex-direction: column; padding: 20px 20px 24px; }
+          background: var(--b); color: var(--i); display: flex; flex-direction: column; padding: 20px 20px 24px; position: relative; overflow: hidden; }
   .half.l { --b: var(--l-bg); --f: var(--l-fg); --i: var(--l-ink); --m: var(--l-mute); --ln: var(--l-line); }
   .bar { display: flex; justify-content: space-between; gap: 16px; font: 400 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--m); }
   .bar a, .bar button { color: var(--m); text-decoration: none; background: none; border: 0; padding: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
@@ -109,7 +105,6 @@ if (!window.PALETTES.length) window.PALETTES = [{ name: "ночь", by: "n", bg:
   .bar .phrase { text-transform: none; letter-spacing: 0; color: var(--i); max-width: 560px; }
   .bar .next-phrase { margin-right: 6px; }
   .bar .lng { margin-left: auto; }                    /* язык — в правом верхнем углу */
-  .only-m { display: none; }
   .who { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 56px 0 48px; max-width: 560px; }
   .head { display: flex; flex-direction: column; gap: 20px; }
   .ava { width: 168px; height: 168px; border-radius: 50%; display: block; }
@@ -159,7 +154,6 @@ if (!window.PALETTES.length) window.PALETTES = [{ name: "ночь", by: "n", bg:
     .tags { display: none; }
     .half.n .bar.bottom { display: none; }
     .half.l .bar.bottom { justify-content: flex-end; }
-    .only-m { display: inline; }
     .links a, .links span { padding: 8px 12px; }
   }
   @media (max-width: 760px) and (max-height: 700px) {
@@ -171,7 +165,7 @@ if (!window.PALETTES.length) window.PALETTES = [{ name: "ночь", by: "n", bg:
 <body class="intro-on">
 
 <main id="home" aria-label="Портфолио">
-  <section class="half n grain-surface" aria-labelledby="n-name">
+  <section class="half n" aria-labelledby="n-name">
     <div class="bar top"><span class="status" data-k="status.n">● беру проекты</span></div>
     <div class="who">
       <div class="head">
@@ -185,7 +179,7 @@ if (!window.PALETTES.length) window.PALETTES = [{ name: "ночь", by: "n", bg:
     </div>
     <div class="bar bottom"><span class="phrase" hidden><button type="button" class="next-phrase" title="Другая фраза" aria-label="Другая фраза">↻</button> <span data-phrase></span></span></div>
   </section>
-  <section class="half l grain-surface" aria-labelledby="l-name">
+  <section class="half l" aria-labelledby="l-name">
     <div class="bar top"><span class="status" data-k="status.l" hidden></span><span class="lng" data-lang-slot>RU</span></div>
     <div class="who">
       <div class="head">

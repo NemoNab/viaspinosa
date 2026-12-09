@@ -7,28 +7,14 @@ window.SCHEMAS = (function () {
       { key: "ratio", label: "пропорция", type: "text", ph: "3:2" },
       { key: "cap", label: "подпись", type: "t2", wide: true }
     ] };
-  var CASE = [
-    { key: "title", label: "название", type: "t2" }, { key: "years", label: "годы", type: "text" },
-    { key: "task", label: "задача", type: "t2a" }, { key: "did", label: "что сделал", type: "t2a" }, { key: "result", label: "результат", type: "t2a" },
-    { key: "mine", label: "моё", type: "t2" }, { key: "others", label: "не моё", type: "t2" }
-  ];
-  var VERSION = [
-    { key: "label", label: "название версии", type: "t2" },
-    { key: "pitch", label: "фраза в шапке", type: "t2a", hint: "до 140 знаков" },
-    { key: "facts", label: "три факта", type: "list", addLabel: "факт", blank: { n: "", t: "" }, title: function (f) { return (f.n || "?") + " — " + window.ED.plain(f.t).slice(0, 50); },
-      fields: [{ key: "n", label: "цифра", type: "text" }, { key: "t", label: "подпись", type: "t2" }] },
-    { key: "cases", label: "кейсы", type: "list", addLabel: "кейс", blank: { title: "", years: "", task: "", did: "", result: "" }, title: function (c) { return window.ED.plain(c.title) || "без названия"; }, fields: CASE },
-    { key: "skills", label: "навыки, три колонки", type: "list", addLabel: "колонка", blank: { h: "", items: [] }, title: function (g) { return window.ED.plain(g.h) || "колонка"; },
-      fields: [{ key: "h", label: "заголовок колонки", type: "t2" }, { key: "items", label: "пункты", type: "lines", hint: "в конце пункта можно добавить |учу" }] }
-  ];
   return {
     projects: { key: "list", type: "list", label: "проекты", addLabel: "проект", blank: { id: "", cat: "pr", title: "", year: "", tags: "", line: "" },
-      title: function (p) { return (window.ED.plain(p.title) || "без названия") + "  ·  " + ({ d: "дизайн", pr: "PR", a: "автоматизация" }[p.cat] || "") + (p.id ? "  ·  /" + p.id : ""); },
+      title: function (p) { return (window.ED.plain(p.title) || "без названия") + "  ·  " + ({ d: "креатив", pr: "люди", a: "структура" }[p.cat] || "") + (p.id ? "  ·  /" + p.id : ""); },
       fields: [
         { key: "id", label: "адрес (латиница, цифры, дефис)", type: "text", ph: "veranda" },
-        { key: "cat", label: "колонка", type: "sel", opts: [["d", "Дизайн"], ["pr", "PR и проекты"], ["a", "Автоматизация"]] },
+        { key: "cat", label: "колонка", type: "sel", opts: [["a", "Структура"], ["d", "Креатив"], ["pr", "Люди"]] },
         { key: "title", label: "название", type: "t2" }, { key: "year", label: "год", type: "text" },
-        { key: "tags", label: "метки", type: "text", ph: "[PR] [А]" }, { key: "concept", label: "концепт, не внедрён", type: "bool" },
+        { key: "tags", label: "метки", type: "text", ph: "[Л] [С]" }, { key: "concept", label: "концепт, не внедрён", type: "bool" },
         { key: "line", label: "подпись в карточке", type: "t2", wide: true, hint: "до 100 знаков" },
         { key: "where", label: "где", type: "t2" }, { key: "role", label: "роль", type: "t2" },
         { key: "task", label: "задача", type: "t2a" }, { key: "did", label: "что я сделал", type: "t2a" }, { key: "result", label: "результат", type: "t2a" },

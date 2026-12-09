@@ -7,13 +7,11 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/grain.css">
 <script src="/config.js"></script>
 <style>
-  :root { --mono: "JetBrains Mono", ui-monospace, monospace; --sans: "Onest", system-ui, sans-serif; --bg: #00030a; --f: #f2f0ea; --m: #8b8880; --ln: #2c3039; --g-img: url(/assets/grain.png); --g-a: .3; }
+  :root { --mono: "JetBrains Mono", ui-monospace, monospace; --sans: "Onest", system-ui, sans-serif; --bg: #00030a; --f: #f2f0ea; --m: #8b8880; --ln: #2c3039; }
   html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--f); font: 16px/1.5 var(--sans); }
   .nf { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; box-sizing: border-box; position: relative; z-index: 1; }
-  .gr { position: fixed; inset: 0; pointer-events: none; background: var(--g-img); opacity: var(--g-a); z-index: 2; }
   .k { font: 400 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--m); }
   h1 { margin: 0; font: 500 clamp(72px, 16vw, 260px)/.85 var(--mono); letter-spacing: -.06em; color: var(--a); }
   p { max-width: 30em; color: var(--m); }
@@ -45,7 +43,6 @@
 </script>
 </head>
 <body>
-<div class="gr" aria-hidden="true"></div>
 <div class="nf" id="nf">
   <span class="k">viaspinosa.art</span>
   <canvas id="sun" aria-hidden="true"></canvas>
@@ -61,7 +58,6 @@
   var r = document.documentElement.style;
   r.setProperty("--bg", pal.bg); r.setProperty("--a", pal.fg); r.setProperty("--f", light ? "#1c1a16" : "#e9e6df");
   r.setProperty("--m", light ? "#6f6a5f" : "#8b8880"); r.setProperty("--ln", light ? "rgba(28,26,22,.2)" : "rgba(233,230,223,.18)");
-  r.setProperty("--g-a", String(pal.grain == null ? .3 : pal.grain));
   window.__pal = pal;
 })();
 </script>
@@ -87,7 +83,7 @@ try { if ((new URLSearchParams(location.search).get("lang") || localStorage.getI
     if (!found) return;
     window.__routed = true; if (window.SUN) window.SUN.pause(); document.documentElement.removeAttribute("style");
     cfg.css.forEach(function (href) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.appendChild(l); });
-    document.body.innerHTML = '<div class="gfix grain-surface" aria-hidden="true"></div><main id="app"></main>';
+    document.body.innerHTML = '<main id="app"></main>';
     document.body.setAttribute("data-page", cfg.page); document.body.setAttribute("data-id", R.id);
     return load(cfg.js).then(function () { return load("/assets/links.js"); });
   }).catch(function () {});

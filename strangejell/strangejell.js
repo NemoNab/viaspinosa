@@ -14,7 +14,7 @@
   r.setProperty("--bg", pal.bg); r.setProperty("--f", pal.fg); r.setProperty("--i", ink);
   r.setProperty("--t", mix(ink, 82)); r.setProperty("--m", mix(ink, 52)); r.setProperty("--dim", mix(ink, 38));
   r.setProperty("--ln", mix(ink, 12, "transparent")); r.setProperty("--ln2", mix(ink, 24, "transparent"));
-  r.setProperty("--ph", mix(pal.fg, 9, "transparent")); r.setProperty("--g-a", pal.grain == null ? .2 : pal.grain);
+  r.setProperty("--ph", mix(pal.fg, 9, "transparent"));
 
   /* направления: [А] анимация, [И] иллюстрация, [О] объекты */
   var K = L.kinds || [];

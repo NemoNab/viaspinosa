@@ -44,14 +44,12 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/grain.css">
 <style>
 ${fonts}
 </style>
 ${[].concat(css).map((c) => `<link rel="stylesheet" href="${c}">`).join("\n")}
 </head>
 <body ${body}>
-<div class="gfix grain-surface" aria-hidden="true"></div>
 <main id="app"></main>
 <noscript><p style="padding:24px">Для этой страницы нужен JavaScript. Написать: <a href="https://t.me/nemonab">t.me/nemonab</a></p></noscript>
 <script src="/config.js"></script>

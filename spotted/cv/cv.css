@@ -1,19 +1,9 @@
-@font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url(/assets/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-2199; }
-@font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url(/assets/fonts/jetbrains-mono-cyrillic-400-normal.woff2) format("woff2"); unicode-range: U+0400-045F; }
-@font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url(/assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2190-2199; }
-@font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url(/assets/fonts/jetbrains-mono-cyrillic-500-normal.woff2) format("woff2"); unicode-range: U+0400-045F; }
-@font-face { font-family: "Onest"; font-weight: 400; src: url(/assets/fonts/onest-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
-@font-face { font-family: "Onest"; font-weight: 400; src: url(/assets/fonts/onest-cyrillic-400-normal.woff2) format("woff2"); unicode-range: U+0400-045F; }
-@font-face { font-family: "Onest"; font-weight: 500; src: url(/assets/fonts/onest-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
-@font-face { font-family: "Onest"; font-weight: 500; src: url(/assets/fonts/onest-cyrillic-500-normal.woff2) format("woff2"); unicode-range: U+0400-045F; }
 
 :root { --mono: "JetBrains Mono", ui-monospace, monospace; --sans: "Onest", system-ui, sans-serif;
-        --bg: #00030a; --f: #f2f0ea; --i: #e9e6df; --m: #8b8880; --ln: rgba(233,230,223,.12);
-        --g-img: url(/assets/grain.png); --g-a: .3; --pad: 28px; }
+        --bg: #00030a; --f: #f2f0ea; --i: #e9e6df; --m: #8b8880; --ln: rgba(233,230,223,.12); --pad: 28px; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--i); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-.gfix.grain-surface { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
 .mono, .bar, .lbl, .k { font: 400 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
 
@@ -101,7 +91,7 @@ button.pill:hover { border-color: var(--f); color: var(--f); }
 @media print {
   :root { --bg: #fff; --f: #111; --i: #222; --m: #777; --ln: #ddd; --pad: 0px; }
   html, body { background: #fff; font-size: 9.4pt; }
-  .gfix, .draft, .contacts .pill:not(.keep), .end, button, .lang, .more { display: none !important; }
+  .draft, .contacts .pill:not(.keep), .end, button, .lang, .more { display: none !important; }
   .wrap { max-width: none; padding: 0; }
   .bar { padding: 0 0 3mm; }
   .hero { padding: 1mm 0 4mm; }
