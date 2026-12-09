@@ -82,7 +82,7 @@ const SP = load("spotted/projects.js").PROJECTS || [];
 checkIds(SP, "spotted/projects.js");
 const spScripts = ["/spotted/projects.js", "/spotted/spotted.js"];
 write("spotted/index.html", page({
-  title: "Сергей Потапов · viaspinosa.art", desc: "Пиар, картинки и маленькие системы: проекты Сергея Потапова.",
+  title: "Сергей Потапов · viaspinosa.art", desc: "Структурирую творческий процесс и привношу креатив в технические задачи: проекты Сергея Потапова.",
   url: "/spotted/", css: "/spotted/spotted.css", scripts: spScripts, body: 'data-page="home"' }));
 for (const p of SP) {
   write(`spotted/${p.id}/index.html`, page({
