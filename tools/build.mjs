@@ -96,13 +96,11 @@ write("spotted/p/index.html", `<!DOCTYPE html>
 </head><body><a href="/spotted/">/spotted/</a></body></html>
 `);
 
-/* CV Сергея */
-for (const [v, label] of [["auto", "операционка и автоматизация"], ["pr", "пиар и проекты"]]) {
-  write(`spotted/cv/${v}/index.html`, page({
-    title: `Сергей Потапов — CV, ${label} · viaspinosa.art`, desc: `CV Сергея Потапова: ${label}.`,
-    url: `/spotted/cv/${v}/`, css: "/spotted/cv/cv.css", scripts: ["/spotted/cv/data.js", "/spotted/cv/cv.js"], body: `data-version="${v}"` }).replace('<main id="app"></main>', '<main id="cv"></main>'));
-}
-write("spotted/cv/index.html", redirect("/spotted/cv/auto/"));
+/* CV Сергея: одна страница; старые /cv/auto и /cv/pr ведут на неё */
+write("spotted/cv/index.html", page({
+  title: "Сергей Потапов — CV · viaspinosa.art", desc: "CV Сергея Потапова: структура, креатив, люди.",
+  url: "/spotted/cv/", css: "/spotted/cv/cv.css", scripts: ["/spotted/cv/data.js", "/spotted/cv/cv.js"] }).replace('<main id="app"></main>', '<main id="cv"></main>'));
+for (const v of ["auto", "pr"]) write(`spotted/cv/${v}/index.html`, redirect("/spotted/cv/"));
 
 /* ---------- раздел Лизы ---------- */
 const LZ = load("strangejell/data.js").LIZA || {};

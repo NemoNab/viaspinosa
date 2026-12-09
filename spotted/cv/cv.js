@@ -1,23 +1,21 @@
-/* Собирает страницу CV из window.CV. Версия задаётся атрибутом data-version на <body>. */
+/* Собирает страницу CV из window.CV: одна версия, «мост между двумя мирами». */
 (function () {
   var C = window.CV, root = document.getElementById("cv");
   if (!C || !root) return;
-  var key = document.body.getAttribute("data-version") || "auto";
-  var V = C.versions[key];
+  var V = C;
   var H = window.V, esc = H.esc, UI = H.UI;
   var tx = H.tx;
   function isPh(s) { return /^\s*\[.*\]\s*$/.test(s || ""); }
 
   /* статус общий для всего сайта: берётся из пульта (config.js), как на развилке */
   var S = window.SITE || {}, stText = H.status(S, "n"), me = H.person(S, "n");
-  var ORDER = ["auto", "pr"];   /* порядок в переключателе постоянный, активная версия подсвечена */
-  var href = { auto: "/spotted/cv/auto/", pr: "/spotted/cv/pr/" };
+  var TAG = { a: ["[С]", "[S]"], d: ["[К]", "[C]"], pr: ["[Л]", "[P]"] }, en = H.lang === "en";
   var h = [];
 
   if (C.draft) h.push('<div class="draft">' + esc(UI("черновик · тексты в работе")) + '</div>');
   h.push('<div class="wrap">');
   h.push('<div class="bar"><a href="/spotted/">← ' + esc(UI("раздел")) + '</a>' +
-    '<span class="hide-m vswitch">cv: ' + ORDER.map(function (k) { return '<a' + (k === key ? ' class="on" aria-current="page"' : '') + ' href="' + href[k] + '">' + esc(UI(H.pick(C.versions[k].label))) + '</a>'; }).join(" · ") + '</span>' +
+    '<span class="hide-m vswitch">' + esc(en ? "structure · creative · people" : "структура · креатив · люди") + '</span>' +
     '<span class="st">' + (stText ? '● ' + tx(stText) + ' · ' : '') + H.langSwitch() + '</span></div>');
 
   /* шапка */
@@ -30,16 +28,13 @@
     '<button class="pill" type="button" id="pdf">' + esc(UI("скачать pdf ↓")) + '</button>' +
     '<span class="pill dim keep">' + tx(me.city || C.contacts.city) + '</span></div></header>');
 
-  /* кейсы */
+  /* кейсы: по одному на направление, подробности — на странице проекта */
   h.push('<section class="row"><div class="lbl">' + esc(UI("кейсы")) + '</div><div class="body">');
-  V.cases.forEach(function (c, i) {
-    h.push('<article class="case"><div class="no">' + String(i + 1).padStart(2, "0") + '</div><div>');
-    h.push('<h3>' + tx(c.title) + '</h3><div class="tri">');
-    [[UI("задача"), c.task], [UI("что сделал"), c.did], [UI("результат"), c.result]].forEach(function (p) {
-      h.push('<div><div class="k">' + p[0] + '</div><p>' + tx(p[1]) + '</p></div>');
-    });
-    h.push('</div>');
-    if (c.mine || c.others) h.push('<div class="who">' + (c.mine ? esc(UI("моё")) + ': <i>' + tx(c.mine) + '</i>' : '') + (c.mine && c.others ? ' · ' : '') + (c.others ? esc(UI("не моё")) + ': <i>' + tx(c.others) + '</i>' : '') + '</div>');
+  V.cases.forEach(function (c) {
+    var t = TAG[c.cat] || ["", ""];
+    h.push('<article class="case"><div class="no">' + esc(en ? t[1] : t[0]) + '</div><div>');
+    h.push('<h3>' + tx(c.title) + (c.years ? ' <span class="yr">' + esc(c.years) + '</span>' : '') + '</h3>');
+    h.push('<p class="line">' + tx(c.line) + (c.id ? ' <a class="more" href="/spotted/' + esc(c.id) + '/">' + esc(UI("подробнее")) + ' →</a>' : '') + '</p>');
     h.push('</div></article>');
   });
   h.push('</div></section>');

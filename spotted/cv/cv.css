@@ -128,3 +128,11 @@ button.pill:hover { border-color: var(--f); color: var(--f); }
 
 .lang a { color: var(--m); } .lang a:hover { color: var(--f); } .lang b { font-weight: 400; color: var(--f); }
 @media print { .lang { display: none; } }
+
+/* кейс одной строкой */
+.case h3 .yr { font-size: 13px; letter-spacing: 0; color: var(--m); margin-left: 6px; }
+.case h3 { margin-bottom: 8px; }
+.case .line { margin: 0; font-size: 16px; line-height: 1.5; max-width: 62ch; }
+.case .more { font: 400 13px/1 var(--mono); color: var(--m); white-space: nowrap; }
+.case .more:hover { color: var(--f); }
+@media print { .case .line { font-size: 9pt; line-height: 1.35; } .case .more { display: none; } .case h3 .yr { font-size: 8pt; } }
