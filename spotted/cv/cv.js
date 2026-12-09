@@ -21,8 +21,9 @@
 
   /* шапка: имя и фраза, контакты */
   h.push('<header class="hero">');
-  h.push('<h1 class="name">' + esc(String(me.name || C.name).toLowerCase()) + '</h1>');
-  h.push('<div class="side">' + (C.photo ? '<canvas class="photo gava" data-print data-photo="' + esc(C.photo) + '" width="336" height="336" role="img" aria-label="' + esc(me.name || C.name) + '"></canvas>' : '') + '<p class="pitch">' + tx(C.pitch) + '</p>');
+  h.push('<div class="lead">' + (C.photo ? '<canvas class="photo gava" data-print data-photo="' + esc(C.photo) + '" width="336" height="336" role="img" aria-label="' + esc(me.name || C.name) + '"></canvas>' : ''));
+  h.push('<h1 class="name">' + esc(String(me.name || C.name).toLowerCase()) + '</h1></div>');
+  h.push('<div class="side"><p class="pitch">' + tx(C.pitch) + '</p>');
   h.push('<div class="contacts">' +
     '<a class="pill main keep" href="' + esc(C.contacts.telegram) + '">telegram ↗</a>' +
     '<a class="pill keep" href="mailto:' + esc(C.contacts.email) + '">' + esc(C.contacts.email) + '</a>' +

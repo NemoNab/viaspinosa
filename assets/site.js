@@ -98,21 +98,21 @@
   }
 
 
-  /* аватар как на развилке: однобитное зерно в круге. Цвет точек — CSS color у canvas, фон круга — его background-color (если не задан, прозрачный).
-     <canvas class="gava" data-photo="/assets/nab.jpg" width="336" height="336"></canvas>, потом V.gava() */
+  /* аватар в духе развилки: однобитный портрет в круге, без мерцания.
+     Точки раскладываются диффузией ошибки (Флойд — Стейнберг): лицо читается чётче, чем в случайном зерне.
+     Цвет точек — CSS color у canvas, фон круга — background-color (не задан — прозрачный).
+     data-print: рядом кладётся статичная копия для печати, белая с тёмными тенями. */
   function gava(scope) {
-    var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     (scope || document).querySelectorAll("canvas.gava").forEach(function (cv) {
       if (cv._g) return; cv._g = 1;
-      var S = cv.width, cell = 2, N = S / cell, ctx = cv.getContext("2d"), lum = new Float32Array(N * N), F = [242, 240, 234];
-      var cs = getComputedStyle(cv), m = cs.color.match(/[\d.]+/g), b = cs.backgroundColor.match(/[\d.]+/g), B = null;
-      if (m) F = [+m[0], +m[1], +m[2]];
-      if (b && (b.length < 4 || +b[3] > 0)) B = [+b[0], +b[1], +b[2]];   /* фон задан — круг непрозрачный */
-      function draw() {
+      var S = cv.width, cell = 2, N = S / cell, ctx = cv.getContext("2d");
+      var cs = getComputedStyle(cv), m = cs.color.match(/[\d.]+/g), b = cs.backgroundColor.match(/[\d.]+/g);
+      var F = m ? [+m[0], +m[1], +m[2]] : [242, 240, 234], B = b && (b.length < 4 || +b[3] > 0) ? [+b[0], +b[1], +b[2]] : null;
+      function paint(mask, inC, f, bg) {
         var im = ctx.createImageData(S, S), o = im.data;
         for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
-          var l = lum[y * N + x]; if (l < 0) continue;
-          var C = Math.random() < l ? F : B; if (!C) continue;
+          var i = y * N + x; if (!inC[i]) continue;
+          var C = mask[i] ? f : bg; if (!C) continue;
           for (var yy = 0; yy < cell; yy++) for (var xx = 0; xx < cell; xx++) {
             var p = ((y * cell + yy) * S + x * cell + xx) * 4; o[p] = C[0]; o[p + 1] = C[1]; o[p + 2] = C[2]; o[p + 3] = 255;
           }
@@ -123,23 +123,28 @@
       img.onload = function () {
         var t = document.createElement("canvas"); t.width = t.height = N; var c = t.getContext("2d");
         var s = Math.min(img.width, img.height); c.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, N, N);
-        var d = c.getImageData(0, 0, N, N).data;
+        var d = c.getImageData(0, 0, N, N).data, L = new Float32Array(N * N), inC = new Uint8Array(N * N), mask = new Uint8Array(N * N);
         for (var i = 0; i < N * N; i++) {
           var dx = (i % N + .5) / N * 2 - 1, dy = (Math.floor(i / N) + .5) / N * 2 - 1;
-          lum[i] = dx * dx + dy * dy > 1 ? -1 : (d[i * 4] * .299 + d[i * 4 + 1] * .587 + d[i * 4 + 2] * .114) / 255;
+          inC[i] = dx * dx + dy * dy <= 1 ? 1 : 0;
+          L[i] = (d[i * 4] * .299 + d[i * 4 + 1] * .587 + d[i * 4 + 2] * .114) / 255;
         }
-        /* для печати — статичная копия на белом: тени — тёмные точки (data-print), фильтры в PDF ненадёжны */
+        for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+          var k = y * N + x, v = L[k], q = v >= .5 ? 1 : 0, e = v - q; mask[k] = q;
+          if (x + 1 < N) L[k + 1] += e * 7 / 16;
+          if (y + 1 < N) { if (x > 0) L[k + N - 1] += e * 3 / 16; L[k + N] += e * 5 / 16; if (x + 1 < N) L[k + N + 1] += e / 16; }
+        }
         if (cv.hasAttribute("data-print")) {
-          var keepF = F, keepB = B; F = [255, 255, 255]; B = [17, 17, 17]; draw();   /* светлые места фото — белые, тени — точки */
+          paint(mask, inC, [255, 255, 255], [17, 17, 17]);
           var pi = new Image(); pi.className = "gava-print " + cv.className.replace(/\bgava\b/, ""); pi.alt = ""; pi.src = cv.toDataURL("image/png");
-          cv.parentNode.insertBefore(pi, cv.nextSibling); F = keepF; B = keepB;
+          cv.parentNode.insertBefore(pi, cv.nextSibling);
         }
-        draw();
-        if (!reduce) setInterval(function () { if (!document.hidden) draw(); }, 125);
+        /* тёмные точки на светлой странице: точки ставим в тени, иначе выйдет негатив */
+        if ((F[0] * .299 + F[1] * .587 + F[2] * .114) / 255 < .5) for (var j = 0; j < mask.length; j++) mask[j] = 1 - mask[j];
+        paint(mask, inC, F, B);
       };
       img.src = cv.getAttribute("data-photo");
     });
   }
-
   window.V = { lang: lang, pick: pick, nb: nb, esc: esc, tx: tx, safe: safe, setLang: setLang, langSwitch: langSwitch, UI: UI, person: person, status: status, img: img, typo: typo, gava: gava };
 })();
