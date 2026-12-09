@@ -90,6 +90,7 @@ function clean_(c) {
     status: { n: stat(st.n), l: stat(st.l) },
     palettes: pals,
     people: { n: person(c.people && c.people.n), l: person(c.people && c.people.l) },
+    phrases: (Array.isArray(c.phrases) ? c.phrases : []).slice(0, 100).map(function (x) { return str(x, 200); }).filter(function (x) { return x; }),
     panel: { endpoint: url(c.panel && c.panel.endpoint) }
   };
 }

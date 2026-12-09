@@ -106,6 +106,8 @@ if (!window.PALETTES.length) window.PALETTES = [{ name: "ночь", by: "n", bg:
   .bar .status { color: var(--i); }
   .half.l .bar { justify-content: flex-end; }
   .half.l .bar.top { justify-content: flex-start; }   /* статус Лизы — слева, у её колонки */
+  .bar .phrase { text-transform: none; letter-spacing: 0; color: var(--i); max-width: 560px; }
+  .bar .next-phrase { margin-left: 6px; }
   .bar .lng { margin-left: auto; }                    /* язык — в правом верхнем углу */
   .only-m { display: none; }
   .who { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 56px 0 48px; max-width: 560px; }
@@ -181,7 +183,7 @@ if (!window.PALETTES.length) window.PALETTES = [{ name: "ночь", by: "n", bg:
       <div class="tags" data-k="n.tags">[С] структура · [К] креатив · [Л] люди</div>
       <div class="links" data-links="n"><a href="https://t.me/nemonab">написать ↗</a><a href="https://t.me/spottedword">канал ↗</a><span>раздел — скоро</span></div>
     </div>
-    <div class="bar bottom"></div>
+    <div class="bar bottom"><span class="phrase" hidden><span data-phrase></span> <button type="button" class="next-phrase" title="Другая фраза" aria-label="Другая фраза">↻</button></span></div>
   </section>
   <section class="half l grain-surface" aria-labelledby="l-name">
     <div class="bar top"><span class="status" data-k="status.l" hidden></span><span class="lng" data-lang-slot>RU</span></div>
@@ -276,6 +278,22 @@ if (!window.PALETTES.length) window.PALETTES = [{ name: "ночь", by: "n", bg:
   document.querySelectorAll(".back").forEach(function (b) { b.addEventListener("click", back); });
   /* после смены языка сразу показываем развилку, без первого экрана */
   try { if (sessionStorage.getItem("skipIntro")) { sessionStorage.removeItem("skipIntro"); intro.style.transition = "none"; leave(); } } catch (e) {}
+})();
+
+/* ---------- фраза в левом нижнем углу: случайная из списка в пульте (SITE.phrases), ↻ — следующая ---------- */
+(function () {
+  var L = ((window.SITE || {}).phrases || []).filter(function (x) { return x && (typeof x === "string" ? x.trim() : true); });
+  var box = document.querySelector(".phrase"); if (!box || !L.length) return;
+  var out = box.querySelector("[data-phrase]"), cur = -1, last = -1;
+  try { last = +sessionStorage.getItem("phrase"); } catch (e) {}
+  function show() {
+    var n = L.length, i = Math.floor(Math.random() * n);
+    if (n > 1) while (i === cur || (cur < 0 && i === last)) i = Math.floor(Math.random() * n);
+    cur = i; out.innerHTML = window.V.tx(L[i]);
+    try { sessionStorage.setItem("phrase", String(i)); } catch (e) {}
+  }
+  box.hidden = false; show();
+  var b = box.querySelector(".next-phrase"); if (L.length > 1) b.addEventListener("click", show); else b.hidden = true;
 })();
 
 /* ---------- аватары: однобитный портрет в цветах своей половины, без мерцания (V.gava в site.js) ---------- */

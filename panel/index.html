@@ -131,6 +131,12 @@
   </section>
 
   <section>
+    <h2>Фразы</h2>
+    <p class="hint">Левый нижний угол развилки: при каждом заходе случайная фраза, ↻ — следующая. По одной на строку.</p>
+    <label><span>фразы</span><textarea id="phrases" rows="6" style="width:100%"></textarea></label>
+  </section>
+
+  <section>
     <h2>Подключение</h2>
     <label><span>адрес Apps Script (web app)</span><input type="url" id="endpoint" placeholder="https://script.google.com/macros/s/…/exec"></label>
     <p class="hint">Задаётся один раз. Адрес сохраняется вместе с настройками.</p>
@@ -176,6 +182,7 @@
   function render() {
     ["n","l"].forEach(function (k) { $("st-" + k + "-on").checked = !!cfg.status[k].on; $("st-" + k + "-text").value = cfg.status[k].text || ""; $("st-" + k + "-en").value = cfg.status[k].en || ""; });
     $("endpoint").value = (cfg.panel && cfg.panel.endpoint) || "";
+    $("phrases").value = (cfg.phrases || []).map(function (x) { return typeof x === "string" ? x : (x.ru || ""); }).join("\n");
     var tb = $("pal"); tb.textContent = "";
     cfg.palettes.forEach(function (p, i) {
       var tr = document.createElement("tr");
@@ -233,6 +240,7 @@
     $("st-" + k + "-text").oninput = function () { cfg.status[k].text = this.value; };
     $("st-" + k + "-en").oninput = function () { cfg.status[k].en = this.value; };
   });
+  $("phrases").oninput = function () { cfg.phrases = this.value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean); dirty.site = true; mark(); };
   $("endpoint").oninput = function () { cfg.panel = cfg.panel || {}; cfg.panel.endpoint = this.value.trim(); };
   $("add-pal").onclick = function () { cfg.palettes.push({ name: "новая", by: "n", bg: "#00030a", fg: "#f2f0ea", grain: 0.2, on: false }); dirty.site = true; mark(); render(); };
   $("reset").onclick = function () {

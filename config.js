@@ -72,6 +72,11 @@ window.SITE = {
       "channel": "https://t.me/strangejell_stuff"
     }
   },
+  "phrases": [
+    "[фраза 1]",
+    "[фраза 2]",
+    "[фраза 3]"
+  ],
   "panel": {
     "endpoint": "https://script.google.com/macros/s/AKfycbwn4LDeT_qIsh8gDlt0MysYa0uy2z4BK2Kioiagf9HL-kIXN62LIuBaFjHJ52J_dDeV/exec"
   }
