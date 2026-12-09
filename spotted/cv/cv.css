@@ -18,8 +18,8 @@ section { border-top: 1px solid var(--ln); padding: 40px 0 56px; }
 .bar .st { color: var(--i); }
 
 /* шапка */
-.hero { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 20px; padding: 64px 0 56px; align-items: end; }
-.lead { grid-column: 1 / span 7; display: flex; align-items: center; gap: clamp(16px, 2vw, 32px); }
+.hero { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 20px; padding: 64px 0 56px; align-items: start; }
+.lead { grid-column: 1 / span 7; display: flex; align-items: flex-start; gap: clamp(16px, 2vw, 32px); }
 .name { margin: 0; font: 500 clamp(56px, 8vw, 128px)/.88 var(--mono); letter-spacing: -.06em; text-transform: lowercase; color: var(--f); }
 .side { grid-column: 8 / -1; }
 /* фото вровень с именем: высота круга = две строки имени */
@@ -67,6 +67,12 @@ a.pill:hover { border-color: var(--f); color: var(--f); }
 .end { padding: 40px 0 28px; border-top: 1px solid var(--ln); display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
 .end .big { font: 500 clamp(32px, 4vw, 56px)/1 var(--mono); letter-spacing: -.05em; text-transform: lowercase; color: var(--f); text-decoration: none; }
 
+/* верх фото, верх букв имени и верх первой строки описания — на одной линии */
+@media screen and (min-width: 901px) {
+  .lead { --cap: calc(clamp(22px, 2vw, 28px) * .257); }   /* отступ первой строки описания до верха букв */
+  .lead .photo { margin-top: var(--cap); }
+  .lead .name { margin-top: calc(var(--cap) - .097em); }   /* .097em — от верха строки имени до верха строчных */
+}
 @media screen and (max-width: 900px) {
   :root { --pad: 16px; }
   .row, .hero { grid-template-columns: 1fr; }
@@ -110,7 +116,7 @@ button.pill:hover { border-color: var(--f); color: var(--f); }
   .job { padding: .9mm 0; grid-template-columns: 28mm 1fr; break-inside: avoid; } .job h3 { font-size: 9.4pt; }
   .scope { margin-top: .5mm; font-size: 8.4pt; } .note { font-size: 7pt; margin-top: .3mm; }
   .edu { font-size: 8.6pt; }
-  .photo { width: 18.6mm; height: 18.6mm; } .lead { gap: 4mm; } canvas.photo { display: none; } img.gava-print { display: block; } .about p { font-size: 9pt; line-height: 1.4; }
+  .photo { width: 18.6mm; height: 18.6mm; margin-top: 1mm; } .lead { gap: 4mm; } canvas.photo { display: none; } img.gava-print { display: block; } .about p { font-size: 9pt; line-height: 1.4; }
   .job .when { font-size: 7.4pt; } .bar .sep { display: none; }
   .ph-t { border: 0; }
   a { text-decoration: none; }
