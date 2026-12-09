@@ -1,43 +1,54 @@
-/* Собирает страницу CV из window.CV: одна версия, «мост между двумя мирами». */
+/* Собирает страницу CV из window.CV. Концепция «мост»: шапка, затем три колонки —
+   структура, креатив, люди; в каждой факт, кейс и навыки. Ниже опыт. */
 (function () {
   var C = window.CV, root = document.getElementById("cv");
   if (!C || !root) return;
-  var V = C;
-  var H = window.V, esc = H.esc, UI = H.UI;
-  var tx = H.tx;
-  function isPh(s) { return /^\s*\[.*\]\s*$/.test(s || ""); }
-
-  /* статус общий для всего сайта: берётся из пульта (config.js), как на развилке */
+  var H = window.V, esc = H.esc, UI = H.UI, tx = H.tx, en = H.lang === "en";
   var S = window.SITE || {}, stText = H.status(S, "n"), me = H.person(S, "n");
-  var TAG = { a: ["[С]", "[S]"], d: ["[К]", "[C]"], pr: ["[Л]", "[P]"] }, en = H.lang === "en";
+  var COLS = [
+    { k: "a", tag: ["[С]", "[S]"], name: ["структура", "structure"], sub: ["процессы, системы, автоматизация", "processes, systems, automation"] },
+    { k: "d", tag: ["[К]", "[C]"], name: ["креатив", "creative"], sub: ["дизайн, картинки, решения", "design, images, ideas"] },
+    { k: "pr", tag: ["[Л]", "[P]"], name: ["люди", "people"], sub: ["пиар, события, команда", "PR, events, team"] }
+  ];
+  function L(a) { return a[en ? 1 : 0]; }
+  function of(list, k) { return (list || []).filter(function (x) { return x.cat === k; }); }
   var h = [];
 
   if (C.draft) h.push('<div class="draft">' + esc(UI("черновик · тексты в работе")) + '</div>');
   h.push('<div class="wrap">');
   h.push('<div class="bar"><a href="/spotted/">← ' + esc(UI("раздел")) + '</a>' +
-    '<span class="hide-m vswitch">' + esc(en ? "structure · creative · people" : "структура · креатив · люди") + '</span>' +
-    '<span class="st">' + (stText ? '● ' + tx(stText) + ' · ' : '') + H.langSwitch() + '</span></div>');
+    '<span class="st">' + (stText ? '● ' + tx(stText) + '<span class="sep"> · </span>' : '') + H.langSwitch() + '</span></div>');
 
-  /* шапка */
-  h.push('<header class="hero row"><h1 class="name">' + esc(String(me.name || C.name).toLowerCase()) + '</h1>');
-  h.push('<p class="pitch">' + tx(V.pitch) + '</p><div class="facts">');
-  V.facts.forEach(function (f) { h.push('<div class="fact"><b>' + tx(f.n) + '</b><span>' + tx(f.t) + '</span></div>'); });
-  h.push('</div><div class="contacts">' +
+  /* шапка: имя и фраза, контакты */
+  h.push('<header class="hero">');
+  h.push('<h1 class="name">' + esc(String(me.name || C.name).toLowerCase()) + '</h1>');
+  h.push('<div class="side"><p class="pitch">' + tx(C.pitch) + '</p>');
+  h.push('<div class="contacts">' +
     '<a class="pill main keep" href="' + esc(C.contacts.telegram) + '">telegram ↗</a>' +
     '<a class="pill keep" href="mailto:' + esc(C.contacts.email) + '">' + esc(C.contacts.email) + '</a>' +
-    '<button class="pill" type="button" id="pdf">' + esc(UI("скачать pdf ↓")) + '</button>' +
-    '<span class="pill dim keep">' + tx(me.city || C.contacts.city) + '</span></div></header>');
+    '<span class="pill dim keep">' + tx(me.city || C.contacts.city) + '</span>' +
+    '<button class="pill" type="button" id="pdf">' + esc(UI("скачать pdf ↓")) + '</button></div></div>');
+  h.push('</header>');
 
-  /* кейсы: по одному на направление, подробности — на странице проекта */
-  h.push('<section class="row"><div class="lbl">' + esc(UI("кейсы")) + '</div><div class="body">');
-  V.cases.forEach(function (c) {
-    var t = TAG[c.cat] || ["", ""];
-    h.push('<article class="case"><div class="no">' + esc(en ? t[1] : t[0]) + '</div><div>');
-    h.push('<h3>' + tx(c.title) + (c.years ? ' <span class="yr">' + esc(c.years) + '</span>' : '') + '</h3>');
-    h.push('<p class="line">' + tx(c.line) + (c.id ? ' <a class="more" href="/spotted/' + esc(c.id) + '/">' + esc(UI("подробнее")) + ' →</a>' : '') + '</p>');
-    h.push('</div></article>');
+  /* мост: три колонки */
+  h.push('<section class="bridge">');
+  COLS.forEach(function (c) {
+    h.push('<div class="pier">');
+    h.push('<div class="ph1"><span class="t">' + esc(L(c.tag)) + '</span><h2>' + esc(L(c.name)) + '</h2><span class="sub">' + esc(L(c.sub)) + '</span></div>');
+    of(C.facts, c.k).forEach(function (f) { h.push('<div class="fact"><b>' + tx(f.n) + '</b><span>' + tx(f.t) + '</span></div>'); });
+    of(C.cases, c.k).forEach(function (x) {
+      h.push('<div class="case"><div class="k">' + esc(UI("кейс")) + (x.years ? ' · ' + esc(x.years) : '') + '</div>' +
+        '<h3>' + (x.id ? '<a href="/spotted/' + esc(x.id) + '/">' + tx(x.title) + '</a>' : tx(x.title)) + '</h3>' +
+        '<p>' + tx(x.line) + '</p>' + (x.id ? '<a class="more" href="/spotted/' + esc(x.id) + '/">' + esc(UI("подробнее")) + ' →</a>' : '') + '</div>');
+    });
+    of(C.skills, c.k).forEach(function (g) {
+      h.push('<ul class="skills">' + g.items.map(function (s) {
+        var p = s.split("|"); return '<li>' + tx(p[0]) + (p[1] ? '<em>' + esc(p[1]) + '</em>' : '') + '</li>';
+      }).join("") + '</ul>');
+    });
+    h.push('</div>');
   });
-  h.push('</div></section>');
+  h.push('</section>');
 
   /* опыт */
   h.push('<section class="row"><div class="lbl">' + esc(UI("опыт")) + '</div><div class="body">');
@@ -45,20 +56,11 @@
     h.push('<div class="job"><div class="when">' + esc(j.when) + '</div><div>');
     h.push('<h3>' + tx(j.title) + ' <span class="co">· ' + tx(j.co) + '</span></h3>');
     if (j.note) h.push('<p class="note">' + tx(j.note) + '</p>');
-    if (j.scope && j.scope.length) h.push('<ul class="fact-scope">' + j.scope.map(function (s) { return '<li>' + tx(s) + '</li>'; }).join("") + '</ul>');
+    if (j.scope && j.scope.length) h.push('<p class="scope">' + j.scope.map(function (s) { return tx(s); }).join(' <i>·</i> ') + '</p>');
     h.push('</div></div>');
   });
-  if (C.education) h.push('<p class="edu">' + tx(C.education) + '</p>');
   h.push('</div></section>');
-
-  /* навыки */
-  h.push('<section class="row"><div class="lbl">' + esc(UI("навыки")) + '</div><div class="body cols3">');
-  V.skills.forEach(function (g) {
-    h.push('<div><h3>' + tx(g.h) + '</h3><ul>' + g.items.map(function (s) {
-      var p = s.split("|"); return '<li>' + tx(p[0]) + (p[1] ? '<em>' + esc(p[1]) + '</em>' : '') + '</li>';
-    }).join("") + '</ul></div>');
-  });
-  h.push('</div></section>');
+  if (C.education) h.push('<section class="row"><div class="lbl">' + esc(UI("образование")) + '</div><div class="body"><p class="edu">' + tx(C.education) + '</p></div></section>');
 
   h.push('<div class="end"><a class="big" href="' + esc(C.contacts.telegram) + '">' + esc(UI("написать")) + ' ↗</a>' +
     '<span class="mono" style="color:var(--m)">' + esc(UI("обновлено")) + ' ' + esc(C.updated) + '</span></div></div>');

@@ -60,7 +60,7 @@
     "образование": "education", "опыт": "experience", "выставки и фестивали": "exhibitions and festivals", "программы и техники": "software and techniques",
     "кейсы": "cases", "навыки": "skills", "задача": "task", "что сделал": "what I did", "результат": "result", "моё": "mine", "не моё": "not mine",
     "обновлено": "updated", "скачать pdf ↓": "download pdf ↓", "такого проекта нет": "no such project", "демо": "demo",
-    "Дизайн": "Design", "PR и проекты": "PR and projects", "Автоматизация": "Automation", "Структура": "Structure", "Креатив": "Creative", "Люди": "People", "подробнее": "more", "структура": "structure", "креатив": "creative", "люди": "people", "операционка и автоматизация": "operations and automation",
+    "Дизайн": "Design", "PR и проекты": "PR and projects", "Автоматизация": "Automation", "Структура": "Structure", "Креатив": "Creative", "Люди": "People", "подробнее": "more", "кейс": "case", "структура": "structure", "креатив": "creative", "люди": "people", "операционка и автоматизация": "operations and automation",
     "пиар и проекты": "PR and projects", "раздел →": "section →", "раздел — скоро": "section — soon", "назад": "back"
   };
   /* имена и город по-английски, пока нет своих текстов */
