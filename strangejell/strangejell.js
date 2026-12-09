@@ -129,7 +129,8 @@
   /* ---------- CV: заголовок и разделы списками в той же сетке ---------- */
   if (page === "cv") {
     var C = L.cv || {}, c = [draft, top("cv")];
-    c.push('<div class="ptitle"><a class="back" href="' + BASE + '">← ' + esc(UI("раздел")) + '</a><h1>cv</h1></div>');
+    c.push('<div class="ptitle cvhead"><div><a class="back" href="' + BASE + '">← ' + esc(UI("раздел")) + '</a><h1>cv</h1></div>' +
+      '<canvas class="gava cvava" data-photo="' + esc(C.photo || "/assets/liza.jpg") + '" width="336" height="336" role="img" aria-label="' + esc(me.name || "Лиза Конышева") + '"></canvas></div>');
     c.push('<div class="pmeta"><div>' + esc(UI("Имя")) + '<b>' + tx(me.name || "Лиза Конышева") + '</b></div><div>' + esc(UI("Город")) + '<b>' + tx(me.city || "") + '</b></div>' +
       '<div>' + esc(UI("Направление")) + '<b>' + esc(K.map(function (x) { return ktag(x); }).join(" ")) + '</b></div><div>' + esc(UI("Контакты")) + '<b>' + contactLinks() + '</b></div></div>');
     c.push('<div class="cvgrid">');
@@ -139,5 +140,6 @@
     c.push('</div>');
     c.push(bottom('<a href="' + BASE + '">' + esc(UI("все работы")) + ' →</a>'));
     root.innerHTML = c.join("");
+    V.gava(root);
   }
 })();

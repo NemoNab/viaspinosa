@@ -30,3 +30,8 @@
 .sj .cvblock li { padding: 8px 0; border-top: 1px solid var(--ln); color: var(--t); }
 .sj .pmeta b a:hover { color: var(--f); }
 @media (max-width: 900px) { .sj .cvgrid { grid-template-columns: 1fr; padding: 32px 16px 56px; } }
+
+/* CV: аватар-зерно справа от заголовка, как на развилке */
+.sj .cvhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.sj .cvava { width: 168px; height: 168px; border-radius: 50%; color: var(--f); flex: none; }
+@media (max-width: 760px) { .sj .cvava { width: 96px; height: 96px; } }
