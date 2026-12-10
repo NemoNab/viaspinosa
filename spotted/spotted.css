@@ -40,6 +40,7 @@ a.entry:hover h3, a.entry:hover .meta i { color: var(--f); text-decoration: unde
 .pill { font: 400 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; border: 1px solid #2c3039; border-radius: 99px; padding: 10px 14px; color: var(--i); }
 .pill:hover { border-color: var(--f); color: var(--f); }
 .pill.main { background: var(--f); color: var(--bg); border-color: var(--f); }
+.pill.main:hover { background: transparent; color: var(--f); }   /* залитая кнопка при наведении становится обводкой */
 .bottom { height: 48px; border-top: 1px solid var(--ln); display: flex; justify-content: space-between; align-items: center; padding: 0 20px; font: 400 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--m); }
 .bottom a:hover { color: var(--f); }
 

@@ -2,6 +2,7 @@
    5 колонок, сверху шоурил на три средние. Цвета берутся из её светлой палитры в strangejell.js. */
 .sj .pill, .sj .status { border-color: var(--ln2); }
 .sj .pill.main { background: var(--f); color: var(--bg); border-color: var(--f); }
+.sj .pill.main:hover { background: transparent; color: var(--f); }
 .sj .draft { background: var(--f); color: var(--bg); }
 .sj .ph { color: var(--m); }
 .sj .cols { grid-template-rows: auto 1fr; }

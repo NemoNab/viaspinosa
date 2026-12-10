@@ -31,6 +31,7 @@ img.gava-print { display: none; }
 .pill { font: 400 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--ln); border-radius: 99px; padding: 10px 14px; color: var(--i); }
 a.pill:hover { border-color: var(--f); color: var(--f); }
 .pill.main { background: var(--f); color: var(--bg); border-color: var(--f); }
+a.pill.main:hover { background: transparent; color: var(--f); }   /* залитая кнопка при наведении становится обводкой */
 .pill.dim { color: var(--m); }
 
 /* мост: три колонки, общая перекладина сверху */
