@@ -9,7 +9,7 @@ window.PROJECTS = [
     line: "[подпись]", role: "[роль]" },
   { id: "design-system", cat: "d", title: "Дизайн-система книжного", year: "2026", ph: "3:2", tags: "[К] [С]",
     line: "[подпись]", where: "«Пиотровский»", role: "[роль]" },
-  { id: "torzhishche", cat: "d", title: "«ТОРЖИЩЕ»", year: "", ph: "3:4", tags: "[К] [Л]",
+  { id: "torzhishche", cat: "d", title: "«ТОРЖИЩЕ»", year: "2026", ph: "3:4", tags: "[К] [Л]",
     line: "[подпись]", where: "«Пиотровский»", role: "[роль]" },
 
   /* пиар и проекты */
