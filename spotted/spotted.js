@@ -67,6 +67,8 @@
     [["Задача", p.task], ["Что я сделал", p.did], ["Результат", p.result]].forEach(function (t, n) {
       g.push('<div><div class="n">0' + (n + 1) + '</div><h3>' + esc(UI(t[0])) + '</h3><p>' + tx(t[1] || "[текст]") + '</p></div>');
     });
+    /* необязательный блок от первого лица: если поле пустое, его нет */
+    if (p.voice) g.push('<div class="voice"><div class="n">04</div><h3>' + esc(UI("От себя")) + '</h3><p>' + tx(p.voice) + '</p></div>');
     g.push('<div class="next">' + esc(UI("следующий проект")) + ': <a href="' + url(nx) + '">' + tx(nx.title) + ' →</a></div></div>');
     /* галерея: p.images = [{ src, ratio, cap }]; пока картинок нет — три плашки */
     var imgs = p.images && p.images.length ? p.images : [{ ratio: "3:2", label: "главная картинка 3:2" }, { ratio: "3:4", label: "картинка 3:4" }, { ratio: "1:1", label: "картинка 1:1" }];

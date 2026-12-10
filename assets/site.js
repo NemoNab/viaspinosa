@@ -58,7 +58,7 @@
   var D = {
     "написать": "write", "канал": "channel", "раздел": "section", "скоро": "soon", "все проекты": "all projects",
     "все работы": "all works", "следующий проект": "next project", "дальше": "next", "Задача": "Task", "Что я сделал": "What I did",
-    "Результат": "Result", "Год": "Year", "Где": "Where", "Роль": "Role", "Направление": "Field", "Профиль": "Profile",
+    "Результат": "Result", "От себя": "In my words", "Год": "Year", "Где": "Where", "Роль": "Role", "Направление": "Field", "Профиль": "Profile",
     "Канал и контакты": "Channel and contacts", "Контакты": "Contacts", "проектов": "projects", "концепт, не внедрён": "concept, not implemented",
     "черновик раздела · тексты и картинки в работе": "draft · texts and images in progress", "черновик · тексты в работе": "draft · texts in progress", "работ": "works", "смотреть": "watch", "хочу работать с": "want to work with", "образование, опыт, выставки": "education, experience, exhibitions", "о работе": "about the work", "следующая работа": "next work", "Для кого": "Client", "Имя": "Name", "Город": "City", "шоурил": "showreel", "обо мне": "about", "купить работу": "buy a work",
     "образование": "education", "опыт": "experience", "выставки и фестивали": "exhibitions and festivals", "программы и техники": "software and techniques",
