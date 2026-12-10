@@ -4,7 +4,7 @@
 window.LIZA = {
   draft: true,
   /* ссылки: пустые не показываются */
-  links: { email: "", instagram: "", behance: "", youtube: "" },
+  links: { email: "strangejell@viaspinosa.art", instagram: "", behance: "", youtube: "" },
   /* шоурилы: переключатель по годам, по умолчанию открыт самый свежий.
      url — ссылка на файл .mp4 в Cloudflare R2 (или YouTube/Vimeo), poster — картинка до запуска */
   showreels: [

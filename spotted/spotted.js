@@ -43,7 +43,7 @@
     h.push('<div class="col"><div class="meta">' + esc(UI("Канал и контакты")) + '</div>');
     if (safe(me.channel)) h.push('<a class="entry" href="' + esc(me.channel) + '"><div class="meta"><i>незаметные слова</i></div><p>[о канале одной строкой]</p><span class="tag">' + esc(me.channel.replace(/^https?:\/\//, "")) + ' ↗</span></a>');
     h.push('<div class="entry"><div class="meta">CV</div><p><a href="/spotted/cv/">' + esc(V.lang === "en" ? "structure, creative, people →" : "структура, креатив, люди →") + '</a></p></div>');
-    h.push('<div class="entry"><div class="meta">' + esc(UI("Контакты")) + '</div><p>' + (safe(me.write) ? '<a href="' + esc(me.write) + '">Telegram ↗</a><br>' : '') + '<a href="mailto:nemonab@gmail.com">nemonab@gmail.com</a></p></div>');
+    h.push('<div class="entry"><div class="meta">' + esc(UI("Контакты")) + '</div><p>' + (safe(me.write) ? '<a href="' + esc(me.write) + '">Telegram ↗</a><br>' : '') + '<a href="mailto:spotted@viaspinosa.art">spotted@viaspinosa.art</a></p></div>');
     h.push('</div></div>');
     h.push('<div class="bottom"><a href="/">← viaspinosa.art</a><span>viaspinosa.art / spotted</span><span>' + P.length + ' ' + esc(UI("проектов")) + '</span></div>');
     root.innerHTML = h.join("");

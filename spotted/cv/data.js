@@ -8,7 +8,7 @@ window.CV = {
   name: "Сергей Потапов",
   contacts: {
     telegram: "https://t.me/nemonab",
-    email: "nemonab@gmail.com",
+    email: "spotted@viaspinosa.art",
     city: "Екатеринбург → Алматы"
   },
   photo: "/assets/nab.jpg",
