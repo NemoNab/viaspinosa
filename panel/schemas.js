@@ -20,6 +20,8 @@ window.SCHEMAS = (function () {
         { key: "where", label: "где", type: "t2" }, { key: "role", label: "роль", type: "t2" },
         { key: "task", label: "задача", type: "t2a" }, { key: "did", label: "что я сделал", type: "t2a" }, { key: "result", label: "результат", type: "t2a" },
         { key: "voice", label: "от себя, от первого лица", type: "t2a", hint: "необязательно: что было важно, что понял, что сделал бы иначе; если пусто — блока нет" },
+        { key: "links", label: "ссылки на публикации", type: "list", addLabel: "ссылка", blank: { t: "", u: "" }, title: function (l, i) { return l.t || ("ссылка " + (i + 1)); },
+          fields: [{ key: "t", label: "текст", type: "text", ph: "пост агентства" }, { key: "u", label: "адрес", type: "url", ph: "https://" }] },
         { key: "ph", label: "пропорция обложки", type: "text", ph: "3:2", hint: "пусто — без картинки в карточке" },
         { key: "cover", label: "обложка", type: "text", ph: "/assets/img/spotted/veranda/01" },
         { key: "demo", label: "демо", type: "text", ph: "/spotted/demo/schedule/" },

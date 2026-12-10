@@ -61,6 +61,7 @@ a.entry:hover h3, a.entry:hover .meta i { color: var(--f); text-decoration: unde
 .theses .voice p { font-size: 20px; line-height: 1.5; color: var(--f); }
 .theses h3 { font: 500 20px/1.2 var(--mono); letter-spacing: -.04em; text-transform: lowercase; margin: 12px 0 8px; color: var(--f); }
 .theses p { margin: 0; color: var(--t); }
+.plinks { margin-top: -8px; }
 .next { font: 400 12px/1.4 var(--mono); color: var(--m); }
 .next a:hover { color: var(--f); }
 .pgal { grid-column: 6 / 13; display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; align-content: start; }

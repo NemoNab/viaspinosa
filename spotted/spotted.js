@@ -67,6 +67,9 @@
     [["Задача", p.task], ["Что я сделал", p.did], ["Результат", p.result]].forEach(function (t, n) {
       g.push('<div><div class="n">0' + (n + 1) + '</div><h3>' + esc(UI(t[0])) + '</h3><p>' + tx(t[1] || "[текст]") + '</p></div>');
     });
+    /* ссылки на публикации: p.links = [{ t, u }] */
+    var ln = (p.links || []).filter(function (l) { return l && V.safe(l.u); });
+    if (ln.length) g.push('<div class="pills plinks">' + ln.map(function (l) { return '<a class="pill" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + tx(l.t || "публикация") + ' ↗</a>'; }).join("") + '</div>');
     /* необязательный блок от первого лица: если поле пустое, его нет */
     if (p.voice) g.push('<div class="voice"><div class="n">04</div><h3>' + esc(UI("От себя")) + '</h3><p>' + tx(p.voice) + '</p></div>');
     g.push('<div class="next">' + esc(UI("следующий проект")) + ': <a href="' + url(nx) + '">' + tx(nx.title) + ' →</a></div></div>');
