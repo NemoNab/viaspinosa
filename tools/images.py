@@ -3,7 +3,7 @@
 
 Картинки проектов:
     python3 tools/images.py materials/
-  Берёт все JPG и PNG из папки (с подпапками), поворачивает по EXIF, убирает метаданные (геометку, модель телефона),
+  Берёт все JPG, PNG, WebP и HEIC из папки (с подпапками), поворачивает по EXIF, убирает метаданные (геометку, модель телефона),
   делает две ширины, 800 и 1600 пикселей (меньше исходника не увеличивает), в формате WebP и кладёт в assets/img/,
   повторяя структуру подпапок:
       materials/spotted/veranda/01.jpg -> assets/img/spotted/veranda/01-800.webp и 01-1600.webp
@@ -15,7 +15,7 @@
   Квадратный кадр (центр и размер в долях ширины фото), чёрно-белый, с подтянутым контрастом, 336 пикселей:
       assets/nab.jpg. Зерно на сайте рисуется из него само.
 
-Нужен Pillow: pip install pillow
+Нужен Pillow: pip install pillow (для HEIC ещё pillow-heif)
 """
 import argparse, json, sys
 from pathlib import Path
@@ -23,7 +23,11 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 WIDTHS = (800, 1600)
-EXT = {".jpg", ".jpeg", ".png", ".webp"}
+EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif"}
+try:
+    import pillow_heif; pillow_heif.register_heif_opener()   # фото с айфона
+except ImportError:
+    pass
 
 
 TR = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
