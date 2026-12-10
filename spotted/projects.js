@@ -9,7 +9,12 @@ window.PROJECTS = [
     line: "[подпись]", role: "[роль]" },
   { id: "design-system", cat: "d", title: "Дизайн-система книжного", year: "2026", ph: "3:2", tags: "[К] [С]",
     line: "[подпись]", where: "«Пиотровский»", role: "[роль]" },
-  { id: "torzhishche", cat: "d", title: "«ТОРЖИЩЕ»", year: "2026", ph: "3:4", tags: "[К] [Л]",
+  { id: "torzhishche", cat: "d", title: "«ТОРЖИЩЕ»", year: "2026", ph: "3508:4961", cover: "/assets/img/spotted/torzhishche/02", tags: "[К] [Л]",
+    images: [
+      { src: "/assets/img/spotted/torzhishche/01", ratio: "3508:4961", w: "half", cap: "Афиша «ТОРЖИЩЕ»" },
+      { src: "/assets/img/spotted/torzhishche/02", ratio: "3508:4961", w: "half", cap: "Май" },
+      { src: "/assets/img/spotted/torzhishche/03", ratio: "3508:4961", w: "half", cap: "Июль" },
+      { src: "/assets/img/spotted/torzhishche/04", ratio: "3508:4961", w: "half", cap: "Ноябрь" } ],
     line: "[подпись]", where: "«Пиотровский»", role: "[роль]" },
 
   /* пиар и проекты */

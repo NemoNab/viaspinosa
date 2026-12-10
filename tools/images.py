@@ -20,6 +20,7 @@
 import argparse, json, sys
 from pathlib import Path
 from PIL import Image, ImageOps
+Image.MAX_IMAGE_PIXELS = None
 
 ROOT = Path(__file__).resolve().parent.parent
 WIDTHS = (800, 1600)
