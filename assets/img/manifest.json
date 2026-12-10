@@ -1,0 +1,37 @@
+{
+ "/assets/img/spotted/shop/01-d": {
+  "h": 1800,
+  "ratio": 1.6,
+  "w": 2880
+ },
+ "/assets/img/spotted/shop/01-m": {
+  "h": 2532,
+  "ratio": 0.4621,
+  "w": 1170
+ },
+ "/assets/img/spotted/shop/02-d": {
+  "h": 1800,
+  "ratio": 1.6,
+  "w": 2880
+ },
+ "/assets/img/spotted/shop/02-m": {
+  "h": 2532,
+  "ratio": 0.4621,
+  "w": 1170
+ },
+ "/assets/img/spotted/shop/04-d": {
+  "h": 1800,
+  "ratio": 1.6,
+  "w": 2880
+ },
+ "/assets/img/spotted/shop/04-m": {
+  "h": 2532,
+  "ratio": 0.4621,
+  "w": 1170
+ },
+ "/assets/img/spotted/shop/05-d": {
+  "h": 1800,
+  "ratio": 1.6,
+  "w": 2880
+ }
+}

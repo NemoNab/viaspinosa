@@ -72,9 +72,12 @@
     g.push('<div class="next">' + esc(UI("следующий проект")) + ': <a href="' + url(nx) + '">' + tx(nx.title) + ' →</a></div></div>');
     /* галерея: p.images = [{ src, ratio, cap }]; пока картинок нет — три плашки */
     var imgs = p.images && p.images.length ? p.images : [{ ratio: "3:2", label: "главная картинка 3:2" }, { ratio: "3:4", label: "картинка 3:4" }, { ratio: "1:1", label: "картинка 1:1" }];
+    /* ширина картинки: m.w = full | half | third; если ни у одной не задана — прежняя раскладка по три */
     var place = ["grid-column:1/7", "grid-column:1/4;margin-top:80px", "grid-column:4/7"];
+    var byW = imgs.some(function (m) { return m.w; });
     g.push('<div class="pgal">' + imgs.map(function (m, n) {
-      return '<figure style="' + (place[n % 3]) + '">' + V.img(m.src, m.ratio, m.cap, m.label) + '<figcaption>' + tx(m.cap || '[подпись]') + '</figcaption></figure>';
+      var w = { full: "full", half: "half", third: "third" }[m.w] || "full";
+      return '<figure ' + (byW ? 'class="w-' + w + '"' : 'style="' + place[n % 3] + '"') + '>' + V.img(m.src, m.ratio, m.cap, m.label) + '<figcaption>' + tx(m.cap || '[подпись]') + '</figcaption></figure>';
     }).join("") + '</div></div>');
     g.push('<div class="bottom"><a href="/spotted/">← ' + esc(UI("все проекты")) + '</a><span>viaspinosa.art / spotted</span><a href="' + url(nx) + '">дальше →</a></div>');
     root.innerHTML = g.join("");

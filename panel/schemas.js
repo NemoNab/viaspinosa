@@ -5,6 +5,7 @@ window.SCHEMAS = (function () {
     fields: [
       { key: "src", label: "адрес", type: "text", ph: "/assets/img/spotted/veranda/01", hint: "из tools/images.py, без размера и расширения" },
       { key: "ratio", label: "пропорция", type: "text", ph: "3:2" },
+      { key: "w", label: "ширина", type: "sel", opts: [["", "авто"], ["full", "во всю ширину"], ["half", "половина"], ["third", "треть (скрин с телефона)"]] },
       { key: "cap", label: "подпись", type: "t2", wide: true }
     ] };
   return {
