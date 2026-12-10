@@ -34,7 +34,10 @@
     });
   }
   /* заголовок без переносов внутри слов: слова через дефис не рвутся */
-  function title(v) { return tx(v).replace(/([^\s<>]+-[^\s<>]+)(?![^<]*>)/g, '<span class="nw">$1</span>'); }
+  function title(v) {
+    return tx(v).replace(/([^\s<>]+-[^\s<>]+)(?![^<]*>)/g, '<span class="nw">$1</span>')
+      .replace(/([A-ZА-ЯЁ]{2,}[A-ZА-ЯЁ-]*)(?![^<]*>)/g, '<span class="caps">$1</span>');   /* слова капсом остаются капсом */
+  }
   function safe(u) { return typeof u === "string" && /^(https?:|mailto:|tg:)/i.test(u); }
   function setLang(l) {
     try { localStorage.setItem("lang", l); sessionStorage.setItem("skipIntro", "1"); } catch (e) {}
