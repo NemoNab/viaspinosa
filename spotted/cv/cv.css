@@ -43,7 +43,7 @@ a.pill.main:hover { background: transparent; color: var(--f); }   /* залит�
 .ph1 .t { font: 500 13px/1 var(--mono); color: var(--m); }
 .ph1 h2 { margin: 0; font: 500 28px/1 var(--mono); letter-spacing: -.04em; color: var(--f); }
 .ph1 .sub { grid-column: 2; margin-top: 8px; font: 400 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--m); }
-.fact b { display: block; font: 500 44px/1 var(--mono); letter-spacing: -.05em; color: var(--f); margin-bottom: 8px; }
+.fact b { display: block; font: 500 clamp(28px, 3vw, 44px)/1 var(--mono); letter-spacing: -.05em; color: var(--f); margin-bottom: 8px; }
 .fact span { font-size: 14px; color: var(--i); }
 .case { border-top: 1px solid var(--ln); padding-top: 14px; }
 .case h3 { margin: 6px 0 8px; font: 500 18px/1.25 var(--sans); color: var(--f); }
