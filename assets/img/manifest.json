@@ -1,4 +1,49 @@
 {
+ "/assets/img/spotted/design-system/01": {
+  "h": 1124,
+  "ratio": 0.6406,
+  "w": 720
+ },
+ "/assets/img/spotted/design-system/02": {
+  "h": 1522,
+  "ratio": 0.4731,
+  "w": 720
+ },
+ "/assets/img/spotted/design-system/04": {
+  "h": 1522,
+  "ratio": 0.4731,
+  "w": 720
+ },
+ "/assets/img/spotted/design-system/06": {
+  "h": 2000,
+  "ratio": 1.6,
+  "w": 3200
+ },
+ "/assets/img/spotted/design-system/07": {
+  "h": 2000,
+  "ratio": 1.6,
+  "w": 3200
+ },
+ "/assets/img/spotted/design-system/08": {
+  "h": 2000,
+  "ratio": 1.6,
+  "w": 3200
+ },
+ "/assets/img/spotted/design-system/09": {
+  "h": 2000,
+  "ratio": 1.6,
+  "w": 3200
+ },
+ "/assets/img/spotted/design-system/10": {
+  "h": 2000,
+  "ratio": 1.6,
+  "w": 3200
+ },
+ "/assets/img/spotted/design-system/11": {
+  "h": 2000,
+  "ratio": 1.6,
+  "w": 3200
+ },
  "/assets/img/spotted/reports/01": {
   "h": 1800,
   "ratio": 1.6,
