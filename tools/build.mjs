@@ -82,7 +82,7 @@ const spScripts = ["/spotted/projects.js", "/spotted/spotted.js"];
 write("spotted/index.html", page({
   title: "Сергей Потапов · viaspinosa.art", desc: "Структурирую творческий процесс и привношу креатив в технические задачи: проекты Сергея Потапова.",
   url: "/spotted/", css: "/spotted/spotted.css", scripts: spScripts, body: 'data-page="home"' }));
-for (const p of SP) {
+for (const p of SP.filter((q) => !q.short)) {
   write(`spotted/${p.id}/index.html`, page({
     title: `${plain(p.title)} · Сергей Потапов · viaspinosa.art`, desc: plain(p.line) || `Проект Сергея Потапова: ${plain(p.title)}.`,
     url: `/spotted/${p.id}/`, css: "/spotted/spotted.css", scripts: spScripts, body: `data-page="project" data-id="${p.id}"` }));
@@ -120,7 +120,7 @@ write("strangejell/cv/index.html", page({
   url: "/strangejell/cv/", css: LZCSS, scripts: lzScripts, body: 'data-page="cv"' }));
 
 /* ---------- лишние страницы от удалённых проектов ---------- */
-for (const [dir, ids] of [["spotted", SP.map((p) => p.id)], ["strangejell", works.map((w) => w.id)]]) {
+for (const [dir, ids] of [["spotted", SP.filter((p) => !p.short).map((p) => p.id)], ["strangejell", works.map((w) => w.id)]]) {
   for (const d of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
     if (!d.isDirectory() || RESERVED.has(d.name) || ids.includes(d.name)) continue;
     const f = path.join(ROOT, dir, d.name, "index.html");

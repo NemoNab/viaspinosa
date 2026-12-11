@@ -33,6 +33,7 @@
     ["a", "d", "pr"].forEach(function (k) {
       h.push('<div class="col" id="' + k + '"><div class="meta chead">' + esc(CATS[k]) + '</div>');
       P.filter(function (p) { return p.cat === k; }).forEach(function (p) {
+        if (p.short) { h.push('<div class="entry short"><div class="meta"><i>' + tx(p.title) + '</i>' + (p.year ? ' / ' + esc(p.year) : '') + '</div><p>' + tx(p.line) + '</p><span class="tag">' + esc(p.tags || "") + '</span></div>'); return; }
         h.push('<a class="entry" href="' + url(p) + '">' + (p.cover || p.ph ? V.img(p.cover, p.ph, p.title) : '') +
           '<div class="meta"><i>' + tx(p.title) + '</i>' + (p.year ? ' / ' + esc(p.year) : '') + '</div>' +
           '<p>' + tx(p.line) + '</p><span class="tag">' + esc(p.tags || "") + (p.demo ? ' · <b class="demo-tag">' + esc(UI("демо")) + '</b>' : '') + '</span></a>');
@@ -55,7 +56,7 @@
     var id = document.body.getAttribute("data-id") || decodeURIComponent(location.search.replace(/^\?/, "").split("&")[0]);
     var i = -1; P.forEach(function (p, n) { if (p.id === id) i = n; });
     if (i < 0) { root.innerHTML = draft + top("") + '<div class="ptitle"><a class="back" href="/spotted/">← ' + esc(UI("все проекты")) + '</a><h1>' + esc(UI("такого проекта нет")) + '</h1></div>'; return; }
-    var p = P[i], nx = P[(i + 1) % P.length];
+    var p = P[i], PG = P.filter(function (q) { return !q.short; }), nx = PG[(PG.indexOf(p) + 1) % PG.length];
     document.title = String(V.pick(p.title)).replace(/[\[\]]/g, "") + " · " + (me.name || "Сергей Потапов") + " · viaspinosa.art";
     var g = [draft, top(p.cat)];
     g.push('<div class="ptitle"><a class="back" href="/spotted/#' + p.cat + '">← ' + esc(UI("все проекты")) + '</a><h1>' + V.title(p.title) + '</h1>' +
