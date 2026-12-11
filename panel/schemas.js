@@ -6,6 +6,7 @@ window.SCHEMAS = (function () {
       { key: "src", label: "адрес", type: "text", ph: "/assets/img/spotted/veranda/01", hint: "из tools/images.py, без размера и расширения" },
       { key: "ratio", label: "пропорция", type: "text", ph: "3:2" },
       { key: "w", label: "ширина", type: "sel", opts: [["", "авто"], ["full", "во всю ширину"], ["half", "половина"], ["third", "треть (скрин с телефона)"]] },
+      { key: "href", label: "ссылка с картинки на демо", type: "text", ph: "/spotted/demo/…/" },
       { key: "video", label: "видео вместо картинки", type: "text", ph: "/assets/video/spotted/…mp4", hint: "необязательно: картинка выше станет обложкой ролика" },
       { key: "cap", label: "подпись", type: "t2", wide: true }
     ] };

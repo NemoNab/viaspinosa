@@ -83,7 +83,7 @@
       var w = { full: "full", half: "half", third: "third" }[m.w] || "full";
       return '<figure ' + (byW ? 'class="w-' + w + '"' : 'style="' + place[n % 3] + '"') + '>' + (m.video && /^\/assets\/video\/[\w\/.-]+\.mp4$/.test(m.video)
         ? '<video class="pic" src="' + m.video + '"' + (m.src ? ' poster="' + esc(m.src) + '"' : '') + ' controls playsinline preload="none" style="aspect-ratio:' + esc(String(m.ratio || "9:16").replace(":", "/")) + '"></video>'
-        : V.img(m.src, m.ratio, m.cap, m.label)) + '<figcaption>' + tx(m.cap || '[подпись]') + '</figcaption></figure>';
+        : (m.href && /^\/spotted\/demo\/[\w\/-]*$/.test(m.href) ? '<a href="' + m.href + '">' + V.img(m.src, m.ratio, m.cap, m.label) + '</a>' : V.img(m.src, m.ratio, m.cap, m.label))) + '<figcaption>' + tx(m.cap || '[подпись]') + '</figcaption></figure>';
     }).join("") + '</div></div>');
     g.push('<div class="bottom"><a href="/spotted/">← ' + esc(UI("все проекты")) + '</a><span>viaspinosa.art / spotted</span><a href="' + url(nx) + '">дальше →</a></div>');
     root.innerHTML = g.join("");
