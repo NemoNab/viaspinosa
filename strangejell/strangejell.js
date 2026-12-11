@@ -71,7 +71,7 @@
       var list = (L.works || []).filter(function (w) { return V.pick(w.kind) === x.k; });
       if (!list.length) h.push('<div class="entry"><p>' + tx("[работы появятся здесь]") + '</p></div>');
       list.forEach(function (w) {
-        h.push('<a class="entry" href="' + wurl(w) + '">' + V.img(w.cover, w.ph, w.title) +
+        h.push('<a class="entry" href="' + wurl(w) + '">' + V.img(w.cover, w.ph, w.title, null, "(max-width: 900px) 66vw, 25vw") +
           '<div class="meta"><i>' + tx(w.title) + '</i>' + (w.year ? ' / ' + esc(w.year) : '') + '</div>' +
           '<p>' + tx(w.line) + '</p><span class="tag"><b>' + esc(ktag(x)) + '</b>' + (filled(w.role) ? ' · ' + tx(w.role) : '') + '</span></a>');
       });

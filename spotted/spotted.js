@@ -34,7 +34,7 @@
       h.push('<div class="col" id="' + k + '"><div class="meta chead">' + esc(CATS[k]) + '</div>');
       P.filter(function (p) { return p.cat === k; }).forEach(function (p) {
         if (p.short) { h.push('<div class="entry short"><div class="meta"><i>' + tx(p.title) + '</i>' + (p.year ? ' / ' + esc(p.year) : '') + '</div><p>' + tx(p.line) + '</p><span class="tag">' + esc(p.tags || "") + '</span></div>'); return; }
-        h.push('<a class="entry" href="' + url(p) + '">' + (p.cover || p.ph ? V.img(p.cover, p.ph, p.title) : '') +
+        h.push('<a class="entry" href="' + url(p) + '">' + (p.cover || p.ph ? V.img(p.cover, p.ph, p.title, null, "(max-width: 900px) 66vw, 20vw") : '') +
           '<div class="meta"><i>' + tx(p.title) + '</i>' + (p.year ? ' / ' + esc(p.year) : '') + '</div>' +
           '<p>' + tx(p.line) + '</p><span class="tag">' + esc(p.tags || "") + (p.demo ? ' · <b class="demo-tag">' + esc(UI("демо")) + '</b>' : '') + '</span></a>');
       });
@@ -81,9 +81,10 @@
     var byW = imgs.some(function (m) { return m.w; });
     g.push('<div class="pgal">' + imgs.map(function (m, n) {
       var w = { full: "full", half: "half", third: "third" }[m.w] || "full";
+      var SZ = !byW ? "(max-width: 900px) 66vw, 50vw" : { full: "(max-width: 900px) 66vw, 50vw", half: "(max-width: 900px) 66vw, 25vw", third: "(max-width: 900px) 33vw, 17vw" }[w];
       return '<figure ' + (byW ? 'class="w-' + w + '"' : 'style="' + place[n % 3] + '"') + '>' + (m.video && /^\/assets\/video\/[\w\/.-]+\.mp4$/.test(m.video)
         ? '<video class="pic" src="' + m.video + '"' + (m.src ? ' poster="' + esc(m.src) + '"' : '') + ' controls playsinline preload="none" style="aspect-ratio:' + esc(String(m.ratio || "9:16").replace(":", "/")) + '"></video>'
-        : (m.href && /^\/spotted\/demo\/[\w\/-]*$/.test(m.href) ? '<a href="' + m.href + '">' + V.img(m.src, m.ratio, m.cap, m.label) + '</a>' : V.img(m.src, m.ratio, m.cap, m.label))) + '<figcaption>' + tx(m.cap || '[подпись]') + '</figcaption></figure>';
+        : (m.href && /^\/spotted\/demo\/[\w\/-]*$/.test(m.href) ? '<a href="' + m.href + '">' + V.img(m.src, m.ratio, m.cap, m.label, SZ) + '</a>' : V.img(m.src, m.ratio, m.cap, m.label, SZ))) + '<figcaption>' + tx(m.cap || '[подпись]') + '</figcaption></figure>';
     }).join("") + '</div></div>');
     g.push('<div class="bottom"><a href="/spotted/">← ' + esc(UI("все проекты")) + '</a><span>viaspinosa.art / spotted</span><a href="' + url(nx) + '">дальше →</a></div>');
     root.innerHTML = g.join("");

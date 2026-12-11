@@ -82,12 +82,26 @@
 
   /* картинка из tools/images.py: src без размера и расширения, например "/assets/img/spotted/veranda/01".
      Пока картинки нет, рисуется серая плашка нужной пропорции с подписью. */
-  function img(src, ratio, alt, label) {
+  /* sizes — какой ширины картинка на экране: по нему браузер берёт 400, 800 или 1600 пикселей.
+     Пока картинка грузится, на её месте пульсирует плашка; загрузилась — плавно проявляется. */
+  function img(src, ratio, alt, label, sizes) {
     var ar = String(ratio || "4:3").replace(":", "/");
     if (!src || typeof src !== "string" || !/^\/assets\/img\/[\w\/.-]+$/.test(src))
       return '<div class="ph" style="aspect-ratio:' + esc(ar) + '">' + esc(label || ratio || "") + '</div>';
-    return '<img class="pic" src="' + src + '-800.webp" srcset="' + src + '-800.webp 800w, ' + src + '-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw"' +
-      ' alt="' + esc(nb(pick(alt)).replace(/[\[\]]/g, "")) + '" loading="lazy" decoding="async" style="aspect-ratio:' + esc(ar) + '">';
+    imgStyle();
+    return '<img class="pic" src="' + src + '-800.webp" srcset="' + src + '-400.webp 400w, ' + src + '-800.webp 800w, ' + src + '-1600.webp 1600w" sizes="' + esc(sizes || "(max-width: 900px) 66vw, 50vw") + '"' +
+      ' alt="' + esc(nb(pick(alt)).replace(/[\[\]]/g, "")) + '" loading="lazy" decoding="async" onload="this.classList.add(\'ok\')" onerror="this.classList.add(\'ok\')" style="aspect-ratio:' + esc(ar) + '">';
+  }
+  var imgStyled = false;
+  function imgStyle() {
+    if (imgStyled) return; imgStyled = true;
+    var st = document.createElement("style");
+    st.textContent = "img.pic{color:transparent;animation:picwait 1.4s ease-in-out infinite}" +
+      "img.pic.ok{animation:picin .45s ease both}" +
+      "@keyframes picin{from{opacity:0}to{opacity:1}}" +
+      "@keyframes picwait{0%,100%{background-color:var(--ph)}50%{background-color:color-mix(in srgb,var(--ph) 70%,var(--f,#888))}}" +
+      "@media (prefers-reduced-motion:reduce){img.pic{animation:none;transition:none}}";
+    document.head.appendChild(st);
   }
 
   /* типографика для готового текста на странице: пройти по всем текстовым узлам */

@@ -4,7 +4,7 @@
 Картинки проектов:
     python3 tools/images.py materials/
   Берёт все JPG, PNG, WebP и HEIC из папки (с подпапками), поворачивает по EXIF, убирает метаданные (геометку, модель телефона),
-  делает две ширины, 800 и 1600 пикселей (меньше исходника не увеличивает), в формате WebP и кладёт в assets/img/,
+  делает три ширины, 400, 800 и 1600 пикселей (меньше исходника не увеличивает), в формате WebP и кладёт в assets/img/,
   повторяя структуру подпапок:
       materials/spotted/veranda/01.jpg -> assets/img/spotted/veranda/01-800.webp и 01-1600.webp
   В данных проекта картинку указывают без размера и расширения: "/assets/img/spotted/veranda/01".
@@ -23,7 +23,8 @@ from PIL import Image, ImageOps
 Image.MAX_IMAGE_PIXELS = None
 
 ROOT = Path(__file__).resolve().parent.parent
-WIDTHS = (800, 1600)
+WIDTHS = (400, 800, 1600)
+QUALITY = {400: 72, 800: 78, 1600: 80}   # миниатюрам хватает меньшего качества
 EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif"}
 try:
     import pillow_heif; pillow_heif.register_heif_opener()   # фото с айфона
@@ -70,7 +71,7 @@ def process_folder(src, out):
             t = im if tw == w else im.resize((tw, round(h * tw / w)), Image.LANCZOS)
             dst = out / f"{slug}-{target}.webp"
             dst.parent.mkdir(parents=True, exist_ok=True)
-            t.save(dst, "WEBP", quality=82, method=6)
+            t.save(dst, "WEBP", quality=QUALITY[target], method=6)
         try: key = "/" + str((out / slug).resolve().relative_to(ROOT)).replace("\\", "/")
         except ValueError: key = "/assets/img/" + slug   # папка вне сайта: адрес как будто она в assets/img
         manifest[key] = {"w": w, "h": h, "ratio": round(w / h, 4)}
