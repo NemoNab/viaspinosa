@@ -110,7 +110,10 @@
           x += Math.sin(tt / 3100 + i * 1.7) * 6; y += Math.cos(tt / 3700 + i * 2.3) * 6;
         }
         p.style.left = x + "px"; p.style.top = y + "px";
-        var l = lines[i]; l.setAttribute("x1", b.cx); l.setAttribute("y1", b.cy); l.setAttribute("x2", x); l.setAttribute("y2", y);
+        /* луч начинается от края солнца (эллипс по размеру текста), а не из центра — чтобы не ложился на текст и контакты */
+        var dx = x - b.cx, dy = y - b.cy, ea = sun.offsetWidth / 2 + 6, eb = sun.offsetHeight / 2 + 6, t = 1 / Math.sqrt(dx * dx / (ea * ea) + dy * dy / (eb * eb));
+        if (t > 1) t = 1;
+        var l = lines[i]; l.setAttribute("x1", b.cx + dx * t); l.setAttribute("y1", b.cy + dy * t); l.setAttribute("x2", x); l.setAttribute("y2", y);
       });
     }
     function loop(now) { if (!document.body.contains(st)) return; frame(now); if (!still) requestAnimationFrame(loop); }
