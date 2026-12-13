@@ -56,11 +56,14 @@
   .planet.has:hover .lab, .planet.has:focus-visible .lab { opacity: 0; }
   .planet.has:hover .pcap, .planet.has:focus-visible .pcap { opacity: 1; }
 }
+.mlang { display: none; position: absolute; top: 14px; right: 16px; z-index: 6; font: 400 11px/1 var(--mono); letter-spacing: .06em; color: var(--m); }
+.mlang b { font-weight: 400; color: var(--i); } .mlang a { color: var(--m); }
 .sun .soc { display: flex; gap: 8px 18px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
 .sun .soc a { font: 400 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--i); border-bottom: 1px solid var(--ln2); padding-bottom: 4px; }
 .sun .soc a:hover { color: var(--f); border-color: var(--f); }
 @media (max-width: 700px) {
   body[data-page="home"].sj .top { display: none; }
+  .mlang { display: block; }
   .sunstage { min-height: 0; }
   .sun { width: 270px; padding: 10px; }
   .sun canvas { width: 88px; height: 88px; }

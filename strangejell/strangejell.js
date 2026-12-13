@@ -54,7 +54,7 @@
     var PL = K.map(function (x, n) { return { label: kname(x), href: BASE + x.slug + "/", k: x.k, a: ANG[x.k] != null ? ANG[x.k] : -90 + n * 72 }; });
     PL.splice(3, 0, { label: "cv", href: BASE + "cv/", k: "", a: 15 });
     PL.forEach(function (p, n) { p.n = "0" + (n + 1); p.w = p.k ? pickOne(covers(p.k)) : null; });
-    var h = [draft, top(""), '<div class="sunstage" id="stage"><svg class="rays" aria-hidden="true"></svg><div class="orbit" aria-hidden="true"></div>'];
+    var h = [draft, top(""), '<div class="sunstage" id="stage"><svg class="rays" aria-hidden="true"></svg><div class="orbit" aria-hidden="true"></div><div class="mlang">' + V.langSwitch() + '</div>'];
     h.push('<div class="sun"><canvas class="gava" data-photo="/assets/liza.jpg" width="300" height="300" aria-hidden="true"></canvas><h1>' + tx(me.name || "Лиза Конышева") + '</h1><p>' + tx(me.desc || "") + '</p>' +
       (stText ? '<div class="status">' + tx(stText) + '</div>' : '') + '<div class="soc">' + contactLinks().split("<br>").join("") + '</div></div>');
     PL.forEach(function (p) {
