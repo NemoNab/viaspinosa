@@ -56,13 +56,13 @@
     PL.forEach(function (p, n) { p.n = "0" + (n + 1); p.w = p.k ? pickOne(covers(p.k)) : null; });
     var h = [draft, top(""), '<div class="sunstage" id="stage"><svg class="rays" aria-hidden="true"></svg><div class="orbit" aria-hidden="true"></div>'];
     h.push('<div class="sun"><canvas class="gava" data-photo="/assets/liza.jpg" width="300" height="300" aria-hidden="true"></canvas><h1>' + tx(me.name || "Лиза Конышева") + '</h1><p>' + tx(me.desc || "") + '</p>' +
-      (stText ? '<div class="status">' + tx(stText) + '</div>' : '') + '</div>');
+      (stText ? '<div class="status">' + tx(stText) + '</div>' : '') + '<div class="soc">' + contactLinks().split("<br>").join("") + '</div></div>');
     PL.forEach(function (p) {
       var im = p.w ? '<span class="im"><img src="' + p.w.cover + '-400.webp" alt="" loading="lazy" decoding="async"></span>' : '<span class="im"></span>';
       var cap = p.w ? '<span class="pcap">' + esc(p.label) + ' — ' + esc(V.pick(p.w.title).replace(/[\[\]]/g, "")) + (p.w.year ? ' · ' + esc(p.w.year) : '') + '</span>' : '';
       h.push('<a class="planet' + (p.w ? ' has' : '') + '" href="' + p.href + '" data-a="' + p.a + '">' + im + '<span class="lab"><span class="k">' + p.n + '</span><b>' + esc(p.label) + '</b></span>' + cap + '</a>');
     });
-    h.push('<div class="soc">' + contactLinks().split("<br>").join("") + '</div></div>');
+    h.push('</div>');
     root.innerHTML = h.join("");
     V.gava(root);
     sunMotion(document.getElementById("stage"));
@@ -81,12 +81,16 @@
       p.addEventListener("blur", function () { lines[i].classList.remove("hot"); });
     });
     function layout() {
-      var W = st.clientWidth, cx = W / 2, cy = sun.offsetTop, m = W <= 700;
+      var m = st.clientWidth <= 700;
+      /* телефон: всё солнце в один экран без прокрутки */
+      if (m) { st.style.height = Math.max(560, innerHeight - st.getBoundingClientRect().top - scrollY) + "px"; sun.style.top = Math.round(st.clientHeight * 0.53) + "px"; }
+      else { st.style.height = ""; sun.style.top = ""; }
+      var W = st.clientWidth, H = st.clientHeight, cx = W / 2, cy = sun.offsetTop;
       var rx = m ? W * 0.34 : Math.min(W * 0.4, 640), ry = m ? cy - 110 : Math.min(st.clientHeight * 0.4, cy - 115, 360);
       orb.style.cssText = m ? "display:none" : "left:" + (cx - rx) + "px;top:" + (cy - ry) + "px;width:" + 2 * rx + "px;height:" + 2 * ry + "px";
       base = P.map(function (p) {
         var a = +p.getAttribute("data-a") * Math.PI / 180;
-        if (m) { var mp = { "-90": [cx, cy - ry], "-155": [W * 0.2, cy - ry * 0.55], "-25": [W * 0.8, cy - ry * 0.55], "15": [W * 0.78, cy + ry * 0.95], "165": [W * 0.22, cy + ry * 0.95] }[p.getAttribute("data-a")]; if (mp) return { x: mp[0], y: mp[1], cx: cx, cy: cy }; }
+        if (m) { var mp = { "-90": [cx, 62], "-155": [W * 0.18, H * 0.19], "-25": [W * 0.82, H * 0.19], "15": [W * 0.8, H - 74], "165": [W * 0.2, H - 74] }[p.getAttribute("data-a")]; if (mp) return { x: mp[0], y: mp[1], cx: cx, cy: cy }; }
         return { a: a, rx: rx, ry: ry, x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a), cx: cx, cy: cy };
       });
       frame(performance.now(), true);
