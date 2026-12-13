@@ -18,7 +18,7 @@ window.LIZA = {
 
   /* лучшие работы. kind: анимация, иллюстрация, объекты (скульптура, текстиль, гравюра) или рандом. cover — картинка для списка и планеты */
   works: [
-    { id: "poka-tikayut", kind: "анимация", title: "«Пока ещё тикают»", year: "2026", role: "анимационные вставки", client: "[для кого]", ph: "16:9", line: "[одна строка о сути]" },
+    { id: "poka-tikayut", cover: "/assets/img/spotted/torzhishche/02" /* временно: чужая картинка, чтобы посмотреть планету */, kind: "анимация", title: "«Пока ещё тикают»", year: "2026", role: "анимационные вставки", client: "[для кого]", ph: "16:9", line: "[одна строка о сути]" },
     { id: "galilei", kind: "анимация", title: "«Галилей»", year: "2026", role: "две анимации в технике перекладки", client: "Московский планетарий", ph: "16:9", line: "[одна строка о сути]", url: "https://planetarium-moscow.ru/afisha/galilei-i-tayny-nebesnykh-sfer-205" },
     { id: "lunnyi-sad", kind: "анимация", title: "«Лунный сад»", year: "2026", role: "анимация", client: "фильм Евгении Хазихановой", ph: "16:9", line: "[одна строка о сути]" },
     { id: "yeltsin-masterclass", kind: "анимация", title: "Мастер-класс в арт-галерее", year: "2026", role: "анимация", client: "Ельцин Центр", ph: "16:9", line: "[одна строка о сути]", url: "https://www.instagram.com/reel/Ddoeu2wIUgX/" },

@@ -55,7 +55,7 @@
     PL.splice(3, 0, { label: "cv", href: BASE + "cv/", k: "", a: 15 });
     PL.forEach(function (p, n) { p.n = "0" + (n + 1); p.w = p.k ? pickOne(covers(p.k)) : null; });
     var h = [draft, top(""), '<div class="sunstage" id="stage"><svg class="rays" aria-hidden="true"></svg><div class="orbit" aria-hidden="true"></div>'];
-    h.push('<div class="sun"><canvas class="gava" data-photo="/assets/liza.jpg" width="192" height="192" aria-hidden="true"></canvas><h1>' + tx(me.name || "Лиза Конышева") + '</h1><p>' + tx(me.desc || "") + '</p>' +
+    h.push('<div class="sun"><canvas class="gava" data-photo="/assets/liza.jpg" width="300" height="300" aria-hidden="true"></canvas><h1>' + tx(me.name || "Лиза Конышева") + '</h1><p>' + tx(me.desc || "") + '</p>' +
       (stText ? '<div class="status">' + tx(stText) + '</div>' : '') + '</div>');
     PL.forEach(function (p) {
       var im = p.w ? '<span class="im"><img src="' + p.w.cover + '-400.webp" alt="" loading="lazy" decoding="async"></span>' : '<span class="im"></span>';
@@ -82,12 +82,12 @@
     });
     function layout() {
       var W = st.clientWidth, cx = W / 2, cy = sun.offsetTop, m = W <= 700;
-      var rx = m ? W * 0.34 : Math.min(W * 0.33, 480), ry = m ? cy - 110 : Math.min(st.clientHeight * 0.36, 300);
+      var rx = m ? W * 0.34 : Math.min(W * 0.4, 640), ry = m ? cy - 110 : Math.min(st.clientHeight * 0.4, cy - 115, 360);
       orb.style.cssText = m ? "display:none" : "left:" + (cx - rx) + "px;top:" + (cy - ry) + "px;width:" + 2 * rx + "px;height:" + 2 * ry + "px";
       base = P.map(function (p) {
         var a = +p.getAttribute("data-a") * Math.PI / 180;
         if (m) { var mp = { "-90": [cx, cy - ry], "-155": [W * 0.2, cy - ry * 0.55], "-25": [W * 0.8, cy - ry * 0.55], "15": [W * 0.78, cy + ry * 0.95], "165": [W * 0.22, cy + ry * 0.95] }[p.getAttribute("data-a")]; if (mp) return { x: mp[0], y: mp[1], cx: cx, cy: cy }; }
-        return { x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a), cx: cx, cy: cy };
+        return { a: a, rx: rx, ry: ry, x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a), cx: cx, cy: cy };
       });
       frame(performance.now(), true);
     }
@@ -96,8 +96,15 @@
       if (!hold || force) tt += hold ? 0 : (now - (frame.last || now)); frame.last = now;
       P.forEach(function (p, i) {
         var b = base[i]; if (!b) return;
-        var dx = still ? 0 : Math.sin(tt / 4200 + i * 1.7) * 9, dy = still ? 0 : Math.cos(tt / 5100 + i * 2.3) * 7;
-        var x = b.x + dx, y = b.y + dy;
+        /* движение: планета скользит по орбите туда-обратно (±7°), орбита чуть «дышит», сверху лёгкое покачивание */
+        var x = b.x, y = b.y;
+        if (!still) {
+          if (b.a != null) {
+            var a = b.a + Math.sin(tt / 9000 + i * 1.3) * 0.12, k = 1 + Math.sin(tt / 7000 + i) * 0.03;
+            x = b.cx + b.rx * k * Math.cos(a); y = b.cy + b.ry * k * Math.sin(a);
+          }
+          x += Math.sin(tt / 3100 + i * 1.7) * 6; y += Math.cos(tt / 3700 + i * 2.3) * 6;
+        }
         p.style.left = x + "px"; p.style.top = y + "px";
         var l = lines[i]; l.setAttribute("x1", b.cx); l.setAttribute("y1", b.cy); l.setAttribute("x2", x); l.setAttribute("y2", y);
       });

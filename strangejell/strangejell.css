@@ -33,10 +33,10 @@
 .sunstage .rays line { stroke: var(--ln2); stroke-width: 1; stroke-dasharray: 2 4; transition: stroke .2s; }
 .sunstage .rays line.hot { stroke: var(--f); stroke-dasharray: none; }
 .sunstage .orbit { position: absolute; border: 1px solid var(--ln); border-radius: 50%; pointer-events: none; }
-.sun { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 360px; padding: 20px; text-align: center; background: var(--bg); border-radius: 50%; z-index: 2;
+.sun { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 440px; padding: 20px; text-align: center; background: var(--bg); border-radius: 50%; z-index: 2;
   display: flex; flex-direction: column; align-items: center; }
-.sun canvas { width: 96px; height: 96px; border-radius: 50%; color: var(--f); }
-.sun h1 { font: 500 30px/1 var(--mono); letter-spacing: -.05em; text-transform: lowercase; margin: 14px 0 10px; color: var(--f); }
+.sun canvas { width: 150px; height: 150px; border-radius: 50%; color: var(--f); }
+.sun h1 { font: 500 46px/1 var(--mono); letter-spacing: -.05em; text-transform: lowercase; margin: 14px 0 10px; color: var(--f); }
 .sun p { margin: 0 0 16px; max-width: 28ch; color: var(--t); }
 .sun .status { align-self: center; border-color: var(--ln2); }
 .planet { position: absolute; left: 50%; top: 50%; width: 132px; height: 132px; margin: -66px 0 0 -66px; border-radius: 50%; z-index: 3;
@@ -62,8 +62,8 @@
 @media (max-width: 700px) {
   .sunstage { height: auto; min-height: 920px; }
   .sun { width: 250px; padding: 14px; top: 450px; }
-  .sun canvas { width: 72px; height: 72px; }
-  .sun h1 { font-size: 24px; }
+  .sun canvas { width: 96px; height: 96px; }
+  .sun h1 { font-size: 30px; }
   .sun p { font-size: 13px; }
   .planet { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: var(--ph); }
   .planet .im { opacity: 1; }
@@ -89,3 +89,12 @@
 .sj .cvabout { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; padding: 48px 24px 0; }
 .sj .cvabout p { margin: 0 0 10px; color: var(--t); max-width: 60ch; }
 @media (max-width: 900px) { .sj .cvabout { grid-template-columns: 1fr; } }
+@media (min-width: 701px) and (max-height: 820px) {
+  .sun canvas { width: 104px; height: 104px; }
+  .sun h1 { font-size: 36px; margin: 10px 0 8px; }
+  .sun p { margin-bottom: 10px; }
+  .planet { width: 116px; height: 116px; margin: -58px 0 0 -58px; }
+  .planet.has:hover, .planet.has:focus-visible { width: 170px; height: 170px; margin: -85px 0 0 -85px; }
+}
+/* у верхней планеты подпись сбоку, чтобы не наезжать на портрет */
+.planet[data-a="-90"] .pcap { top: 50%; left: calc(100% + 14px); transform: translateY(-50%); }
