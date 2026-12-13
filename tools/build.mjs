@@ -8,7 +8,7 @@ import vm from "node:vm";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const SITE_URL = "https://viaspinosa.art";
-const RESERVED = new Set(["cv", "p", "w", "demo", "assets"]);
+const RESERVED = new Set(["cv", "p", "w", "demo", "assets", "animation", "illustration", "objects", "random"]);
 
 function load(file) {
   const ctx = { window: {} };
@@ -114,6 +114,12 @@ for (const w of works) {
   write(`strangejell/${w.id}/index.html`, page({
     title: `${plain(w.title)} · Лиза Конышева · viaspinosa.art`, desc: plain(w.line) || `Работа Лизы Конышевой.`,
     url: `/strangejell/${w.id}/`, css: LZCSS, scripts: lzScripts, body: `data-page="work" data-id="${w.id}"` }));
+}
+for (const k of LZ.kinds || []) {
+  if (!k.slug) continue;
+  write(`strangejell/${k.slug}/index.html`, page({
+    title: `${k.k[0].toUpperCase() + k.k.slice(1)} · Лиза Конышева · viaspinosa.art`, desc: `Лиза Конышева: ${k.k}.`,
+    url: `/strangejell/${k.slug}/`, css: LZCSS, scripts: lzScripts, body: `data-page="kind" data-kind="${k.slug}"` }));
 }
 write("strangejell/cv/index.html", page({
   title: "Лиза Конышева — CV · viaspinosa.art", desc: "CV Лизы Конышевой: образование, опыт, выставки, программы.",

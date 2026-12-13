@@ -12,10 +12,11 @@ window.LIZA = {
     { years: "2021–2024", url: "https://media.viaspinosa.art/showreel-2021-2024.mp4", poster: "https://media.viaspinosa.art/showreel-2021-2024.jpg", caption: "[подпись: что в шоуриле]" }
   ],
 
-  /* направления: порядок фильтров и метки на карточках. kind у работы — одно из k */
-  kinds: [{ k: "анимация", tag: "[А]", en: "animation", tagEn: "[A]" }, { k: "иллюстрация", tag: "[И]", en: "illustration", tagEn: "[I]" }, { k: "объекты", tag: "[О]", en: "objects", tagEn: "[O]" }],
+  /* направления: порядок планет и экраны /strangejell/<slug>/. kind у работы — одно из k; «рандом» — всё, что не попало в остальные */
+  kinds: [{ k: "анимация", slug: "animation", tag: "[А]", en: "animation", tagEn: "[A]" }, { k: "иллюстрация", slug: "illustration", tag: "[И]", en: "illustration", tagEn: "[I]" },
+    { k: "объекты", slug: "objects", tag: "[О]", en: "objects", tagEn: "[O]" }, { k: "рандом", slug: "random", tag: "[Р]", en: "random", tagEn: "[R]" }],
 
-  /* 8–15 лучших работ. kind: анимация, иллюстрация, объекты (скульптура, текстиль, гравюра) */
+  /* лучшие работы. kind: анимация, иллюстрация, объекты (скульптура, текстиль, гравюра) или рандом. cover — картинка для списка и планеты */
   works: [
     { id: "poka-tikayut", kind: "анимация", title: "«Пока ещё тикают»", year: "2026", role: "анимационные вставки", client: "[для кого]", ph: "16:9", line: "[одна строка о сути]" },
     { id: "galilei", kind: "анимация", title: "«Галилей»", year: "2026", role: "две анимации в технике перекладки", client: "Московский планетарий", ph: "16:9", line: "[одна строка о сути]", url: "https://planetarium-moscow.ru/afisha/galilei-i-tayny-nebesnykh-sfer-205" },

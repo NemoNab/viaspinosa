@@ -1,28 +1,16 @@
-/* Раздел Лизы: сетка «Дневника», как у Сергея (подключается после /spotted/spotted.css).
-   5 колонок, сверху шоурил на три средние. Цвета берутся из её светлой палитры в strangejell.js. */
+/* Раздел Лизы (подключается после /spotted/spotted.css): главная — «солнышко» с планетами-направлениями,
+   экраны направлений — сетка работ, у анимации сверху шоурил. Цвета — из её светлой палитры в strangejell.js. */
 .sj .pill, .sj .status { border-color: var(--ln2); }
 .sj .pill.main { background: var(--f); color: var(--bg); border-color: var(--f); }
 .sj .pill.main:hover { background: transparent; color: var(--f); }
 .sj .draft { background: var(--f); color: var(--bg); }
 .sj .ph { color: var(--m); }
-.sj .cols { grid-template-rows: auto 1fr; }
-.sj .col.profile { grid-column: 1; grid-row: 1 / 3; }
-.sj .reelrow { grid-column: 2 / 5; grid-row: 1; border-left: 1px solid var(--ln); border-bottom: 1px solid var(--ln); padding: 24px 20px 32px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.sj .reelrow .rhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .sj .years { display: flex; gap: 6px; flex-wrap: wrap; }
 .sj .years button { font: 400 11px/1 var(--mono); letter-spacing: .06em; background: none; color: var(--i); border: 1px solid var(--ln2); border-radius: 99px; padding: 8px 12px; cursor: pointer; }
 .sj .years button.on { background: var(--f); color: var(--bg); border-color: var(--f); }
 .sj .reelbox video, .sj .reelbox iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: #000; }
 .sj .reelbox p { margin: 10px 0 0; color: var(--t); max-width: 60ch; }
-.sj .col.k1 { grid-column: 2; grid-row: 2; } .sj .col.k2 { grid-column: 3; grid-row: 2; } .sj .col.k3 { grid-column: 4; grid-row: 2; }
-.sj .col.side { grid-column: 5; grid-row: 1 / 3; }
 .sj .tag b { font-weight: 400; color: var(--i); }
-@media (max-width: 900px) {
-  .sj .col.profile, .sj .reelrow, .sj .col.k1, .sj .col.k2, .sj .col.k3, .sj .col.side { grid-column: auto; grid-row: auto; }
-  .sj .reelrow { border-left: 0; border-top: 1px solid var(--ln); border-bottom: 0; padding: 24px 16px 28px; }
-}
-.sj .about p { margin: 0 0 10px; color: var(--t); } .sj .about p:last-child { margin-bottom: 0; }
-.sj .side a:hover, .sj .about a:hover { color: var(--f); }
 /* CV Лизы */
 .sj .cvgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 48px 24px 80px; }
 .sj .cvblock .n { font: 400 13px/1 var(--mono); color: var(--m); }
@@ -36,3 +24,68 @@
 .sj .cvhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
 .sj .cvava { width: 168px; height: 168px; border-radius: 50%; color: var(--f); flex: none; }
 @media (max-width: 760px) { .sj .cvava { width: 96px; height: 96px; } }
+
+/* ---------- главная: «солнышко» и планеты ---------- */
+@media (min-width: 901px) { .sj .top { grid-template-columns: 1.1fr repeat(4, 1fr) 1.3fr; } }
+.sunstage { position: relative; height: calc(100vh - 56px); min-height: 680px; overflow: hidden; }
+.sj .draft + .top + .sunstage { height: calc(100vh - 56px - 30px); }
+.sunstage .rays { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sunstage .rays line { stroke: var(--ln2); stroke-width: 1; stroke-dasharray: 2 4; transition: stroke .2s; }
+.sunstage .rays line.hot { stroke: var(--f); stroke-dasharray: none; }
+.sunstage .orbit { position: absolute; border: 1px solid var(--ln); border-radius: 50%; pointer-events: none; }
+.sun { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 360px; padding: 20px; text-align: center; background: var(--bg); border-radius: 50%; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; }
+.sun canvas { width: 96px; height: 96px; border-radius: 50%; color: var(--f); }
+.sun h1 { font: 500 30px/1 var(--mono); letter-spacing: -.05em; text-transform: lowercase; margin: 14px 0 10px; color: var(--f); }
+.sun p { margin: 0 0 16px; max-width: 28ch; color: var(--t); }
+.sun .status { align-self: center; border-color: var(--ln2); }
+.planet { position: absolute; left: 50%; top: 50%; width: 132px; height: 132px; margin: -66px 0 0 -66px; border-radius: 50%; z-index: 3;
+  background: color-mix(in srgb, var(--i) 8%, var(--bg)); color: var(--i); text-decoration: none;
+  display: flex; align-items: center; justify-content: center; text-align: center; transition: width .25s, height .25s, margin .25s, background .2s; }
+.planet .im { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; opacity: 0; transition: opacity .25s; }
+.planet .im img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.planet .lab { position: relative; display: flex; flex-direction: column; gap: 6px; font: 400 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.planet .lab .k { font-size: 11px; color: var(--m); }
+.planet .lab b { font-weight: 400; }
+.planet .pcap { position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); white-space: nowrap; font: 400 10px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--f); opacity: 0; transition: opacity .2s; pointer-events: none; }
+@media (hover: hover) and (min-width: 701px) {
+  .planet:hover, .planet:focus-visible { background: var(--f); color: var(--bg); outline: none; z-index: 5; }
+  .planet:hover .lab .k, .planet:focus-visible .lab .k { color: var(--bg); }
+  .planet.has:hover, .planet.has:focus-visible { width: 200px; height: 200px; margin: -100px 0 0 -100px; background: transparent; }
+  .planet.has:hover .im, .planet.has:focus-visible .im { opacity: 1; box-shadow: 0 0 0 3px var(--f); }
+  .planet.has:hover .lab, .planet.has:focus-visible .lab { opacity: 0; }
+  .planet.has:hover .pcap, .planet.has:focus-visible .pcap { opacity: 1; }
+}
+.sunstage .soc { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; width: 90%; z-index: 2; }
+.sunstage .soc a { font: 400 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--i); border-bottom: 1px solid var(--ln2); padding-bottom: 4px; }
+.sunstage .soc a:hover { color: var(--f); border-color: var(--f); }
+@media (max-width: 700px) {
+  .sunstage { height: auto; min-height: 920px; }
+  .sun { width: 250px; padding: 14px; top: 450px; }
+  .sun canvas { width: 72px; height: 72px; }
+  .sun h1 { font-size: 24px; }
+  .sun p { font-size: 13px; }
+  .planet { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: var(--ph); }
+  .planet .im { opacity: 1; }
+  .planet .lab { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10px; }
+  .planet .lab .k { display: none; }
+  .planet:not(.has) .lab { position: relative; top: auto; left: auto; transform: none; }
+  .planet:not(.has) .lab .k { display: block; }
+  .planet .pcap { display: none; }
+  .sunstage .soc { bottom: 24px; gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .planet, .planet .im, .sunstage .rays line { transition: none; } }
+
+/* ---------- экран направления ---------- */
+.sj .reelwide { padding: 8px 24px 40px; border-bottom: 1px solid var(--ln); display: flex; flex-direction: column; gap: 16px; }
+.sj .reelwide .rhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sj .reelwide .reelbox { max-width: 960px; }
+.sj .reelwide .reelbox video, .sj .reelwide .reelbox iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: #000; }
+.sj .kgrid { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--ln); }
+.sj .kgrid .entry { padding: 24px 20px 32px; border-right: 1px solid var(--ln); border-bottom: 1px solid var(--ln); }
+.sj .kgrid .entry:nth-child(4n) { border-right: 0; }
+@media (max-width: 900px) { .sj .kgrid { grid-template-columns: 1fr 1fr; } .sj .kgrid .entry:nth-child(2n) { border-right: 0; } }
+@media (max-width: 560px) { .sj .kgrid { grid-template-columns: 1fr; } .sj .kgrid .entry { padding: 24px 20px 32px; border-right: 0; } }
+.sj .cvabout { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; padding: 48px 24px 0; }
+.sj .cvabout p { margin: 0 0 10px; color: var(--t); max-width: 60ch; }
+@media (max-width: 900px) { .sj .cvabout { grid-template-columns: 1fr; } }
