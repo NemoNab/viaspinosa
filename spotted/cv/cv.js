@@ -16,7 +16,7 @@
 
   if (C.draft) h.push('<div class="draft">' + esc(UI("черновик · тексты в работе")) + '</div>');
   h.push('<div class="wrap">');
-  h.push('<div class="bar"><a href="/spotted/">← ' + esc(UI("раздел")) + '</a>' +
+  h.push('<div class="bar"><a href="/spotted/">← ' + esc(UI("портфолио")) + '</a>' +
     '<span class="st">' + (stText ? '● ' + tx(stText) + '<span class="sep"> · </span>' : '') + H.langSwitch() + '</span></div>');
 
   /* шапка: имя и фраза, контакты */
