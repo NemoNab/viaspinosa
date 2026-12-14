@@ -123,5 +123,75 @@
   "h": 1280,
   "ratio": 0.8,
   "w": 1024
+ },
+ "/assets/img/spotted/veranda/01": {
+  "h": 3333,
+  "ratio": 1.5002,
+  "w": 5000
+ },
+ "/assets/img/spotted/veranda/02": {
+  "h": 3333,
+  "ratio": 1.5002,
+  "w": 5000
+ },
+ "/assets/img/spotted/veranda/03": {
+  "h": 3333,
+  "ratio": 1.5002,
+  "w": 5000
+ },
+ "/assets/img/spotted/veranda/04": {
+  "h": 3333,
+  "ratio": 1.5002,
+  "w": 5000
+ },
+ "/assets/img/spotted/veranda/05": {
+  "h": 3333,
+  "ratio": 1.5002,
+  "w": 5000
+ },
+ "/assets/img/spotted/veranda/06": {
+  "h": 780,
+  "ratio": 1.5,
+  "w": 1170
+ },
+ "/assets/img/spotted/veranda/07": {
+  "h": 780,
+  "ratio": 1.5,
+  "w": 1170
+ },
+ "/assets/img/spotted/veranda/08": {
+  "h": 780,
+  "ratio": 1.5,
+  "w": 1170
+ },
+ "/assets/img/spotted/veranda/09": {
+  "h": 780,
+  "ratio": 1.5,
+  "w": 1170
+ },
+ "/assets/img/spotted/veranda/10": {
+  "h": 780,
+  "ratio": 1.5,
+  "w": 1170
+ },
+ "/assets/img/spotted/veranda/11": {
+  "h": 780,
+  "ratio": 1.5,
+  "w": 1170
+ },
+ "/assets/img/spotted/veranda/12": {
+  "h": 780,
+  "ratio": 1.5,
+  "w": 1170
+ },
+ "/assets/img/spotted/veranda/13": {
+  "h": 780,
+  "ratio": 1.5,
+  "w": 1170
+ },
+ "/assets/img/spotted/veranda/14": {
+  "h": 780,
+  "ratio": 1.5,
+  "w": 1170
  }
 }

@@ -24,7 +24,24 @@ window.PROJECTS = [
 
   /* пиар и проекты */
   { id: "veranda", cat: "pr", title: "Фестиваль «Веранда»", year: "2025, 2026", ph: "3:2", tags: "[Л]",
-    line: "[подпись]", where: "Ельцин Центр, Екатеринбург", role: "[роль]" },
+    line: "[подпись]", where: "Ельцин Центр, Екатеринбург", role: "[роль]",
+    cover: "/assets/img/spotted/veranda/01",
+    images: [
+      { src: "/assets/img/spotted/veranda/01", ratio: "3:2", w: "full", cap: "2026, фото: Любовь Кабалинова" },
+      { src: "/assets/img/spotted/veranda/02", ratio: "3:2", w: "half", cap: "2026, фото: Любовь Кабалинова" },
+      { src: "/assets/img/spotted/veranda/03", ratio: "3:2", w: "half", cap: "2026, фото: Любовь Кабалинова" },
+      { src: "/assets/img/spotted/veranda/04", ratio: "3:2", w: "half", cap: "2026, фото: Любовь Кабалинова" },
+      { src: "/assets/img/spotted/veranda/05", ratio: "3:2", w: "half", cap: "2026, фото: Любовь Кабалинова" },
+      { src: "/assets/img/spotted/veranda/06", ratio: "3:2", w: "full", cap: "2025, фото: Любовь Кабалинова" },
+      { src: "/assets/img/spotted/veranda/07", ratio: "3:2", w: "third", cap: "2025, фото: Любовь Кабалинова" },
+      { src: "/assets/img/spotted/veranda/08", ratio: "3:2", w: "third", cap: "2025, фото: Любовь Кабалинова" },
+      { src: "/assets/img/spotted/veranda/09", ratio: "3:2", w: "third", cap: "2025, фото: Любовь Кабалинова" },
+      { src: "/assets/img/spotted/veranda/10", ratio: "3:2", w: "half", cap: "2025, фото: Любовь Кабалинова" },
+      { src: "/assets/img/spotted/veranda/11", ratio: "3:2", w: "half", cap: "2025, фото: Любовь Кабалинова" },
+      { src: "/assets/img/spotted/veranda/12", ratio: "3:2", w: "third", cap: "2025, фото: Любовь Кабалинова" },
+      { src: "/assets/img/spotted/veranda/13", ratio: "3:2", w: "third", cap: "2025, фото: Любовь Кабалинова" },
+      { src: "/assets/img/spotted/veranda/14", ratio: "3:2", w: "third", cap: "2025, фото: Любовь Кабалинова" }
+    ] },
   { id: "po-krayam", cat: "pr", title: "Фестиваль «По краям»", year: "2024, 2025", ph: "3:2", tags: "[Л]",
     line: "[подпись]", where: "Екатеринбург, с Ad Marginem: бар «Самоцвет» (2024), усадьба вдовы Филитц (2025)",
     role: "программа вместе с издательством, локальный PR, операционка, техобеспечение; оформление в 2024" },
