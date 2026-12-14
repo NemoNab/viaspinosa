@@ -43,6 +43,11 @@
     if (safe(me.channel)) c.push('<a href="' + esc(me.channel) + '">' + esc(UI("канал")) + ' ↗</a>');
     return c.join("<br>");
   }
+  /* на солнышке: ссылки в ряд, почта — отдельной строкой последней, по центру */
+  function socLinks() {
+    var mail = L.links && L.links.email ? '<span class="mailrow"><a href="mailto:' + esc(L.links.email) + '">' + esc(L.links.email) + '</a></span>' : '';
+    return contactLinks().split("<br>").filter(function (x) { return x.indexOf("mailto:") < 0; }).join("") + mail;
+  }
   function bottom(right) {
     return '<div class="bottom"><a href="/">← viaspinosa.art</a><span>viaspinosa.art / strangejell</span><span>' + right + '</span></div>';
   }
@@ -58,7 +63,7 @@
     PL.forEach(function (p, n) { p.n = "0" + (n + 1); p.w = p.k ? pickOne(covers(p.k)) : null; });
     var h = [draft, top("", "float"), '<div class="sunstage" id="sun"><svg class="rays" aria-hidden="true"></svg><div class="orbit" aria-hidden="true"></div><div class="mlang">' + V.langSwitch() + '</div>'];
     h.push('<div class="sun"><canvas class="gava" data-photo="/assets/liza.jpg" width="300" height="300" aria-hidden="true"></canvas><h1>' + tx(me.name || "Лиза Конышева") + '</h1><p>' + tx(me.desc || "") + '</p>' +
-      (stText ? '<div class="status">' + tx(stText) + '</div>' : '') + '<div class="soc">' + contactLinks().split("<br>").join("") + '</div></div>');
+      (stText ? '<div class="status">' + tx(stText) + '</div>' : '') + '<div class="soc">' + socLinks() + '</div></div>');
     PL.forEach(function (p) {
       var im = p.w ? '<span class="im"><img src="' + p.w.cover + '-400.webp" alt="" loading="lazy" decoding="async"></span>' : '<span class="im"></span>';
       var cap = p.w ? '<span class="pcap">' + esc(p.label) + ' — ' + esc(V.pick(p.w.title).replace(/[\[\]]/g, "")) + (p.w.year ? ' · ' + esc(p.w.year) : '') + '</span>' : '';

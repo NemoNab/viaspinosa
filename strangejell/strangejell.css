@@ -140,3 +140,4 @@
 @keyframes sjdown { 50% { transform: translate(-50%, 5px); } }
 @media (max-width: 700px) { .sunstage .down { display: none; } }
 @media (prefers-reduced-motion: reduce) { .sunstage .down { animation: none; } }
+.sun .soc .mailrow { flex-basis: 100%; text-align: center; }
