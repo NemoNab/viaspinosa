@@ -141,3 +141,16 @@
 @media (max-width: 700px) { .sunstage .down { display: none; } }
 @media (prefers-reduced-motion: reduce) { .sunstage .down { animation: none; } }
 .sun .soc .mailrow { flex-basis: 100%; text-align: center; }
+
+/* шоурил: слева выбор, справа большое видео — по ширине экрана, но целиком влезает по высоте */
+.sj .ksec .reelwide { display: grid; grid-template-columns: 1fr 4fr; gap: 24px; align-items: start; padding: 0 24px 48px; }
+.sj .ksec .reelwide .rhead { flex-direction: column; align-items: flex-start; gap: 16px; position: sticky; top: 80px; }
+.sj .ksec .reelwide .years { flex-direction: column; align-items: flex-start; }
+.sj .ksec .reelwide .years button { font-size: 12px; padding: 10px 14px; }
+.sj .ksec .reelwide .reelbox { max-width: none; width: min(100%, calc((100svh - 140px) * 16 / 9)); }
+@media (max-width: 900px) {
+  .sj .ksec .reelwide { grid-template-columns: 1fr; gap: 14px; padding: 0 16px 32px; }
+  .sj .ksec .reelwide .rhead { position: static; flex-direction: row; align-items: center; justify-content: space-between; }
+  .sj .ksec .reelwide .years { flex-direction: row; }
+  .sj .ksec .reelwide .reelbox { width: 100%; }
+}
