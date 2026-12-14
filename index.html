@@ -228,7 +228,7 @@ if (!window.PALETTES.length) window.PALETTES = [{ name: "ночь", by: "n", bg:
     function add(tag, text, href) { var a = document.createElement(tag); a.textContent = text; if (href) a.href = href; box.appendChild(a); }
     if (safe(p.write)) add("a", V.UI("написать") + " ↗", p.write);
     if (safe(p.channel)) add("a", V.UI("канал") + " ↗", p.channel);
-    if (SECTION[box.dataset.links]) add("a", V.UI("раздел →"), SECTION[box.dataset.links]); else add("span", V.UI("раздел\u00a0— скоро"));
+    if (SECTION[box.dataset.links]) add("a", V.UI("портфолио →"), SECTION[box.dataset.links]); else add("span", V.UI("портфолио\u00a0— скоро"));
   });
   /* переключатель языка вместо статичного RU */
   document.querySelectorAll("[data-lang-slot]").forEach(function (el) { el.innerHTML = V.langSwitch(); });
