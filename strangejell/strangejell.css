@@ -27,8 +27,8 @@
 
 /* ---------- главная: «солнышко» и планеты ---------- */
 @media (min-width: 901px) { .sj .top { grid-template-columns: 1.1fr repeat(4, 1fr) 1.3fr; } }
-.sunstage { position: relative; height: calc(100vh - 56px); min-height: 680px; overflow: hidden; }
-.sj .draft + .top + .sunstage { height: calc(100vh - 56px - 30px); }
+.sunstage { position: relative; height: 100vh; height: 100svh; min-height: 680px; overflow: hidden; }
+.sj .draft + .top + .sunstage { height: calc(100svh - 30px); }
 .sunstage .rays { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .sunstage .rays line { stroke: var(--ln2); stroke-width: 1; stroke-dasharray: 2 4; transition: stroke .2s; }
 .sunstage .rays line.hot { stroke: var(--f); stroke-dasharray: none; }
@@ -56,14 +56,13 @@
   .planet.has:hover .lab, .planet.has:focus-visible .lab { opacity: 0; }
   .planet.has:hover .pcap, .planet.has:focus-visible .pcap { opacity: 1; }
 }
-.mlang { display: none; position: absolute; top: 14px; right: 16px; z-index: 6; font: 400 11px/1 var(--mono); letter-spacing: .06em; color: var(--m); }
+.mlang { position: absolute; top: 22px; right: 24px; z-index: 6; font: 400 11px/1 var(--mono); letter-spacing: .06em; color: var(--m); }
 .mlang b { font-weight: 400; color: var(--i); } .mlang a { color: var(--m); }
 .sun .soc { display: flex; gap: 8px 18px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
 .sun .soc a { font: 400 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--i); border-bottom: 1px solid var(--ln2); padding-bottom: 4px; }
 .sun .soc a:hover { color: var(--f); border-color: var(--f); }
 @media (max-width: 700px) {
-  body[data-page="home"].sj .top { display: none; }
-  .mlang { display: block; }
+  .mlang { top: 14px; right: 16px; }
   .sunstage { min-height: 0; }
   .sun { width: 270px; padding: 10px; }
   .sun canvas { width: 88px; height: 88px; }
@@ -108,3 +107,37 @@
   .sun canvas { width: 64px; height: 64px; } .sun h1 { font-size: 24px; } .sun p { font-size: 12px; }
   .planet { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
 }
+
+/* ---------- одна страница: меню выезжает, когда солнышко ушло вверх ---------- */
+.sj .top.float { position: fixed; left: 0; right: 0; top: 0; transform: translateY(-101%); transition: transform .3s ease; z-index: 20; }
+.sj .top.float.show { transform: none; }
+.sj .top.float a.on { color: var(--f); }
+@media (max-width: 900px) {
+  .sj .top.float { display: flex; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .sj .top.float::-webkit-scrollbar { display: none; }
+  .sj .top.float > * { display: flex; flex: none; padding: 18px 14px; border-left: 1px solid var(--ln); }
+  .sj .top.float > :first-child { border-left: 0; padding-left: 16px; }
+  .sj .top.float .tools { gap: 14px; }
+}
+.sj .ksec { border-top: 1px solid var(--ln); }
+.sj .shead { display: grid; grid-template-columns: 80px 1fr auto; align-items: end; gap: 16px; padding: 56px 24px 28px; }
+.sj .shead .k { font: 400 13px/1 var(--mono); color: var(--m); padding-bottom: 10px; }
+.sj .shead h2 { margin: 0; font: 500 clamp(40px, 7vw, 110px)/.9 var(--mono); letter-spacing: -.06em; text-transform: lowercase; color: var(--f); }
+.sj .shead .cnt { font: 400 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--m); padding-bottom: 10px; }
+.sj .shead .cvava { width: 120px; height: 120px; }
+.sj .ksec .kgrid { border-top: 1px solid var(--ln); border-bottom: 0; }
+.sj .ksec .reelwide { padding-top: 0; }
+.sj .kgrid .entry.empty { grid-column: 1 / -1; border-right: 0; color: var(--m); }
+.sj .cvsec .pmeta { margin-top: 0; }
+@media (max-width: 700px) {
+  .sj .shead { grid-template-columns: 1fr auto; padding: 40px 16px 20px; }
+  .sj .shead .k { grid-column: 1 / -1; padding: 0; }
+  .sj .shead .cvava { width: 72px; height: 72px; }
+  .sj .ksec .reelwide { padding: 0 16px 28px; }
+}
+.sj .ksec { scroll-margin-top: 56px; }
+.sunstage .down { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 4; font: 400 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--m); animation: sjdown 2.4s ease-in-out infinite; }
+.sunstage .down:hover { color: var(--f); }
+@keyframes sjdown { 50% { transform: translate(-50%, 5px); } }
+@media (max-width: 700px) { .sunstage .down { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sunstage .down { animation: none; } }

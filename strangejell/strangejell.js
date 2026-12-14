@@ -4,7 +4,7 @@
   var L = window.LIZA || {}, S = window.SITE || {}, V = window.V;
   var me = V.person(S, "l"), tx = V.tx, esc = V.esc, UI = V.UI, safe = V.safe;
   var page = document.body.getAttribute("data-page"), root = document.getElementById("app");
-  var BASE = "/strangejell/";
+  var BASE = "/strangejell/", REELS = [];
   document.body.classList.add("sj");
 
   /* светлая палитра Лизы из пульта (первая включённая с её меткой) → переменные сетки */
@@ -28,10 +28,12 @@
   var stText = V.status(S, "l");
   var draft = L.draft ? '<div class="draft">' + esc(UI("черновик раздела · тексты и картинки в работе")) + '</div>' : "";
 
-  function top(active) {
-    return '<header class="top"><a href="' + BASE + '">' + esc(me.name || "Лиза Конышева") + '</a>' +
-      K.map(function (x) { return '<a href="' + BASE + x.slug + '/"' + (active === x.k ? ' class="on"' : '') + '>' + esc(cap(kname(x))) + '</a>'; }).join("") +
-      '<div class="tools"><a href="' + BASE + 'cv/"' + (active === "cv" ? ' class="on"' : '') + '>CV</a>' + (safe(me.channel) ? '<a href="' + esc(me.channel) + '">' + esc(UI("канал")) + ' ↗</a>' : '') + V.langSwitch() + '</div></header>';
+  /* верхнее меню: на главной ведёт к разделам на той же странице, с других страниц — туда же через /strangejell/#раздел */
+  var onHome = page === "home", HB = onHome ? "" : BASE;
+  function top(active, cls) {
+    return '<header class="top' + (cls ? ' ' + cls : '') + '"><a href="' + (onHome ? '#sun' : BASE) + '">' + esc(me.name || "Лиза Конышева") + '</a>' +
+      K.map(function (x) { return '<a href="' + HB + '#' + x.slug + '" data-s="' + x.slug + '"' + (active === x.k ? ' class="on"' : '') + '>' + esc(cap(kname(x))) + '</a>'; }).join("") +
+      '<div class="tools"><a href="' + HB + '#cv" data-s="cv"' + (active === "cv" ? ' class="on"' : '') + '>CV</a>' + (safe(me.channel) ? '<a href="' + esc(me.channel) + '">' + esc(UI("канал")) + ' ↗</a>' : '') + V.langSwitch() + '</div></header>';
   }
   function contactLinks() {
     var c = [];
@@ -49,12 +51,12 @@
   function covers(k) { return (L.works || []).filter(function (w) { return V.pick(w.kind) === k && w.cover && /^\/assets\/img\//.test(w.cover); }); }
   function pickOne(a) { return a.length ? a[Math.floor(Math.random() * a.length)] : null; }
   if (page === "home") {
-    /* планеты: направления по порядку и CV; угол — место на орбите (−90 — вверху) */
+    /* планеты: направления по порядку и CV; угол — место на орбите (−90 — вверху); ведут к разделам ниже на этой же странице */
     var ANG = { "анимация": -90, "иллюстрация": -155, "объекты": -25, "рандом": 165 };
-    var PL = K.map(function (x, n) { return { label: kname(x), href: BASE + x.slug + "/", k: x.k, a: ANG[x.k] != null ? ANG[x.k] : -90 + n * 72 }; });
-    PL.splice(3, 0, { label: "cv", href: BASE + "cv/", k: "", a: 15 });
+    var PL = K.map(function (x, n) { return { label: kname(x), href: "#" + x.slug, k: x.k, a: ANG[x.k] != null ? ANG[x.k] : -90 + n * 72 }; });
+    PL.splice(3, 0, { label: "cv", href: "#cv", k: "", a: 15 });
     PL.forEach(function (p, n) { p.n = "0" + (n + 1); p.w = p.k ? pickOne(covers(p.k)) : null; });
-    var h = [draft, top(""), '<div class="sunstage" id="stage"><svg class="rays" aria-hidden="true"></svg><div class="orbit" aria-hidden="true"></div><div class="mlang">' + V.langSwitch() + '</div>'];
+    var h = [draft, top("", "float"), '<div class="sunstage" id="sun"><svg class="rays" aria-hidden="true"></svg><div class="orbit" aria-hidden="true"></div><div class="mlang">' + V.langSwitch() + '</div>'];
     h.push('<div class="sun"><canvas class="gava" data-photo="/assets/liza.jpg" width="300" height="300" aria-hidden="true"></canvas><h1>' + tx(me.name || "Лиза Конышева") + '</h1><p>' + tx(me.desc || "") + '</p>' +
       (stText ? '<div class="status">' + tx(stText) + '</div>' : '') + '<div class="soc">' + contactLinks().split("<br>").join("") + '</div></div>');
     PL.forEach(function (p) {
@@ -62,10 +64,47 @@
       var cap = p.w ? '<span class="pcap">' + esc(p.label) + ' — ' + esc(V.pick(p.w.title).replace(/[\[\]]/g, "")) + (p.w.year ? ' · ' + esc(p.w.year) : '') + '</span>' : '';
       h.push('<a class="planet' + (p.w ? ' has' : '') + '" href="' + p.href + '" data-a="' + p.a + '">' + im + '<span class="lab"><span class="k">' + p.n + '</span><b>' + esc(p.label) + '</b></span>' + cap + '</a>');
     });
+    if (K[0]) h.push('<a class="down" href="#' + K[0].slug + '">' + esc(UI("листать")) + ' ↓</a>');
     h.push('</div>');
+    /* ниже солнышка — все разделы подряд, в конце CV */
+    var nums = {}; PL.forEach(function (p) { nums[p.href] = p.n; });
+    K.forEach(function (x) { h.push(kindSection(x, nums["#" + x.slug])); });
+    h.push(cvSection(nums["#cv"]));
+    h.push(bottom('<a href="#sun">' + esc(UI("наверх")) + ' ↑</a>'));
     root.innerHTML = h.join("");
     V.gava(root);
-    sunMotion(document.getElementById("stage"));
+    reels(root);
+    sunMotion(document.getElementById("sun"));
+    homeNav();
+  }
+
+  /* меню появляется, когда солнышко ушло за верх экрана; подсвечивает раздел, который сейчас на экране */
+  function homeNav() {
+    var nav = root.querySelector(".top.float"), sun = document.getElementById("sun");
+    var secs = [].slice.call(root.querySelectorAll(".ksec")), links = [].slice.call(nav.querySelectorAll("[data-s]"));
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function go(id, smooth) {
+      var el = document.getElementById(id); if (!el) return;
+      var y = id === "sun" ? 0 : el.getBoundingClientRect().top + scrollY - (id === "sun" ? 0 : 55);
+      scrollTo({ top: y, behavior: smooth && !still ? "smooth" : "auto" });
+    }
+    root.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+      var id = a.getAttribute("href").slice(1); if (!document.getElementById(id)) return;
+      e.preventDefault(); go(id, true);
+      history.replaceState(null, "", id === "sun" ? location.pathname + location.search : "#" + id);
+    });
+    function spy() {
+      var sb = sun.getBoundingClientRect().bottom;
+      nav.classList.toggle("show", sb < 60);
+      var cur = ""; secs.forEach(function (s) { if (s.getBoundingClientRect().top < 140) cur = s.id; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && secs.length) cur = secs[secs.length - 1].id;
+      links.forEach(function (l) { var on = l.getAttribute("data-s") === cur; l.classList.toggle("on", on); if (on && nav.scrollWidth > nav.clientWidth && l.offsetLeft !== undefined) { var r = l.offsetLeft - nav.clientWidth / 2 + l.offsetWidth / 2; if (Math.abs(nav.scrollLeft - r) > 40) nav.scrollLeft = r; } });
+    }
+    addEventListener("scroll", spy, { passive: true }); addEventListener("resize", spy);
+    /* пришли по ссылке /strangejell/#animation — страница строится скриптом, поэтому к якорю прыгаем сами */
+    var hid = decodeURIComponent(location.hash.slice(1)); if (hid) requestAnimationFrame(function () { go(hid, false); spy(); });
+    spy();
   }
 
   /* орбита: планеты по эллипсу вокруг солнца, медленно плавают; лучи тянутся за ними; при наведении всё замирает */
@@ -120,44 +159,49 @@
     layout(); addEventListener("resize", layout); if (!still) requestAnimationFrame(loop);
   }
 
-  /* ---------- экран направления: анимация, иллюстрация, объекты, рандом ---------- */
-  if (page === "kind") {
-    var slug = document.body.getAttribute("data-kind"), X = K.filter(function (y) { return y.slug === slug; })[0] || K[0];
-    document.title = cap(kname(X)) + " · " + (me.name || "Лиза Конышева") + " · viaspinosa.art";
+  /* ---------- раздел-направление на главной: анимация (сверху шоурил), иллюстрация, объекты, рандом ---------- */
+  function shead(n, title, right) {
+    return '<div class="shead"><span class="k">' + esc(n || "") + '</span><h2>' + esc(title) + '</h2><span class="cnt">' + right + '</span></div>';
+  }
+  function kindSection(X, n) {
     var list = (L.works || []).filter(function (w) { return V.pick(w.kind) === X.k; });
-    var q = [draft, top(X.k), '<div class="ptitle"><a class="back" href="' + BASE + '">← ' + esc(me.name || "Лиза Конышева") + '</a><h1>' + esc(kname(X)) + '</h1></div>'];
-    var RE = [];
+    var q = ['<section class="ksec" id="' + esc(X.slug) + '">', shead(n, kname(X), list.length ? list.length + ' ' + esc(UI("работ")) : '')];
     if (X.k === "анимация") {
-      RE = (L.showreels || []).slice();
+      var RE = (L.showreels || []).slice();
       var ly = function (x) { var m = String(x.years || "").match(/\d{4}/g); return m ? +m[m.length - 1] : 0; };
       RE.sort(function (a, b) { return ly(b) - ly(a); });
       var withVideo = RE.filter(function (x) { return x.url && safe(x.url); }); if (withVideo.length) RE = withVideo;
-      q.push('<div class="reelwide" id="reel"><div class="rhead"><div class="meta">' + esc(UI("шоурил")) + '</div>' +
-        (RE.length > 1 ? '<div class="years">' + RE.map(function (x, n) { return '<button type="button" data-r="' + n + '"' + (n ? '' : ' class="on"') + '>' + esc(x.years || "—") + '</button>'; }).join("") + '</div>' : '') +
-        '</div><div class="reelbox"></div></div>');
+      if (RE.length) {
+        REELS = RE;
+        q.push('<div class="reelwide"><div class="rhead"><div class="meta">' + esc(UI("шоурил")) + '</div>' +
+          (RE.length > 1 ? '<div class="years">' + RE.map(function (x, i) { return '<button type="button" data-r="' + i + '"' + (i ? '' : ' class="on"') + '>' + esc(x.years || "—") + '</button>'; }).join("") + '</div>' : '') +
+          '</div><div class="reelbox"></div></div>');
+      }
     }
     q.push('<div class="kgrid">');
-    if (!list.length) q.push('<div class="entry"><p>' + tx("[работы появятся здесь]") + '</p></div>');
+    if (!list.length) q.push('<div class="entry empty"><p>' + tx("[работы появятся здесь]") + '</p></div>');
     list.forEach(function (w) {
-      q.push('<a class="entry" href="' + wurl(w) + '">' + V.img(w.cover, w.ph, w.title, null, "(max-width: 900px) 66vw, 25vw") +
+      q.push('<a class="entry" href="' + wurl(w) + '">' + V.img(w.cover, w.ph, w.title, null, "(max-width: 560px) 90vw, (max-width: 900px) 45vw, 25vw") +
         '<div class="meta"><i>' + tx(w.title) + '</i>' + (w.year ? ' / ' + esc(w.year) : '') + '</div>' +
         '<p>' + tx(w.line) + '</p>' + (filled(w.role) ? '<span class="tag">' + tx(w.role) + '</span>' : '') + '</a>');
     });
-    q.push('</div>', bottom(list.length + ' ' + esc(UI("работ"))));
-    root.innerHTML = q.join("");
-    if (RE.length) {
-      var show = function (n) {
-        var x = RE[n] || {}, u = x.url && safe(x.url) ? x.url : "", box = root.querySelector(".reelbox"), v;
-        if (!u) v = '<div class="ph" style="aspect-ratio:16/9">' + esc(UI("шоурил") + " " + (x.years || "")) + '</div>';
-        else if (/youtube|youtu\.be|vimeo/.test(u)) v = '<iframe src="' + esc(u) + '" allowfullscreen loading="lazy" title="showreel"></iframe>';
-        else v = '<video src="' + esc(u) + '" controls playsinline preload="metadata"' + (x.poster && safe(x.poster) ? ' poster="' + esc(x.poster) + '"' : '') + '></video>';
-        box.innerHTML = v + (V.pick(x.caption) ? '<p>' + tx(x.caption) + '</p>' : '');
-      };
-      show(0);
-      Array.prototype.forEach.call(root.querySelectorAll(".years button"), function (b, n, all) {
-        b.addEventListener("click", function () { Array.prototype.forEach.call(all, function (y) { y.classList.toggle("on", y === b); }); show(+b.getAttribute("data-r")); });
-      });
+    q.push('</div></section>');
+    return q.join("");
+  }
+  /* шоурил: видео грузится только по нажатию (preload="none") */
+  function reels(box0) {
+    var box = box0.querySelector(".reelbox"); if (!box || !REELS.length) return;
+    function show(n) {
+      var x = REELS[n] || {}, u = x.url && safe(x.url) ? x.url : "", v;
+      if (!u) v = '<div class="ph" style="aspect-ratio:16/9">' + esc(UI("шоурил") + " " + (x.years || "")) + '</div>';
+      else if (/youtube|youtu\.be|vimeo/.test(u)) v = '<iframe src="' + esc(u) + '" allowfullscreen loading="lazy" title="showreel"></iframe>';
+      else v = '<video src="' + esc(u) + '" controls playsinline preload="none"' + (x.poster && safe(x.poster) ? ' poster="' + esc(x.poster) + '"' : '') + '></video>';
+      box.innerHTML = v + (V.pick(x.caption) ? '<p>' + tx(x.caption) + '</p>' : '');
     }
+    show(0);
+    Array.prototype.forEach.call(box0.querySelectorAll(".years button"), function (b, n, all) {
+      b.addEventListener("click", function () { Array.prototype.forEach.call(all, function (y) { y.classList.toggle("on", y === b); }); show(+b.getAttribute("data-r")); });
+    });
   }
 
   /* ---------- страница работы: как страница проекта у Сергея ---------- */
@@ -168,7 +212,7 @@
     var w = W[i], x = kx(w.kind) || {}, SK = W.filter(function (q) { return V.pick(q.kind) === V.pick(w.kind); }), nx = SK[(SK.indexOf(w) + 1) % SK.length];
     document.title = V.pick(w.title).replace(/[\[\]]/g, "") + " · " + (me.name || "Лиза Конышева") + " · viaspinosa.art";
     var g = [draft, top(x.k)];
-    g.push('<div class="ptitle"><a class="back" href="' + BASE + (x.slug ? x.slug + '/' : '') + '">← ' + esc(x.k ? cap(kname(x)) : UI("все работы")) + '</a><h1>' + V.title(w.title) + '</h1></div>');
+    g.push('<div class="ptitle"><a class="back" href="' + BASE + (x.slug ? '#' + x.slug : '') + '">← ' + esc(x.k ? cap(kname(x)) : UI("все работы")) + '</a><h1>' + V.title(w.title) + '</h1></div>');
     g.push('<div class="pmeta"><div>' + esc(UI("Год")) + '<b>' + tx(w.year || "[год]") + '</b></div><div>' + esc(UI("Роль")) + '<b>' + tx(w.role || "[роль]") + '</b></div>' +
       '<div>' + esc(UI("Для кого")) + '<b>' + tx(w.client || "[для кого]") + '</b></div><div>' + esc(UI("Направление")) + '<b>' + esc(kl(w.kind)) + '</b></div></div>');
     g.push('<div class="pbody"><div class="theses"><div><div class="n">01</div><h3>' + esc(UI("о работе")) + '</h3><p>' + tx(w.text || w.line || "[текст]") + '</p>' +
@@ -179,27 +223,23 @@
     g.push('<div class="pgal">' + imgs.map(function (m, n) {
       return '<figure style="' + place[n % 3] + '">' + V.img(m.src, m.ratio, m.cap, m.label) + '<figcaption>' + tx(m.cap || "[подпись]") + '</figcaption></figure>';
     }).join("") + '</div></div>');
-    g.push('<div class="bottom"><a href="' + BASE + (x.slug ? x.slug + '/' : '') + '">← ' + esc(x.k ? cap(kname(x)) : UI("все работы")) + '</a><span>viaspinosa.art / strangejell</span><a href="' + wurl(nx) + '">' + esc(UI("дальше")) + ' →</a></div>');
+    g.push('<div class="bottom"><a href="' + BASE + (x.slug ? '#' + x.slug : '') + '">← ' + esc(x.k ? cap(kname(x)) : UI("все работы")) + '</a><span>viaspinosa.art / strangejell</span><a href="' + wurl(nx) + '">' + esc(UI("дальше")) + ' →</a></div>');
     root.innerHTML = g.join("");
   }
 
-  /* ---------- CV: заголовок и разделы списками в той же сетке ---------- */
-  if (page === "cv") {
-    var C = L.cv || {}, c = [draft, top("cv")];
-    c.push('<div class="ptitle cvhead"><div><a class="back" href="' + BASE + '">← ' + esc(UI("раздел")) + '</a><h1>cv</h1></div>' +
-      '<canvas class="gava cvava" data-photo="' + esc(C.photo || "/assets/liza.jpg") + '" width="336" height="336" role="img" aria-label="' + esc(me.name || "Лиза Конышева") + '"></canvas></div>');
+  /* ---------- CV — последний раздел главной ---------- */
+  function cvSection(n) {
+    var C = L.cv || {}, c = ['<section class="ksec cvsec" id="cv">', shead(n, "cv", '<canvas class="gava cvava" data-photo="' + esc(C.photo || "/assets/liza.jpg") + '" width="336" height="336" role="img" aria-label="' + esc(me.name || "Лиза Конышева") + '"></canvas>')];
     c.push('<div class="pmeta"><div>' + esc(UI("Имя")) + '<b>' + tx(me.name || "Лиза Конышева") + '</b></div><div>' + esc(UI("Город")) + '<b>' + tx(me.city || "") + '</b></div>' +
       '<div>' + esc(UI("Направление")) + '<b>' + esc(K.map(function (x) { return ktag(x); }).join(" ")) + '</b></div><div>' + esc(UI("Контакты")) + '<b>' + contactLinks() + '</b></div></div>');
     c.push('<div class="cvabout"><div class="cvblock"><div class="n">00</div><h3>' + esc(UI("обо мне")) + '</h3>' + String(V.pick(L.about) || "").split(/\n\s*\n/).map(function (p) { return '<p>' + tx(p) + '</p>'; }).join("") + '</div>' +
       (V.pick(L.clients) ? '<div class="cvblock"><div class="n">—</div><h3>' + esc(UI("хочу работать с")) + '</h3><p>' + tx(L.clients) + '</p></div>' : '') +
       '<div class="cvblock"><div class="n">—</div><h3>' + esc(UI("купить работу")) + '</h3><p>' + tx(L.buy) + '</p></div></div>');
     c.push('<div class="cvgrid">');
-    [["образование", C.education], ["опыт", C.experience], ["выставки и фестивали", C.exhibitions], ["программы и техники", (C.software || []).concat(C.techniques || [])]].forEach(function (b, n) {
-      c.push('<div class="cvblock"><div class="n">0' + (n + 1) + '</div><h3>' + esc(UI(b[0])) + '</h3><ul>' + (b[1] || []).map(function (y) { return '<li>' + tx(y) + '</li>'; }).join("") + '</ul></div>');
+    [["образование", C.education], ["опыт", C.experience], ["выставки и фестивали", C.exhibitions], ["программы и техники", (C.software || []).concat(C.techniques || [])]].forEach(function (b, i) {
+      c.push('<div class="cvblock"><div class="n">0' + (i + 1) + '</div><h3>' + esc(UI(b[0])) + '</h3><ul>' + (b[1] || []).map(function (y) { return '<li>' + tx(y) + '</li>'; }).join("") + '</ul></div>');
     });
-    c.push('</div>');
-    c.push(bottom('<a href="' + BASE + '">' + esc(UI("все работы")) + ' →</a>'));
-    root.innerHTML = c.join("");
-    V.gava(root);
+    c.push('</div></section>');
+    return c.join("");
   }
 })();

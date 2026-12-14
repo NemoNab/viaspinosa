@@ -115,15 +115,9 @@ for (const w of works) {
     title: `${plain(w.title)} · Лиза Конышева · viaspinosa.art`, desc: plain(w.line) || `Работа Лизы Конышевой.`,
     url: `/strangejell/${w.id}/`, css: LZCSS, scripts: lzScripts, body: `data-page="work" data-id="${w.id}"` }));
 }
-for (const k of LZ.kinds || []) {
-  if (!k.slug) continue;
-  write(`strangejell/${k.slug}/index.html`, page({
-    title: `${k.k[0].toUpperCase() + k.k.slice(1)} · Лиза Конышева · viaspinosa.art`, desc: `Лиза Конышева: ${k.k}.`,
-    url: `/strangejell/${k.slug}/`, css: LZCSS, scripts: lzScripts, body: `data-page="kind" data-kind="${k.slug}"` }));
-}
-write("strangejell/cv/index.html", page({
-  title: "Лиза Конышева — CV · viaspinosa.art", desc: "CV Лизы Конышевой: образование, опыт, выставки, программы.",
-  url: "/strangejell/cv/", css: LZCSS, scripts: lzScripts, body: 'data-page="cv"' }));
+/* разделы и CV Лизы теперь на одной странице: старые адреса ведут к якорям */
+for (const k of LZ.kinds || []) if (k.slug) write(`strangejell/${k.slug}/index.html`, redirect(`/strangejell/#${k.slug}`));
+write("strangejell/cv/index.html", redirect("/strangejell/#cv"));
 
 /* ---------- лишние страницы от удалённых проектов ---------- */
 for (const [dir, ids] of [["spotted", SP.filter((p) => !p.short).map((p) => p.id)], ["strangejell", works.map((w) => w.id)]]) {
