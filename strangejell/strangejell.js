@@ -11,8 +11,17 @@
   var pal = (S.palettes || []).filter(function (p) { return p.by === "l" && p.on !== false; })[0] || { bg: "#e5e4de", fg: "#b83f45", grain: .3 };
   var ink = "#1d1c19", r = document.documentElement.style;
   function mix(c, p, d) { return "color-mix(in srgb, " + c + " " + p + "%, " + (d || pal.bg) + ")"; }
-  r.setProperty("--bg", pal.bg); r.setProperty("--f", pal.fg); r.setProperty("--i", ink);
-  r.setProperty("--t", mix(ink, 82)); r.setProperty("--m", mix(ink, 52)); r.setProperty("--dim", mix(ink, 38));
+  /* контраст с фоном не ниже 4.5:1 (норма для мелкого текста): если цвет палитры светлее — чуть притемняем к чернилам,
+     серые метки темнеют от 52% чернил, пока не дотянут до нормы */
+  function rgb(h) { h = h.replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function hex(c) { return "#" + c.map(function (v) { return ("0" + Math.round(v).toString(16)).slice(-2); }).join(""); }
+  function blend(a, p, b) { a = rgb(a); b = rgb(b); return hex(a.map(function (v, i) { return v * p / 100 + b[i] * (100 - p) / 100; })); }
+  function lum(h) { return rgb(h).map(function (v) { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }).reduce(function (s, v, i) { return s + v * [.2126, .7152, .0722][i]; }, 0); }
+  function cr(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+  var acc = pal.fg; for (var q = 100; q > 70 && cr(acc, pal.bg) < 4.5; q -= 1) acc = blend(pal.fg, q, ink);
+  var muted = blend(ink, 52, pal.bg); for (var mq = 52; mq < 80 && cr(muted, pal.bg) < 4.5; mq += 1) muted = blend(ink, mq, pal.bg);
+  r.setProperty("--bg", pal.bg); r.setProperty("--f", acc); r.setProperty("--i", ink);
+  r.setProperty("--t", mix(ink, 82)); r.setProperty("--m", muted); r.setProperty("--dim", mix(ink, 38));
   r.setProperty("--ln", mix(ink, 12, "transparent")); r.setProperty("--ln2", mix(ink, 24, "transparent"));
   r.setProperty("--ph", mix(pal.fg, 9, "transparent"));
 
