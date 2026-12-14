@@ -33,7 +33,7 @@
   function top(active, cls) {
     return '<header class="top' + (cls ? ' ' + cls : '') + '"><a href="' + (onHome ? '#sun' : BASE) + '">' + esc(me.name || "Лиза Конышева") + '</a>' +
       K.map(function (x) { return '<a href="' + HB + '#' + x.slug + '" data-s="' + x.slug + '"' + (active === x.k ? ' class="on"' : '') + '>' + esc(cap(kname(x))) + '</a>'; }).join("") +
-      '<div class="tools"><a href="' + HB + '#cv" data-s="cv"' + (active === "cv" ? ' class="on"' : '') + '>CV</a>' + (safe(me.channel) ? '<a href="' + esc(me.channel) + '">' + esc(UI("канал")) + ' ↗</a>' : '') + V.langSwitch() + '</div></header>';
+      '<div class="tools"><a href="' + BASE + 'cv/"' + (active === "cv" ? ' class="on"' : '') + '>CV</a>' + (safe(me.channel) ? '<a href="' + esc(me.channel) + '">' + esc(UI("канал")) + ' ↗</a>' : '') + V.langSwitch() + '</div></header>';
   }
   function contactLinks() {
     var c = [];
@@ -54,7 +54,7 @@
     /* планеты: направления по порядку и CV; угол — место на орбите (−90 — вверху); ведут к разделам ниже на этой же странице */
     var ANG = { "анимация": -90, "иллюстрация": -155, "объекты": -25, "рандом": 165 };
     var PL = K.map(function (x, n) { return { label: kname(x), href: "#" + x.slug, k: x.k, a: ANG[x.k] != null ? ANG[x.k] : -90 + n * 72 }; });
-    PL.splice(3, 0, { label: "cv", href: "#cv", k: "", a: 15 });
+    PL.splice(3, 0, { label: "cv", href: BASE + "cv/", k: "", a: 15 });
     PL.forEach(function (p, n) { p.n = "0" + (n + 1); p.w = p.k ? pickOne(covers(p.k)) : null; });
     var h = [draft, top("", "float"), '<div class="sunstage" id="sun"><svg class="rays" aria-hidden="true"></svg><div class="orbit" aria-hidden="true"></div><div class="mlang">' + V.langSwitch() + '</div>'];
     h.push('<div class="sun"><canvas class="gava" data-photo="/assets/liza.jpg" width="300" height="300" aria-hidden="true"></canvas><h1>' + tx(me.name || "Лиза Конышева") + '</h1><p>' + tx(me.desc || "") + '</p>' +
@@ -66,10 +66,9 @@
     });
     if (K[0]) h.push('<a class="down" href="#' + K[0].slug + '">' + esc(UI("листать")) + ' ↓</a>');
     h.push('</div>');
-    /* ниже солнышка — все разделы подряд, в конце CV */
+    /* ниже солнышка — все разделы подряд; CV — отдельной страницей */
     var nums = {}; PL.forEach(function (p) { nums[p.href] = p.n; });
     K.forEach(function (x) { h.push(kindSection(x, nums["#" + x.slug])); });
-    h.push(cvSection(nums["#cv"]));
     h.push(bottom('<a href="#sun">' + esc(UI("наверх")) + ' ↑</a>'));
     root.innerHTML = h.join("");
     V.gava(root);
@@ -227,9 +226,11 @@
     root.innerHTML = g.join("");
   }
 
-  /* ---------- CV — последний раздел главной ---------- */
-  function cvSection(n) {
-    var C = L.cv || {}, c = ['<section class="ksec cvsec" id="cv">', shead(n, "cv", '<canvas class="gava cvava" data-photo="' + esc(C.photo || "/assets/liza.jpg") + '" width="336" height="336" role="img" aria-label="' + esc(me.name || "Лиза Конышева") + '"></canvas>')];
+  /* ---------- CV: отдельная страница ---------- */
+  if (page === "cv") {
+    var C = L.cv || {}, c = [draft, top("cv")];
+    c.push('<div class="ptitle cvhead"><div><a class="back" href="' + BASE + '">← ' + esc(me.name || "Лиза Конышева") + '</a><h1>cv</h1></div>' +
+      '<canvas class="gava cvava" data-photo="' + esc(C.photo || "/assets/liza.jpg") + '" width="336" height="336" role="img" aria-label="' + esc(me.name || "Лиза Конышева") + '"></canvas></div>');
     c.push('<div class="pmeta"><div>' + esc(UI("Имя")) + '<b>' + tx(me.name || "Лиза Конышева") + '</b></div><div>' + esc(UI("Город")) + '<b>' + tx(me.city || "") + '</b></div>' +
       '<div>' + esc(UI("Направление")) + '<b>' + esc(K.map(function (x) { return ktag(x); }).join(" ")) + '</b></div><div>' + esc(UI("Контакты")) + '<b>' + contactLinks() + '</b></div></div>');
     c.push('<div class="cvabout"><div class="cvblock"><div class="n">00</div><h3>' + esc(UI("обо мне")) + '</h3>' + String(V.pick(L.about) || "").split(/\n\s*\n/).map(function (p) { return '<p>' + tx(p) + '</p>'; }).join("") + '</div>' +
@@ -239,7 +240,9 @@
     [["образование", C.education], ["опыт", C.experience], ["выставки и фестивали", C.exhibitions], ["программы и техники", (C.software || []).concat(C.techniques || [])]].forEach(function (b, i) {
       c.push('<div class="cvblock"><div class="n">0' + (i + 1) + '</div><h3>' + esc(UI(b[0])) + '</h3><ul>' + (b[1] || []).map(function (y) { return '<li>' + tx(y) + '</li>'; }).join("") + '</ul></div>');
     });
-    c.push('</div></section>');
-    return c.join("");
+    c.push('</div>');
+    c.push(bottom('<a href="' + BASE + '">' + esc(UI("все работы")) + ' →</a>'));
+    root.innerHTML = c.join("");
+    V.gava(root);
   }
 })();

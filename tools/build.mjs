@@ -115,9 +115,11 @@ for (const w of works) {
     title: `${plain(w.title)} · Лиза Конышева · viaspinosa.art`, desc: plain(w.line) || `Работа Лизы Конышевой.`,
     url: `/strangejell/${w.id}/`, css: LZCSS, scripts: lzScripts, body: `data-page="work" data-id="${w.id}"` }));
 }
-/* разделы и CV Лизы теперь на одной странице: старые адреса ведут к якорям */
+/* разделы Лизы теперь на одной странице: старые адреса ведут к якорям */
 for (const k of LZ.kinds || []) if (k.slug) write(`strangejell/${k.slug}/index.html`, redirect(`/strangejell/#${k.slug}`));
-write("strangejell/cv/index.html", redirect("/strangejell/#cv"));
+write("strangejell/cv/index.html", page({
+  title: "Лиза Конышева — CV · viaspinosa.art", desc: "CV Лизы Конышевой: образование, опыт, выставки, программы.",
+  url: "/strangejell/cv/", css: LZCSS, scripts: lzScripts, body: 'data-page="cv"' }));
 
 /* ---------- лишние страницы от удалённых проектов ---------- */
 for (const [dir, ids] of [["spotted", SP.filter((p) => !p.short).map((p) => p.id)], ["strangejell", works.map((w) => w.id)]]) {

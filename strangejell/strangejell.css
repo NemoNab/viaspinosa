@@ -128,7 +128,6 @@
 .sj .ksec .kgrid { border-top: 1px solid var(--ln); border-bottom: 0; }
 .sj .ksec .reelwide { padding-top: 0; }
 .sj .kgrid .entry.empty { grid-column: 1 / -1; border-right: 0; color: var(--m); }
-.sj .cvsec .pmeta { margin-top: 0; }
 @media (max-width: 700px) {
   .sj .shead { grid-template-columns: 1fr auto; padding: 40px 16px 20px; }
   .sj .shead .k { grid-column: 1 / -1; padding: 0; }
