@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Зерно · viaspinosa.art</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+/* Зерно: однобитный портрет как на сайте (V.gava), но с ручками. Всё считается в браузере, фото никуда не уходит. */
+:root { --mono: "JetBrains Mono", ui-monospace, monospace; --sans: "Onest", system-ui, sans-serif;
+  --bg: #00030a; --f: #f2f0ea; --i: #e9e6df; --t: #c9c6bf; --m: #8b8880; --ln: #1c1f26; --ln2: #2c3039; --ph: #12151c; }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+html, body { margin: 0; background: var(--bg); color: var(--i); font: 15px/1.45 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+.top { display: flex; justify-content: space-between; align-items: center; height: 56px; padding: 0 20px; border-bottom: 1px solid var(--ln);
+  font: 400 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--m); }
+.top b { font-weight: 400; color: var(--i); } .top a:hover { color: var(--f); }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: calc(100vh - 56px); }
+.stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 32px 24px; border-right: 1px solid var(--ln); position: relative; }
+.stage canvas.out { width: min(100%, 72vh, 640px); aspect-ratio: 1; image-rendering: pixelated; }
+.drop { position: absolute; inset: 12px; border: 1px dashed var(--f); display: none; align-items: center; justify-content: center; font: 400 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--f); background: color-mix(in srgb, var(--bg) 80%, transparent); z-index: 3; }
+.drag .drop { display: flex; }
+.hint { font: 400 11px/1.5 var(--mono); letter-spacing: .05em; color: var(--m); text-align: center; max-width: 52ch; }
+.empty { width: min(100%, 72vh, 640px); aspect-ratio: 1; border: 1px dashed var(--ln2); display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+.empty h1 { margin: 0; font: 500 clamp(40px, 6vw, 88px)/.9 var(--mono); letter-spacing: -.06em; color: var(--f); }
+.panel { padding: 20px 20px 40px; display: flex; flex-direction: column; gap: 22px; overflow-y: auto; max-height: calc(100vh - 56px); position: sticky; top: 0; }
+.grp { display: flex; flex-direction: column; gap: 12px; }
+.grp h3 { margin: 0; font: 400 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--m); display: flex; justify-content: space-between; }
+.grp h3 button { all: unset; cursor: pointer; color: var(--m); } .grp h3 button:hover { color: var(--f); }
+.row { display: grid; grid-template-columns: 96px 1fr 44px; gap: 10px; align-items: center; font: 400 12px/1 var(--mono); color: var(--t); }
+.row output { text-align: right; color: var(--i); }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 20px; background: none; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 1px; background: var(--ln2); }
+input[type=range]::-moz-range-track { height: 1px; background: var(--ln2); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--f); margin-top: -6px; }
+input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--f); }
+.pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill { font: 400 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--i); background: none; border: 1px solid var(--ln2); border-radius: 99px; padding: 9px 12px; cursor: pointer; }
+.pill:hover { border-color: var(--f); }
+.pill.on { background: var(--f); border-color: var(--f); color: var(--bg); }
+.pill.main { background: var(--f); border-color: var(--f); color: var(--bg); }
+.sw { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--ln2); cursor: pointer; padding: 0; position: relative; overflow: hidden; }
+.sw.on { outline: 2px solid var(--f); outline-offset: 2px; }
+.sw i { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.colors { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.colors label { display: flex; gap: 6px; align-items: center; font: 400 11px/1 var(--mono); color: var(--m); text-transform: uppercase; letter-spacing: .06em; }
+.colors input[type=color] { width: 30px; height: 30px; border: 1px solid var(--ln2); border-radius: 50%; padding: 0; background: none; cursor: pointer; }
+.colors input[type=color]::-webkit-color-swatch-wrapper { padding: 0; } .colors input[type=color]::-webkit-color-swatch { border: 0; border-radius: 50%; }
+.orig { display: flex; gap: 12px; align-items: center; }
+.orig canvas { width: 96px; height: 96px; border: 1px solid var(--ln); }
+.orig p { margin: 0; font: 400 11px/1.5 var(--mono); color: var(--m); }
+.chk { display: flex; gap: 8px; align-items: center; font: 400 12px/1 var(--mono); color: var(--t); cursor: pointer; }
+.chk input { accent-color: var(--f); }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; }
+  .stage { border-right: 0; border-bottom: 1px solid var(--ln); padding: 20px 16px; position: sticky; top: 0; background: var(--bg); z-index: 2; }
+  .stage canvas.out, .empty { width: min(100%, 46vh); }
+  .panel { max-height: none; position: static; padding: 20px 16px 48px; }
+  .top span { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top"><a href="/">← viaspinosa.art</a><b>зерно</b><span>фото не уходит с устройства</span></header>
+<div class="wrap">
+  <div class="stage" id="stage">
+    <div class="empty" id="empty"><h1>зерно</h1><p class="hint">Перетащи фото сюда или нажми «Открыть фото». Всё считается в браузере, никуда не загружается.</p><button class="pill main" id="open2" type="button">Открыть фото</button></div>
+    <canvas class="out" id="out" hidden></canvas>
+    <p class="hint" id="info" hidden></p>
+    <div class="drop">Отпусти — и будет зерно</div>
+  </div>
+  <div class="panel">
+    <div class="grp"><div class="acts"><button class="pill main" id="open" type="button">Открыть фото</button><button class="pill" id="site" type="button">Как на сайте</button><button class="pill" id="dl" type="button" disabled>Скачать PNG</button></div>
+      <input type="file" id="file" accept="image/*" hidden>
+      <div class="orig"><canvas id="src" width="96" height="96"></canvas><p>Так фото выглядит после ползунков — именно это превращается в точки.</p></div>
+    </div>
+
+    <div class="grp"><h3>Фото <button type="button" data-reset="photo">сброс</button></h3>
+      <div class="row"><span>Экспозиция</span><input type="range" id="ev" min="-3" max="3" step="0.05" value="0"><output></output></div>
+      <div class="row"><span>Яркость</span><input type="range" id="br" min="-1" max="1" step="0.01" value="0"><output></output></div>
+      <div class="row"><span>Контраст</span><input type="range" id="ct" min="-1" max="1" step="0.01" value="0"><output></output></div>
+      <div class="row"><span>Гамма</span><input type="range" id="gm" min="0.3" max="3" step="0.01" value="1"><output></output></div>
+      <div class="row"><span>Порог</span><input type="range" id="th" min="0.05" max="0.95" step="0.01" value="0.5"><output></output></div>
+      <label class="chk"><input type="checkbox" id="neg"> Негатив (точки в тенях, а не в светах)</label>
+      <label class="chk"><input type="checkbox" id="auto" checked> Сам выбирает негатив по цвету точек</label>
+    </div>
+
+    <div class="grp"><h3>Кадр <button type="button" data-reset="frame">сброс</button></h3>
+      <div class="row"><span>Масштаб</span><input type="range" id="zm" min="1" max="4" step="0.01" value="1"><output></output></div>
+      <div class="row"><span>По X</span><input type="range" id="ox" min="-1" max="1" step="0.01" value="0"><output></output></div>
+      <div class="row"><span>По Y</span><input type="range" id="oy" min="-1" max="1" step="0.01" value="0"><output></output></div>
+      <div class="pills" data-pick="shape"><button class="pill on" data-v="circle" type="button">Круг</button><button class="pill" data-v="square" type="button">Квадрат</button></div>
+    </div>
+
+    <div class="grp"><h3>Зерно <button type="button" data-reset="grain">сброс</button></h3>
+      <div class="row"><span>Сетка</span><input type="range" id="n" min="40" max="400" step="2" value="150"><output></output></div>
+      <div class="row"><span>Точка</span><input type="range" id="cell" min="1" max="6" step="1" value="2"><output></output></div>
+      <div class="pills" data-pick="algo"><button class="pill on" data-v="fs" type="button">Флойд — Стейнберг</button><button class="pill" data-v="atk" type="button">Аткинсон</button><button class="pill" data-v="bayer" type="button">Байер</button><button class="pill" data-v="none" type="button">Порог</button></div>
+      <p class="hint" style="text-align:left;margin:0">Сетка — сколько точек по стороне (на сайте 150). Точка — размер одной точки в пикселях итоговой картинки (на сайте 2). Флойд — Стейнберг — как на сайте.</p>
+    </div>
+
+    <div class="grp"><h3>Цвет</h3>
+      <div class="colors" id="pals"></div>
+      <div class="colors"><label>точки <input type="color" id="fg" value="#f2f0ea"></label><label>фон <input type="color" id="bgc" value="#00030a"></label><label class="chk"><input type="checkbox" id="transp" checked> прозрачный фон в PNG</label></div>
+    </div>
+  </div>
+</div>
+<script src="/config.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var out = $("out"), octx = out.getContext("2d"), src = $("src"), sctx = src.getContext("2d");
+  var img = null, state = { shape: "circle", algo: "fs" };
+  var DEF = { photo: { ev: 0, br: 0, ct: 0, gm: 1, th: .5 }, frame: { zm: 1, ox: 0, oy: 0 }, grain: { n: 150, cell: 2 } };
+  var ranges = ["ev", "br", "ct", "gm", "th", "zm", "ox", "oy", "n", "cell"];
+
+  /* палитры из пульта: кружок = фон + точки */
+  var P = ((window.SITE && window.SITE.palettes) || []).filter(function (p) { return p.on !== false; });
+  if (!P.length) P = [{ name: "ночь", bg: "#00030a", fg: "#f2f0ea" }];
+  var pals = $("pals");
+  P.forEach(function (p, i) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "sw" + (i ? "" : " on"); b.title = p.name;
+    b.style.background = p.bg; b.innerHTML = '<i style="background:' + p.fg + '"></i>';
+    b.onclick = function () { [].forEach.call(pals.children, function (x) { x.classList.toggle("on", x === b); }); $("fg").value = p.fg; $("bgc").value = p.bg; theme(); draw(); };
+    pals.appendChild(b);
+  });
+  function theme() { document.documentElement.style.setProperty("--f", $("fg").value); }
+
+  function val(id) { return +$(id).value; }
+  function show() { ranges.forEach(function (id) { var o = $(id).parentNode.querySelector("output"); var v = val(id); o.textContent = id === "n" || id === "cell" ? v : (v > 0 && id !== "gm" && id !== "th" && id !== "zm" ? "+" : "") + v.toFixed(id === "ev" ? 1 : 2); }); }
+
+  /* яркость каждой точки сетки после ручек */
+  function lumGrid(N) {
+    var t = document.createElement("canvas"); t.width = t.height = N; var c = t.getContext("2d");
+    var s = Math.min(img.width, img.height) / val("zm");
+    var cx = img.width / 2 + val("ox") * (img.width - s) / 2, cy = img.height / 2 + val("oy") * (img.height - s) / 2;
+    c.imageSmoothingQuality = "high";
+    c.drawImage(img, cx - s / 2, cy - s / 2, s, s, 0, 0, N, N);
+    var d = c.getImageData(0, 0, N, N).data, L = new Float32Array(N * N);
+    var ev = Math.pow(2, val("ev")), br = val("br"), ct = val("ct"), gm = val("gm");
+    var k = ct >= 0 ? 1 + ct * 3 : 1 + ct;   /* контраст: от плоского до жёсткого */
+    for (var i = 0; i < N * N; i++) {
+      var v = (d[i * 4] * .299 + d[i * 4 + 1] * .587 + d[i * 4 + 2] * .114) / 255;
+      v = Math.pow(Math.pow(v, 2.2) * ev, 1 / 2.2);   /* экспозиция — в линейном свете, как в фоторедакторе */
+      v = v + br; v = (v - .5) * k + .5; v = Math.max(0, Math.min(1, v)); v = Math.pow(v, 1 / gm);
+      L[i] = v;
+    }
+    return L;
+  }
+  var BAYER = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21];
+  function dither(L, N) {
+    var th = val("th"), M = new Uint8Array(N * N), a = state.algo, E = Float32Array.from(L);
+    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+      var k = y * N + x, v = E[k], q;
+      if (a === "bayer") { q = v > (BAYER[(y % 8) * 8 + x % 8] + .5) / 64 + (th - .5) ? 1 : 0; M[k] = q; continue; }
+      q = v >= th ? 1 : 0; M[k] = q; if (a === "none") continue;
+      var e = v - q;
+      if (a === "fs") {
+        if (x + 1 < N) E[k + 1] += e * 7 / 16;
+        if (y + 1 < N) { if (x > 0) E[k + N - 1] += e * 3 / 16; E[k + N] += e * 5 / 16; if (x + 1 < N) E[k + N + 1] += e / 16; }
+      } else {   /* Аткинсон: раздаёт только 3/4 ошибки — светлее и контрастнее, как на старых маках */
+        e /= 8;
+        if (x + 1 < N) E[k + 1] += e; if (x + 2 < N) E[k + 2] += e;
+        if (y + 1 < N) { if (x > 0) E[k + N - 1] += e; E[k + N] += e; if (x + 1 < N) E[k + N + 1] += e; }
+        if (y + 2 < N) E[k + 2 * N] += e;
+      }
+    }
+    return M;
+  }
+  function rgb(h) { h = h.replace("#", ""); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
+  function render(transparent) {
+    var N = val("n"), cell = val("cell"), S = N * cell, L = lumGrid(N), M = dither(L, N);
+    var F = rgb($("fg").value), B = rgb($("bgc").value);
+    var neg = $("auto").checked ? (F[0] * .299 + F[1] * .587 + F[2] * .114) / 255 < (B[0] * .299 + B[1] * .587 + B[2] * .114) / 255 : $("neg").checked;
+    var cv = document.createElement("canvas"); cv.width = cv.height = S; var ctx = cv.getContext("2d"), im = ctx.createImageData(S, S), o = im.data;
+    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+      var dx = (x + .5) / N * 2 - 1, dy = (y + .5) / N * 2 - 1, inside = state.shape === "square" || dx * dx + dy * dy <= 1;
+      if (!inside) continue;
+      var on = M[y * N + x]; if (neg) on = 1 - on;
+      var C = on ? F : (transparent ? null : B); if (!C) continue;
+      for (var yy = 0; yy < cell; yy++) for (var xx = 0; xx < cell; xx++) { var p = ((y * cell + yy) * S + x * cell + xx) * 4; o[p] = C[0]; o[p + 1] = C[1]; o[p + 2] = C[2]; o[p + 3] = 255; }
+    }
+    ctx.putImageData(im, 0, 0);
+    return { cv: cv, L: L, N: N, S: S, neg: neg };
+  }
+  var raf = 0;
+  function draw() { if (!img || raf) return; raf = requestAnimationFrame(function () { raf = 0; drawNow(); }); }
+  function drawNow() {
+    show();
+    var r = render(false);
+    out.width = out.height = r.S; octx.drawImage(r.cv, 0, 0);
+    out.style.background = $("bgc").value;
+    /* исходник после настроек — серым, чтобы видеть, что именно идёт в дизеринг */
+    var g = sctx.createImageData(r.N, r.N); for (var i = 0; i < r.N * r.N; i++) { var v = r.L[i] * 255; g.data[i * 4] = g.data[i * 4 + 1] = g.data[i * 4 + 2] = v; g.data[i * 4 + 3] = 255; }
+    var t = document.createElement("canvas"); t.width = t.height = r.N; t.getContext("2d").putImageData(g, 0, 0);
+    sctx.imageSmoothingEnabled = true; sctx.clearRect(0, 0, 96, 96); sctx.drawImage(t, 0, 0, 96, 96);
+    $("info").hidden = false; $("info").textContent = r.N + " × " + r.N + " точек · картинка " + r.S + " × " + r.S + " px" + (r.neg ? " · негатив" : "");
+  }
+
+  function load(f) {
+    if (!f || !/^image\//.test(f.type)) return;
+    var u = URL.createObjectURL(f), im = new Image();
+    im.onload = function () { img = im; $("empty").hidden = true; out.hidden = false; $("dl").disabled = false; drawNow(); };
+    im.src = u;
+  }
+  $("open").onclick = $("open2").onclick = function () { $("file").click(); };
+  $("file").onchange = function () { load(this.files[0]); this.value = ""; };
+  var st = $("stage");
+  ["dragenter", "dragover"].forEach(function (e) { document.addEventListener(e, function (ev) { ev.preventDefault(); st.classList.add("drag"); }); });
+  ["dragleave", "drop"].forEach(function (e) { document.addEventListener(e, function (ev) { ev.preventDefault(); if (e === "drop" || !ev.relatedTarget) st.classList.remove("drag"); }); });
+  document.addEventListener("drop", function (ev) { load(ev.dataTransfer.files[0]); });
+  document.addEventListener("paste", function (ev) { var it = [].filter.call(ev.clipboardData.items || [], function (x) { return /^image\//.test(x.type); })[0]; if (it) load(it.getAsFile()); });
+
+  ranges.forEach(function (id) { $(id).addEventListener("input", draw); });
+  ["fg", "bgc"].forEach(function (id) { $(id).addEventListener("input", function () { [].forEach.call(pals.children, function (x) { x.classList.remove("on"); }); theme(); draw(); }); });
+  ["neg", "auto"].forEach(function (id) { $(id).addEventListener("change", function () { $("neg").disabled = $("auto").checked; draw(); }); });
+  $("neg").disabled = true;
+  [].forEach.call(document.querySelectorAll("[data-pick]"), function (g) {
+    g.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; [].forEach.call(g.children, function (x) { x.classList.toggle("on", x === b); }); state[g.dataset.pick] = b.dataset.v; draw(); });
+  });
+  function setVals(o) { for (var k in o) $(k).value = o[k]; }
+  [].forEach.call(document.querySelectorAll("[data-reset]"), function (b) { b.onclick = function () { setVals(DEF[b.dataset.reset]); draw(); show(); }; });
+  $("site").onclick = function () {
+    setVals(DEF.photo); setVals(DEF.frame); setVals(DEF.grain);
+    [].forEach.call(document.querySelectorAll('[data-pick="algo"] button, [data-pick="shape"] button'), function (x) { x.classList.toggle("on", x.dataset.v === "fs" || x.dataset.v === "circle"); });
+    state.algo = "fs"; state.shape = "circle"; $("auto").checked = true; $("neg").disabled = true; draw(); show();
+  };
+  $("dl").onclick = function () {
+    if (!img) return;
+    var r = render($("transp").checked), a = document.createElement("a");
+    a.download = "zerno-" + r.N + "x" + val("cell") + ".png"; a.href = r.cv.toDataURL("image/png"); a.click();
+  };
+  theme(); show();
+})();
+</script>
+</body>
+</html>

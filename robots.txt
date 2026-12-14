@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /panel/
+Disallow: /zerno/
 Sitemap: https://viaspinosa.art/sitemap.xml
