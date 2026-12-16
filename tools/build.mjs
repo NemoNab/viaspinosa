@@ -23,7 +23,6 @@ function write(rel, html) {
 }
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const plain = (v) => String(v && typeof v === "object" ? v.ru ?? "" : v ?? "").replace(/[\[\]]/g, "").trim();
-const fonts = fs.readFileSync(path.join(ROOT, "assets/fonts.css"), "utf8").trim();
 const written = [];
 
 function page({ title, desc, url, css, scripts, body = "", noindex = true, image = "/og.jpg" }) {
@@ -44,9 +43,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>
-${fonts}
-</style>
+<link rel="stylesheet" href="/assets/fonts.css">
 ${[].concat(css).map((c) => `<link rel="stylesheet" href="${c}">`).join("\n")}
 </head>
 <body ${body}>
