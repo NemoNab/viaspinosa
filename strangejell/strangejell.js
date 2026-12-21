@@ -235,9 +235,16 @@
       (w.url && safe(w.url) ? '<p><a href="' + esc(w.url) + '">' + esc(UI("смотреть")) + ' ↗</a></p>' : '') + '</div>');
     g.push('<div class="next">' + esc(UI("следующая работа")) + ': <a href="' + wurl(nx) + '">' + tx(nx.title) + ' →</a></div></div>');
     var imgs = w.images && w.images.length ? w.images : [{ ratio: w.ph || "3:2", label: "главный кадр " + (w.ph || "") }, { ratio: "3:4", label: "раскадровка или скетч" }, { ratio: "1:1", label: "деталь" }];
-    var place = ["grid-column:1/7", "grid-column:1/4;margin-top:80px", "grid-column:4/7"];
+    /* раскладка: горизонтальные — через одну на всю ширину, вертикальные и квадратные — парами по половине */
+    var half = 0;
+    function place(m, n) {
+      var r = String(m.ratio || "3:2").split(":"), tall = +r[1] >= +r[0];
+      if (!tall && half === 0 && n % 3 === 0) return "grid-column:1/7";
+      half = 1 - half;
+      return half ? "grid-column:1/4" + (tall ? "" : ";margin-top:80px") : "grid-column:4/7";
+    }
     g.push('<div class="pgal">' + imgs.map(function (m, n) {
-      return '<figure style="' + place[n % 3] + '">' + V.img(m.src, m.ratio, m.cap, m.label) + '<figcaption>' + tx(m.cap || "[подпись]") + '</figcaption></figure>';
+      return '<figure style="' + place(m, n) + '">' + V.img(m.src, m.ratio, m.cap, m.label) + (m.cap ? '<figcaption>' + tx(m.cap) + '</figcaption>' : (m.src ? '' : '<figcaption>' + tx("[подпись]") + '</figcaption>')) + '</figure>';
     }).join("") + '</div></div>');
     g.push('<div class="bottom"><a href="' + BASE + (x.slug ? '#' + x.slug : '') + '">← ' + esc(x.k ? cap(kname(x)) : UI("все работы")) + '</a><span>viaspinosa.art / strangejell</span><a href="' + wurl(nx) + '">' + esc(UI("дальше")) + ' →</a></div>');
     root.innerHTML = g.join("");

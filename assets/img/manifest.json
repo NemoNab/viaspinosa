@@ -308,5 +308,370 @@
   "h": 780,
   "ratio": 1.5,
   "w": 1170
+ },
+ "/assets/img/strangejell/chernogoriya/01": {
+  "h": 2480,
+  "ratio": 1.4145,
+  "w": 3508
+ },
+ "/assets/img/strangejell/chernogoriya/02": {
+  "h": 2480,
+  "ratio": 1.4145,
+  "w": 3508
+ },
+ "/assets/img/strangejell/chernogoriya/03": {
+  "h": 2480,
+  "ratio": 1.4145,
+  "w": 3508
+ },
+ "/assets/img/strangejell/chernogoriya/04": {
+  "h": 2480,
+  "ratio": 1.4145,
+  "w": 3508
+ },
+ "/assets/img/strangejell/chernogoriya/05": {
+  "h": 2480,
+  "ratio": 1.4145,
+  "w": 3508
+ },
+ "/assets/img/strangejell/chernogoriya/06": {
+  "h": 2480,
+  "ratio": 1.4145,
+  "w": 3508
+ },
+ "/assets/img/strangejell/chernogoriya/07": {
+  "h": 2480,
+  "ratio": 1.4145,
+  "w": 3508
+ },
+ "/assets/img/strangejell/durnye-koty/01": {
+  "h": 3510,
+  "ratio": 0.7265,
+  "w": 2550
+ },
+ "/assets/img/strangejell/durnye-koty/02": {
+  "h": 3510,
+  "ratio": 0.7265,
+  "w": 2550
+ },
+ "/assets/img/strangejell/durnye-koty/03": {
+  "h": 3510,
+  "ratio": 0.7265,
+  "w": 2550
+ },
+ "/assets/img/strangejell/durnye-koty/04": {
+  "h": 3510,
+  "ratio": 0.7265,
+  "w": 2550
+ },
+ "/assets/img/strangejell/durnye-koty/05": {
+  "h": 3510,
+  "ratio": 0.7265,
+  "w": 2550
+ },
+ "/assets/img/strangejell/durnye-koty/06": {
+  "h": 3510,
+  "ratio": 0.7265,
+  "w": 2550
+ },
+ "/assets/img/strangejell/durnye-koty/07": {
+  "h": 3510,
+  "ratio": 0.7265,
+  "w": 2550
+ },
+ "/assets/img/strangejell/dzerzhinsk/01": {
+  "h": 2953,
+  "ratio": 0.8798,
+  "w": 2598
+ },
+ "/assets/img/strangejell/dzerzhinsk/02": {
+  "h": 3461,
+  "ratio": 0.7478,
+  "w": 2588
+ },
+ "/assets/img/strangejell/dzerzhinsk/03": {
+  "h": 2953,
+  "ratio": 0.8798,
+  "w": 2598
+ },
+ "/assets/img/strangejell/dzerzhinsk/04": {
+  "h": 2953,
+  "ratio": 0.8798,
+  "w": 2598
+ },
+ "/assets/img/strangejell/dzerzhinsk/05": {
+  "h": 2953,
+  "ratio": 0.8798,
+  "w": 2598
+ },
+ "/assets/img/strangejell/dzerzhinsk/06": {
+  "h": 2953,
+  "ratio": 0.8798,
+  "w": 2598
+ },
+ "/assets/img/strangejell/dzerzhinsk/07": {
+  "h": 2953,
+  "ratio": 0.8798,
+  "w": 2598
+ },
+ "/assets/img/strangejell/dzerzhinsk/08": {
+  "h": 2953,
+  "ratio": 0.8798,
+  "w": 2598
+ },
+ "/assets/img/strangejell/dzerzhinsk/09": {
+  "h": 2953,
+  "ratio": 0.8798,
+  "w": 2598
+ },
+ "/assets/img/strangejell/dzerzhinsk/10": {
+  "h": 3566,
+  "ratio": 0.7249,
+  "w": 2585
+ },
+ "/assets/img/strangejell/dzerzhinsk/11": {
+  "h": 3705,
+  "ratio": 0.7501,
+  "w": 2779
+ },
+ "/assets/img/strangejell/dzerzhinsk/12": {
+  "h": 3024,
+  "ratio": 0.7659,
+  "w": 2316
+ },
+ "/assets/img/strangejell/dzerzhinsk/13": {
+  "h": 3973,
+  "ratio": 0.7501,
+  "w": 2980
+ },
+ "/assets/img/strangejell/kolyuchki/01": {
+  "h": 3464,
+  "ratio": 0.7999,
+  "w": 2771
+ },
+ "/assets/img/strangejell/kolyuchki/02": {
+  "h": 3464,
+  "ratio": 0.7999,
+  "w": 2771
+ },
+ "/assets/img/strangejell/kolyuchki/03": {
+  "h": 3508,
+  "ratio": 0.707,
+  "w": 2480
+ },
+ "/assets/img/strangejell/kolyuchki/04": {
+  "h": 3508,
+  "ratio": 0.707,
+  "w": 2480
+ },
+ "/assets/img/strangejell/kolyuchki/05": {
+  "h": 3003,
+  "ratio": 0.7499,
+  "w": 2252
+ },
+ "/assets/img/strangejell/papie-mashe/01": {
+  "h": 3107,
+  "ratio": 0.7467,
+  "w": 2320
+ },
+ "/assets/img/strangejell/papie-mashe/02": {
+  "h": 3107,
+  "ratio": 0.7467,
+  "w": 2320
+ },
+ "/assets/img/strangejell/papie-mashe/03": {
+  "h": 3508,
+  "ratio": 0.707,
+  "w": 2480
+ },
+ "/assets/img/strangejell/papie-mashe/04": {
+  "h": 3508,
+  "ratio": 0.707,
+  "w": 2480
+ },
+ "/assets/img/strangejell/papie-mashe/05": {
+  "h": 3508,
+  "ratio": 0.707,
+  "w": 2480
+ },
+ "/assets/img/strangejell/papie-mashe/06": {
+  "h": 3508,
+  "ratio": 0.707,
+  "w": 2480
+ },
+ "/assets/img/strangejell/papie-mashe/07": {
+  "h": 3508,
+  "ratio": 0.707,
+  "w": 2480
+ },
+ "/assets/img/strangejell/papie-mashe/08": {
+  "h": 3508,
+  "ratio": 0.707,
+  "w": 2480
+ },
+ "/assets/img/strangejell/papie-mashe/09": {
+  "h": 3508,
+  "ratio": 0.707,
+  "w": 2480
+ },
+ "/assets/img/strangejell/papie-mashe/10": {
+  "h": 1560,
+  "ratio": 0.75,
+  "w": 1170
+ },
+ "/assets/img/strangejell/papie-mashe/11": {
+  "h": 1462,
+  "ratio": 0.7497,
+  "w": 1096
+ },
+ "/assets/img/strangejell/papie-mashe/12": {
+  "h": 4032,
+  "ratio": 0.75,
+  "w": 3024
+ },
+ "/assets/img/strangejell/poka-tikayut/01": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/poka-tikayut/02": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/poka-tikayut/03": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/poka-tikayut/04": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/poka-tikayut/05": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/poka-tikayut/06": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/poka-tikayut/07": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/poka-tikayut/08": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/poka-tikayut/09": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/poka-tikayut/10": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/poka-tikayut/11": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/poka-tikayut/12": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/poka-tikayut/13": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/zin-radio-5-8/01": {
+  "h": 1748,
+  "ratio": 1.4188,
+  "w": 2480
+ },
+ "/assets/img/strangejell/zin-radio-5-8/02": {
+  "h": 1748,
+  "ratio": 1.4188,
+  "w": 2480
+ },
+ "/assets/img/strangejell/zin-radio-5-8/03": {
+  "h": 1748,
+  "ratio": 1.4188,
+  "w": 2480
+ },
+ "/assets/img/strangejell/zin-radio-5-8/04": {
+  "h": 1748,
+  "ratio": 1.4188,
+  "w": 2480
+ },
+ "/assets/img/strangejell/zin-radio-5-8/05": {
+  "h": 1748,
+  "ratio": 1.4188,
+  "w": 2480
+ },
+ "/assets/img/strangejell/zin-radio-5-8/06": {
+  "h": 1748,
+  "ratio": 1.4188,
+  "w": 2480
+ },
+ "/assets/img/strangejell/zin-radio-5-8/07": {
+  "h": 1748,
+  "ratio": 1.4188,
+  "w": 2480
+ },
+ "/assets/img/strangejell/zin-radio-5-8/08": {
+  "h": 1748,
+  "ratio": 1.4188,
+  "w": 2480
+ },
+ "/assets/img/strangejell/zin-radio-5-8/09": {
+  "h": 1748,
+  "ratio": 1.4188,
+  "w": 2480
+ },
+ "/assets/img/strangejell/zin-radio-5-8/10": {
+  "h": 1748,
+  "ratio": 1.4188,
+  "w": 2480
+ },
+ "/assets/img/strangejell/zin-radio-5-8/11": {
+  "h": 1748,
+  "ratio": 1.4188,
+  "w": 2480
+ },
+ "/assets/img/strangejell/zin-radio-5-8/12": {
+  "h": 1748,
+  "ratio": 1.4188,
+  "w": 2480
+ },
+ "/assets/img/strangejell/zin-radio-5-8/13": {
+  "h": 1748,
+  "ratio": 1.4188,
+  "w": 2480
+ },
+ "/assets/img/strangejell/zin-radio-5-8/14": {
+  "h": 1748,
+  "ratio": 1.4188,
+  "w": 2480
+ },
+ "/assets/img/strangejell/zin-radio-5-8/15": {
+  "h": 1748,
+  "ratio": 1.4188,
+  "w": 2480
+ },
+ "/assets/img/strangejell/zin-radio-5-8/16": {
+  "h": 1748,
+  "ratio": 1.4188,
+  "w": 2480
  }
 }
