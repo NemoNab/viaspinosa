@@ -6,7 +6,7 @@ window.LIZA = {
   /* ссылки: пустые не показываются */
   links: { email: "strangejell@viaspinosa.art", instagram: "https://www.instagram.com/strangejell_stuff", behance: "", youtube: "" },
   /* шоурилы: переключатель по годам, по умолчанию открыт самый свежий.
-     url — ссылка на файл .mp4 в Cloudflare R2 (или YouTube/Vimeo), poster — картинка до запуска */
+     url — ссылка на видео в Kinescope (kinescope.io/…), файл .mp4 или YouTube/Vimeo, poster — картинка до запуска */
   showreels: [
     { years: "2025–2026", url: "", poster: "", caption: "[подпись: что в шоуриле]" },
     { years: "2021–2024", url: "https://media.viaspinosa.art/showreel-2021-2024.mp4", poster: "https://media.viaspinosa.art/showreel-2021-2024.jpg", caption: "[подпись: что в шоуриле]" }
