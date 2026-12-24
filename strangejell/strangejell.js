@@ -7,8 +7,8 @@
   var BASE = "/strangejell/", REELS = [];
   document.body.classList.add("sj");
 
-  /* светлая палитра Лизы из пульта (первая включённая с её меткой) → переменные сетки */
-  var pal = (S.palettes || []).filter(function (p) { return p.by === "l" && p.on !== false; })[0] || { bg: "#e5e4de", fg: "#b83f45", grain: .3 };
+  /* светлая палитра Лизы: та, что выпала на главной, иначе первая включённая с её меткой → переменные сетки */
+  var pal = V.pal("l") || { bg: "#e5e4de", fg: "#b83f45", grain: .3 };
   var ink = "#1d1c19", r = document.documentElement.style;
   function mix(c, p, d) { return "color-mix(in srgb, " + c + " " + p + "%, " + (d || pal.bg) + ")"; }
   /* контраст с фоном не ниже 4.5:1 (норма для мелкого текста): если цвет палитры светлее — чуть притемняем к чернилам,

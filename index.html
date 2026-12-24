@@ -52,6 +52,8 @@ if (!window.PALETTES.length) window.PALETTES = [{ name: "ночь", by: "n", bg:
   }
   window.PAL = { intro: intro, n: pick("n"), l: pick("l") };
   set("--", intro); set("--n-", window.PAL.n); set("--l-", window.PAL.l);
+  /* разделы /spotted/ и /strangejell/ берут те же цвета, что выпали здесь */
+  try { sessionStorage.setItem("vs-n", window.PAL.n.name); sessionStorage.setItem("vs-l", window.PAL.l.name); } catch (e) {}
   /* зерно — только на первом экране; сила задаётся у палитры (grain) */
   r.setProperty("--g-img", "url(/assets/grain.png)"); r.setProperty("--g-a", String(intro.grain == null ? .3 : intro.grain));
   var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", intro.bg);

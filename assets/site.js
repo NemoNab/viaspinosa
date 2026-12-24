@@ -162,5 +162,20 @@
       img.src = cv.getAttribute("data-photo");
     });
   }
-  window.V = { lang: lang, pick: pick, nb: nb, esc: esc, tx: tx, safe: safe, setLang: setLang, langSwitch: langSwitch, UI: UI, person: person, status: status, img: img, typo: typo, gava: gava, title: title };
+  /* палитра стороны: та, что выпала на главной в этой вкладке, иначе первая включённая */
+  function pal(by) {
+    var P = ((window.SITE && window.SITE.palettes) || []).filter(function (p) { return p.by === by && p.on !== false; }), n = null;
+    try { n = sessionStorage.getItem("vs-" + by); } catch (e) {}
+    return P.filter(function (p) { return p.name === n; })[0] || P[0] || null;
+  }
+  /* раздел Сергея (тёмные палитры): фон и акцент из палитры, линии и плашки — смесь текста с фоном; печать не трогаем */
+  if (/^\/spotted\//.test(location.pathname)) (function () {
+    var p = pal("n"); if (!p) return;
+    function mx(a) { return "color-mix(in srgb, #e9e6df " + a + "%, " + p.bg + ")"; }
+    var st = document.createElement("style");
+    st.textContent = "@media screen { :root { --bg: " + p.bg + "; --f: " + p.fg + "; --dim: " + mx(30) + "; --ln: " + mx(9) + "; --ph: " + mx(5) + "; } }";
+    document.head.appendChild(st);
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", p.bg);
+  })();
+  window.V = { lang: lang, pal: pal, pick: pick, nb: nb, esc: esc, tx: tx, safe: safe, setLang: setLang, langSwitch: langSwitch, UI: UI, person: person, status: status, img: img, typo: typo, gava: gava, title: title };
 })();
