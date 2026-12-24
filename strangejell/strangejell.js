@@ -207,11 +207,6 @@
     function show(n) {
       var x = REELS[n] || {}, u = x.url && safe(x.url) ? x.url : "", v;
       if (!u) v = '<div class="ph" style="aspect-ratio:16/9">' + esc(UI("шоурил") + " " + (x.years || "") + " — " + UI("скоро")) + '</div>';
-      else if (/^https:\/\/kinescope\.io\//.test(u)) {
-        /* Kinescope: годится и ссылка «поделиться» (kinescope.io/ID), и embed-ссылка */
-        var kid = u.replace(/^https:\/\/kinescope\.io\/(embed\/)?/, "").split(/[?#\/]/)[0];
-        v = '<iframe src="https://kinescope.io/embed/' + encodeURIComponent(kid) + '" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="lazy" title="showreel"></iframe>';
-      }
       else if (/youtube|youtu\.be|vimeo/.test(u)) v = '<iframe src="' + esc(u) + '" allowfullscreen loading="lazy" title="showreel"></iframe>';
       else v = '<video src="' + esc(u) + '" controls playsinline preload="none"' + (x.poster && safe(x.poster) ? ' poster="' + esc(x.poster) + '"' : '') + '></video>';
       box.innerHTML = v + (V.pick(x.caption) ? '<p>' + tx(x.caption) + '</p>' : '');
