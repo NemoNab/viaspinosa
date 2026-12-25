@@ -3,7 +3,7 @@
    Тексты в [скобках] — заглушки, их пишет Сергей. Картинки пока серые плашки: ph = пропорция. */
 window.PROJECTS = [
   /* дизайн и картинки */
-  { id: "comics", cat: "d", title: "Сибирский комикс-андерграунд: ПАУКО-ЗМЕЯ, «БЕНЗИН», «ДРКШ»", year: "[годы]", ph: "1280:1840", cover: "/assets/img/spotted/comics/01", tags: "[К]",
+  { id: "comics", cat: "d", title: "Комиксы и вокруг них", year: "[годы]", ph: "1280:1840", cover: "/assets/img/spotted/comics/01", tags: "[К]",
     line: "[подпись]", role: "[роль]",
     images: [
       { src: "/assets/img/spotted/comics/01", ratio: "1280:1840", w: "half", cap: "ПАУКО-ЗМЕЯ" },
