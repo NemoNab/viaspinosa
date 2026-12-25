@@ -22,10 +22,11 @@ function write(rel, html) {
   written.push(rel);
 }
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const plain = (v) => String(v && typeof v === "object" ? v.ru ?? "" : v ?? "").replace(/[\[\]]/g, "").trim();
+const plain = (v) => { const t = String(v && typeof v === "object" ? v.ru ?? "" : v ?? "").trim(); return /^\[[^\]]*\]$/.test(t) ? "" : t.replace(/[\[\]]/g, "").trim(); };   /* заглушка целиком «[…]» → пусто, тогда в описание идёт запасной текст */
 const written = [];
 
-function page({ title, desc, url, css, scripts, body = "", noindex = true, image = "/og.jpg" }) {
+const CONTACT = { n: ["https://t.me/nemonab", "t.me/nemonab"], l: ["mailto:strangejell@viaspinosa.art", "strangejell@viaspinosa.art"] };
+function page({ title, desc, url, css, scripts, body = "", noindex = true, image = "/og.jpg", who = "n" }) {
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -48,7 +49,7 @@ ${[].concat(css).map((c) => `<link rel="stylesheet" href="${c}">`).join("\n")}
 </head>
 <body ${body}>
 <main id="app"></main>
-<noscript><p style="padding:24px">Для этой страницы нужен JavaScript. Написать: <a href="https://t.me/nemonab">t.me/nemonab</a></p></noscript>
+<noscript><p style="padding:24px">Для этой страницы нужен JavaScript. Написать: <a href="${CONTACT[who][0]}">${CONTACT[who][1]}</a></p></noscript>
 <script src="/config.js"></script>
 <script src="/assets/site.js"></script>
 ${scripts.map((s) => `<script src="${s}"></script>`).join("\n")}
@@ -106,17 +107,17 @@ const lzScripts = ["/strangejell/data.js", "/strangejell/strangejell.js"];
 const LZCSS = ["/spotted/spotted.css", "/strangejell/strangejell.css"];
 write("strangejell/index.html", page({
   title: "Лиза Конышева · viaspinosa.art", desc: "Лиза Конышева: 2D-анимация, иллюстрация, арт-дирекшн.",
-  url: "/strangejell/", css: LZCSS, scripts: lzScripts, body: 'data-page="home"' }));
+  url: "/strangejell/", css: LZCSS, scripts: lzScripts, body: 'data-page="home"', who: "l" }));
 for (const w of works) {
   write(`strangejell/${w.id}/index.html`, page({
-    title: `${plain(w.title)} · Лиза Конышева · viaspinosa.art`, desc: plain(w.line) || `Работа Лизы Конышевой.`,
-    url: `/strangejell/${w.id}/`, css: LZCSS, scripts: lzScripts, body: `data-page="work" data-id="${w.id}"` }));
+    title: `${plain(w.title)} · Лиза Конышева · viaspinosa.art`, desc: plain(w.line) || `Работа Лизы Конышевой: ${plain(w.title)}.`,
+    url: `/strangejell/${w.id}/`, css: LZCSS, scripts: lzScripts, body: `data-page="work" data-id="${w.id}"`, who: "l" }));
 }
 /* разделы Лизы теперь на одной странице: старые адреса ведут к якорям */
 for (const k of LZ.kinds || []) if (k.slug) write(`strangejell/${k.slug}/index.html`, redirect(`/strangejell/#${k.slug}`));
 write("strangejell/cv/index.html", page({
   title: "Лиза Конышева — CV · viaspinosa.art", desc: "CV Лизы Конышевой: образование, опыт, выставки, программы.",
-  url: "/strangejell/cv/", css: LZCSS, scripts: lzScripts, body: 'data-page="cv"' }));
+  url: "/strangejell/cv/", css: LZCSS, scripts: lzScripts, body: 'data-page="cv"', who: "l" }));
 
 /* ---------- лишние страницы от удалённых проектов ---------- */
 for (const [dir, ids] of [["spotted", SP.filter((p) => !p.short).map((p) => p.id)], ["strangejell", works.map((w) => w.id)]]) {
