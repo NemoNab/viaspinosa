@@ -9,11 +9,11 @@ window.PROJECTS = [
       { src: "/assets/img/spotted/covers/01", ratio: "1:1", w: "half" },
       { src: "/assets/img/spotted/covers/02", ratio: "1:1", w: "half" } ] },
   { id: "pio-posters", cat: "d", title: "Афиши «Пиотровского»", year: "", ph: "113:160", cover: "/assets/img/spotted/pio-posters/01", tags: "[К]",
-    line: "[подпись]", where: "«Пиотровский»", role: "[роль]",
+    line: "[подпись]", where: "«Пиотровский»", role: "дизайн",
     images: [
       { src: "/assets/img/spotted/pio-posters/01", ratio: "113:160", w: "half" },
       { src: "/assets/img/spotted/pio-posters/02", ratio: "113:160", w: "half" },
-      { src: "/assets/img/spotted/pio-posters/04", ratio: "227:320", w: "half" },
+      { src: "/assets/img/spotted/pio-posters/04", ratio: "227:320", w: "half", cap: "Lethal sale" },
       { src: "/assets/img/spotted/pio-posters/05", ratio: "113:160", w: "half" },
       { src: "/assets/img/spotted/pio-posters/06", ratio: "113:160", w: "half" },
       { src: "/assets/img/spotted/pio-posters/07", ratio: "113:160", w: "half" },
