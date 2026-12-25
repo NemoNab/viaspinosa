@@ -1,4 +1,34 @@
 {
+ "/assets/img/spotted/comics/01": {
+  "h": 1840,
+  "ratio": 0.6957,
+  "w": 1280
+ },
+ "/assets/img/spotted/comics/02": {
+  "h": 2160,
+  "ratio": 0.7046,
+  "w": 1522
+ },
+ "/assets/img/spotted/comics/03": {
+  "h": 2160,
+  "ratio": 0.7046,
+  "w": 1522
+ },
+ "/assets/img/spotted/comics/04": {
+  "h": 1817,
+  "ratio": 0.7045,
+  "w": 1280
+ },
+ "/assets/img/spotted/comics/05": {
+  "h": 1528,
+  "ratio": 0.7068,
+  "w": 1080
+ },
+ "/assets/img/spotted/comics/06": {
+  "h": 1400,
+  "ratio": 1.0,
+  "w": 1400
+ },
  "/assets/img/spotted/covers/01": {
   "h": 1280,
   "ratio": 1.0,

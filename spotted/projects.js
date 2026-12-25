@@ -3,6 +3,15 @@
    Тексты в [скобках] — заглушки, их пишет Сергей. Картинки пока серые плашки: ph = пропорция. */
 window.PROJECTS = [
   /* дизайн и картинки */
+  { id: "comics", cat: "d", title: "Сибирский комикс-андерграунд: ПАУКО-ЗМЕЯ, «БЕНЗИН», «ДРКШ»", year: "[годы]", ph: "1280:1840", cover: "/assets/img/spotted/comics/01", tags: "[К]",
+    line: "[подпись]", role: "[роль]",
+    images: [
+      { src: "/assets/img/spotted/comics/01", ratio: "1280:1840", w: "half", cap: "ПАУКО-ЗМЕЯ" },
+      { src: "/assets/img/spotted/comics/02", ratio: "1522:2160", w: "half", cap: "ПАУКО-ЗМЕЯ" },
+      { src: "/assets/img/spotted/comics/03", ratio: "1522:2160", w: "half", cap: "ПАУКО-ЗМЕЯ" },
+      { src: "/assets/img/spotted/comics/04", ratio: "1280:1817", w: "half", cap: "«БЕНЗИН»" },
+      { src: "/assets/img/spotted/comics/05", ratio: "1080:1528", w: "half", cap: "«БЕНЗИН»" },
+      { src: "/assets/img/spotted/comics/06", ratio: "1:1", w: "half" } ] },
   { id: "covers", cat: "d", title: "Обложки и афиши для музыкантов", year: "", ph: "1:1", cover: "/assets/img/spotted/covers/01", tags: "[К]",
     line: "[подпись]", role: "[роль]",
     images: [
