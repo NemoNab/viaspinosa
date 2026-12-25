@@ -38,13 +38,13 @@
     h.push('<div class="ph1"><span class="t">' + esc(L(c.tag)) + '</span><h2>' + esc(L(c.name)) + '</h2><span class="sub">' + esc(L(c.sub)) + '</span></div>');
     of(C.facts, c.k).forEach(function (f) { h.push('<div class="fact"><b>' + tx(f.n) + '</b><span>' + tx(f.t) + '</span></div>'); });
     of(C.cases, c.k).forEach(function (x) {
-      h.push('<div class="case"><div class="k">' + esc(UI("кейс")) + (x.years ? ' · ' + esc(x.years) : '') + '</div>' +
+      h.push('<div class="case"><div class="k">' + esc(UI("кейс")) + (x.years ? ' · ' + tx(x.years) : '') + '</div>' +
         '<h3>' + (x.id ? '<a href="/spotted/' + esc(x.id) + '/">' + tx(x.title) + '</a>' : tx(x.title)) + '</h3>' +
         '<p>' + tx(x.line) + '</p>' + (x.id ? '<a class="more" href="/spotted/' + esc(x.id) + '/">' + esc(UI("подробнее")) + ' →</a>' : '') + '</div>');
     });
     of(C.skills, c.k).forEach(function (g) {
       h.push('<ul class="skills">' + g.items.map(function (s) {
-        var p = s.split("|"); return '<li>' + tx(p[0]) + (p[1] ? '<em>' + esc(p[1]) + '</em>' : '') + '</li>';
+        var p = String(H.pick(s)).split("|"); return '<li>' + tx(p[0]) + (p[1] ? '<em>' + esc(p[1]) + '</em>' : '') + '</li>';
       }).join("") + '</ul>');
     });
     h.push('</div>');
@@ -57,7 +57,7 @@
   /* опыт */
   h.push('<section class="row"><div class="lbl">' + esc(UI("опыт")) + '</div><div class="body">');
   C.jobs.forEach(function (j) {
-    h.push('<div class="job"><div class="when">' + esc(j.when) + '</div><div>');
+    h.push('<div class="job"><div class="when">' + tx(j.when) + '</div><div>');
     h.push('<h3>' + tx(j.title) + ' <span class="co">· ' + tx(j.co) + '</span></h3>');
     if (j.note) h.push('<p class="note">' + tx(j.note) + '</p>');
     if (j.scope && j.scope.length) h.push('<p class="scope">' + j.scope.map(function (s) { return tx(s); }).join(' <i>·</i> ') + '</p>');

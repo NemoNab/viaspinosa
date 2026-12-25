@@ -57,7 +57,7 @@
   });
   /* подписи интерфейса: UI("написать") */
   var D = {
-    "написать": "write", "канал": "channel", "рефлексия и картинки": "reflections and pictures", "незаметные слова": "unnoticed words", "раздел": "section", "портфолио": "portfolio", "скоро": "soon", "все проекты": "all projects",
+    "написать": "write", "канал": "channel", "рефлексия и картинки": "reflections and pictures", "незаметные слова": "unnoticed words", "раздел": "section", "портфолио": "portfolio", "беру проекты": "open to projects", "скоро": "soon", "все проекты": "all projects",
     "все работы": "all works", "следующий проект": "next project", "дальше": "next", "наверх": "to the top", "листать": "scroll", "Задача": "Task", "Что я сделал": "What I did",
     "Результат": "Result", "От себя": "In my words", "Год": "Year", "Где": "Where", "Роль": "Role", "Направление": "Field", "Профиль": "Profile",
     "Канал и контакты": "Channel and contacts", "Контакты": "Contacts", "проектов": "projects", "концепт, не внедрён": "concept, not implemented",
@@ -76,7 +76,7 @@
   function status(S, k) {
     var st = (S && S.status) || {}; if ("on" in st) st = { n: st };
     st = st[k] || {};
-    var t = lang === "en" && st.en ? st.en : st.text;
+    var t = lang === "en" ? (st.en || UI(st.text || "")) : st.text;   /* без своего en — перевод из словаря */
     return st.on && t ? t : "";
   }
   function UI(s) { return lang === "en" && D[s] ? D[s] : s; }
