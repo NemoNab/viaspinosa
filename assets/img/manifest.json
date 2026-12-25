@@ -1,4 +1,14 @@
 {
+ "/assets/img/spotted/covers/01": {
+  "h": 1280,
+  "ratio": 1.0,
+  "w": 1280
+ },
+ "/assets/img/spotted/covers/02": {
+  "h": 2560,
+  "ratio": 1.0,
+  "w": 2560
+ },
  "/assets/img/spotted/design-system/01": {
   "h": 1124,
   "ratio": 0.6406,
@@ -43,6 +53,41 @@
   "h": 2000,
   "ratio": 1.6,
   "w": 3200
+ },
+ "/assets/img/spotted/pio-posters/01": {
+  "h": 1280,
+  "ratio": 0.7063,
+  "w": 904
+ },
+ "/assets/img/spotted/pio-posters/02": {
+  "h": 1280,
+  "ratio": 0.7063,
+  "w": 904
+ },
+ "/assets/img/spotted/pio-posters/03": {
+  "h": 905,
+  "ratio": 1.4144,
+  "w": 1280
+ },
+ "/assets/img/spotted/pio-posters/04": {
+  "h": 1280,
+  "ratio": 0.7094,
+  "w": 908
+ },
+ "/assets/img/spotted/pio-posters/05": {
+  "h": 1280,
+  "ratio": 0.7063,
+  "w": 904
+ },
+ "/assets/img/spotted/pio-posters/06": {
+  "h": 1280,
+  "ratio": 0.7063,
+  "w": 904
+ },
+ "/assets/img/spotted/pio-posters/07": {
+  "h": 1280,
+  "ratio": 0.7063,
+  "w": 904
  },
  "/assets/img/spotted/po-krayam/01": {
   "h": 1706,

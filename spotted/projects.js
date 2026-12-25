@@ -3,8 +3,21 @@
    Тексты в [скобках] — заглушки, их пишет Сергей. Картинки пока серые плашки: ph = пропорция. */
 window.PROJECTS = [
   /* дизайн и картинки */
-  { id: "covers", cat: "d", title: "Обложки и афиши для музыкантов", year: "", ph: "1:1", tags: "[К]",
-    line: "[подпись]", role: "[роль]" },
+  { id: "covers", cat: "d", title: "Обложки и афиши для музыкантов", year: "", ph: "1:1", cover: "/assets/img/spotted/covers/01", tags: "[К]",
+    line: "[подпись]", role: "[роль]",
+    images: [
+      { src: "/assets/img/spotted/covers/01", ratio: "1:1", w: "half" },
+      { src: "/assets/img/spotted/covers/02", ratio: "1:1", w: "half" } ] },
+  { id: "pio-posters", cat: "d", title: "Афиши «Пиотровского»", year: "", ph: "113:160", cover: "/assets/img/spotted/pio-posters/01", tags: "[К]",
+    line: "[подпись]", where: "«Пиотровский»", role: "[роль]",
+    images: [
+      { src: "/assets/img/spotted/pio-posters/01", ratio: "113:160", w: "half" },
+      { src: "/assets/img/spotted/pio-posters/02", ratio: "113:160", w: "half" },
+      { src: "/assets/img/spotted/pio-posters/04", ratio: "227:320", w: "half" },
+      { src: "/assets/img/spotted/pio-posters/05", ratio: "113:160", w: "half" },
+      { src: "/assets/img/spotted/pio-posters/06", ratio: "113:160", w: "half" },
+      { src: "/assets/img/spotted/pio-posters/07", ratio: "113:160", w: "half" },
+      { src: "/assets/img/spotted/pio-posters/03", ratio: "256:181", w: "full" } ] },
   { id: "torzhishche", cat: "d", title: "«ТОРЖИЩЕ»", year: "2026 — сейчас", ph: "3508:4961", cover: "/assets/img/spotted/torzhishche/02", tags: "[К] [Л]",
     images: [
       { src: "/assets/img/spotted/torzhishche/01", ratio: "3508:4961", w: "half", cap: "Март, первое «ТОРЖИЩЕ»" },
