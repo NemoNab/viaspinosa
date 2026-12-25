@@ -1,3 +1,4 @@
+import { execSync } from "node:child_process";
 // Сборка страниц сайта из файлов данных.
 // Запуск из корня репозитория: node tools/build.mjs
 // Создаёт страницы разделов, короткие адреса для каждого проекта и работы (/spotted/veranda/, /strangejell/work-1/),
@@ -25,6 +26,10 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const plain = (v) => { const t = String(v && typeof v === "object" ? v.ru ?? "" : v ?? "").trim(); return /^\[[^\]]*\]$/.test(t) ? "" : t.replace(/[\[\]]/g, "").trim(); };   /* заглушка целиком «[…]» → пусто, тогда в описание идёт запасной текст */
 const written = [];
 
+/* сначала досоздаём превью для новых обложек (нужны python3 и Pillow; без них остаются старые) */
+try { execSync("python3 tools/og.py", { cwd: ROOT, stdio: "ignore" }); } catch (e) { console.warn("og.py не запустился — превью не обновлены"); }
+/* превью для соцсетей: своя картинка, если tools/og.py её сделал, иначе общая */
+const og = (sec, id) => fs.existsSync(path.join(ROOT, "assets/og", sec, id + ".jpg")) ? `/assets/og/${sec}/${id}.jpg` : "/og.jpg";
 const CONTACT = { n: ["https://t.me/nemonab", "t.me/nemonab"], l: ["mailto:strangejell@viaspinosa.art", "strangejell@viaspinosa.art"] };
 function page({ title, desc, url, css, scripts, body = "", noindex = true, image = "/og.jpg", who = "n" }) {
   return `<!DOCTYPE html>
@@ -83,7 +88,7 @@ write("spotted/index.html", page({
 for (const p of SP.filter((q) => !q.short)) {
   write(`spotted/${p.id}/index.html`, page({
     title: `${plain(p.title)} · Сергей Потапов · viaspinosa.art`, desc: plain(p.line) || `Проект Сергея Потапова: ${plain(p.title)}.`,
-    url: `/spotted/${p.id}/`, css: "/spotted/spotted.css", scripts: spScripts, body: `data-page="project" data-id="${p.id}"` }));
+    url: `/spotted/${p.id}/`, css: "/spotted/spotted.css", scripts: spScripts, body: `data-page="project" data-id="${p.id}"` , image: og("spotted", p.id) }));
 }
 /* старые адреса /spotted/p/?id → /spotted/id/ */
 write("spotted/p/index.html", `<!DOCTYPE html>
@@ -111,7 +116,7 @@ write("strangejell/index.html", page({
 for (const w of works) {
   write(`strangejell/${w.id}/index.html`, page({
     title: `${plain(w.title)} · Лиза Конышева · viaspinosa.art`, desc: plain(w.line) || `Работа Лизы Конышевой: ${plain(w.title)}.`,
-    url: `/strangejell/${w.id}/`, css: LZCSS, scripts: lzScripts, body: `data-page="work" data-id="${w.id}"`, who: "l" }));
+    url: `/strangejell/${w.id}/`, css: LZCSS, scripts: lzScripts, body: `data-page="work" data-id="${w.id}"`, who: "l" , image: og("strangejell", w.id) }));
 }
 /* разделы Лизы теперь на одной странице: старые адреса ведут к якорям */
 for (const k of LZ.kinds || []) if (k.slug) write(`strangejell/${k.slug}/index.html`, redirect(`/strangejell/#${k.slug}`));
