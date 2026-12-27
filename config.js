@@ -1,7 +1,7 @@
 /* Настройки сайта. Этот файл переписывает пульт viaspinosa.art/panel — руками его править не нужно. */
 window.SITE = {
   "version": 1,
-  "updated": "2026-12-09T19:10:00.957Z",
+  "updated": "2026-12-27T18:00:13.646Z",
   "status": {
     "n": {
       "on": true,
@@ -74,7 +74,9 @@ window.SITE = {
   },
   "phrases": [
     "обнови страницу",
-    "всё, что должно быть сказано — уже сказано, но поскольку этого никто не услышал, можно всё что угодно сказать ещё раз."
+    "заходи сюда почаще",
+    "собери их всех",
+    "choose your fighter"
   ],
   "panel": {
     "endpoint": "https://script.google.com/macros/s/AKfycbwn4LDeT_qIsh8gDlt0MysYa0uy2z4BK2Kioiagf9HL-kIXN62LIuBaFjHJ52J_dDeV/exec"
