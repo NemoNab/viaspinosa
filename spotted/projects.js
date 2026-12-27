@@ -151,11 +151,19 @@ window.PROJECTS = [
       { src: "/assets/img/spotted/team/01", ratio: "5920:3947", w: "full", cap: "Московский «Пиотровский»" } ] },
 
   { id: "events", cat: "pr", title: "Ивенты и коллабы", year: "2023 — сейчас", ph: "3:2", cover: "/assets/img/spotted/events/01", tags: "[Л]",
-    line: "120–150 событий в год: фестивали, встречи, коллаборации", where: "«Пиотровский»", role: "",
+    line: "Около 100 событий за 2026 год: свои фестивали, встречи и коллаборации", where: "«Пиотровский»", role: "",
     points: [
-      { h: "Ритм", t: "3–4 крупных фестиваля в год и 10–12 мероприятий в месяц — 120–150 событий в год." },
-      { h: "Фестивали", t: "[«Веранда»](https://viaspinosa.art/spotted/veranda/) и [«По краям»](https://viaspinosa.art/spotted/po-krayam/) — отдельными кейсами." },
-      { h: "Коллаборации 2026", t: "Толстой фест, Тайгастро, «Эксперт» и [Т-Бизнес](https://viaspinosa.art/spotted/t-business/) — первая коммерческая коллаборация магазина." } ],
+      { h: "Ритм", t: "Около 100 событий за 2026 год: примерно семь в месяц в Москве и два в Екатеринбурге." },
+      { h: "Свои фестивали", t: "[«Веранда»](https://viaspinosa.art/spotted/veranda/) и [«По краям»](https://viaspinosa.art/spotted/po-krayam/) — отдельными кейсами. Два «Выходных в городе» на стилобате Ельцин Центра, 28 июня и 29 августа: идея формата моя, я собирал программу и книжную часть." },
+      { h: "Манжеты", t: "Книжные манжеты с QR-кодом партнёра — моя идея, дизайн делали сами партнёры. С ними прошли почти все коллаборации года." } ],
+    cardsTitle: "коллаборации 2026",
+    cards: [
+      { h: "«Толстой»", when: "Ясная Поляна · июль", img: "/assets/img/spotted/events/tolstoy", t: "Подборка книг о театре и о Толстых разных времён, на них манжеты фестиваля.", u: "https://tolstoyfestival.ru/" },
+      { h: "ТАЙГАСТРО", when: "оба магазина · июль — август", img: "/assets/img/spotted/events/taigastro", t: "Подборка книг о гастрономии и Сибири, манжеты с QR-кодом фестиваля.", u: "https://rtvi.com/lifestyle/chto-posmotret-na-festivale-tajgastro-sobytiya-kulturnoj-programmy/" },
+      { h: "Mental Health Film Festival", when: "Москва · октябрь", img: "/assets/img/spotted/events/mhff", t: "Совместный розыгрыш, общий рид-лист и рилс.", u: "https://mentalfilmfest.com/about" },
+      { h: "Российский ресторанный фестиваль", when: "Екатеринбург · октябрь", img: "/assets/img/spotted/events/rrf", t: "Полка книг о еде, ресторанах и шефах, манжеты фестиваля.", u: "https://foodfestival.ru/about/" },
+      { h: "Журнал «Эксперт»", when: "с августа 2026", t: "Выбираем книги для журнала, на них выходят манжеты; совместные материалы." },
+      { h: "Т-Бизнес", when: "2026", img: "/assets/img/spotted/t-business/01", t: "Первая коммерческая коллаборация магазина.", u: "/spotted/t-business/" } ],
     images: [
       { src: "/assets/img/spotted/events/01", ratio: "3:2", w: "full", cap: "Московский «Пиотровский»" },
       { src: "/assets/img/spotted/events/02", ratio: "3:2", w: "half", cap: "Московский «Пиотровский»" },

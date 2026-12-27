@@ -90,6 +90,13 @@
         ? '<video class="pic" src="' + m.video + '"' + (m.src ? ' poster="' + esc(m.src) + '"' : '') + ' controls playsinline preload="none" style="aspect-ratio:' + esc(String(m.ratio || "9:16").replace(":", "/")) + '"></video>'
         : (m.href && /^\/spotted\/demo\/[\w\/-]*$/.test(m.href) ? '<a href="' + m.href + '">' + V.img(m.src, m.ratio, m.cap, m.label, SZ) + '</a>' : V.img(m.src, m.ratio, m.cap, m.label, SZ))) + '<figcaption>' + tx(m.cap || '[подпись]') + '</figcaption></figure>';
     }).join("") + '</div></div>');
+    /* карточки коллабораций: p.cards = [{ h, when, t, img, u }] — фото, название, когда, что делали, ссылка */
+    if (p.cards && p.cards.length) g.push('<div class="cards"><div class="chd">' + esc(UI(p.cardsTitle || "коллаборации")) + '</div><div class="cgrid">' + p.cards.map(function (c) {
+      var link = c.u && (V.safe(c.u) || /^\/spotted\/[\w-]+\/$/.test(c.u)), ext = link && !/^\//.test(c.u);
+      return '<article class="card">' + (c.img ? V.img(c.img, "4:5", c.h, "", "(max-width: 900px) 50vw, 20vw") : '<div class="pic noimg"><span>' + tx(c.h) + '</span></div>') +
+        '<div class="cw">' + tx(c.when || "") + '</div><h3>' + (V.title ? V.title(c.h) : tx(c.h)) + '</h3><p>' + tx(c.t || "[что делали]") + '</p>' +
+        (link ? '<a class="cl" href="' + esc(c.u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(UI(ext ? "подробнее" : "кейс")) + (ext ? ' ↗' : ' →') + '</a>' : '') + '</article>';
+    }).join("") + '</div></div>');
     g.push('<div class="bottom"><a href="/spotted/">← ' + esc(UI("все проекты")) + '</a><span>viaspinosa.art / spotted</span><a href="' + url(nx) + '">дальше →</a></div>');
     root.innerHTML = g.join("");
   }

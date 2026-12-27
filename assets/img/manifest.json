@@ -149,6 +149,26 @@
   "ratio": 1.5,
   "w": 6000
  },
+ "/assets/img/spotted/events/mhff": {
+  "h": 959,
+  "ratio": 1.3347,
+  "w": 1280
+ },
+ "/assets/img/spotted/events/rrf": {
+  "h": 3024,
+  "ratio": 1.3333,
+  "w": 4032
+ },
+ "/assets/img/spotted/events/taigastro": {
+  "h": 1280,
+  "ratio": 1.0,
+  "w": 1280
+ },
+ "/assets/img/spotted/events/tolstoy": {
+  "h": 1280,
+  "ratio": 0.5625,
+  "w": 720
+ },
  "/assets/img/spotted/inventory/01": {
   "h": 3001,
   "ratio": 1.3319,
