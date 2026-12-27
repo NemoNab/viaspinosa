@@ -60,14 +60,34 @@
   "w": 1697
  },
  "/assets/img/spotted/covers/01": {
+  "h": 2400,
+  "ratio": 1.0,
+  "w": 2400
+ },
+ "/assets/img/spotted/covers/02": {
   "h": 1280,
   "ratio": 1.0,
   "w": 1280
  },
- "/assets/img/spotted/covers/02": {
-  "h": 2560,
+ "/assets/img/spotted/covers/03": {
+  "h": 1147,
+  "ratio": 1.007,
+  "w": 1155
+ },
+ "/assets/img/spotted/covers/04": {
+  "h": 1280,
   "ratio": 1.0,
-  "w": 2560
+  "w": 1280
+ },
+ "/assets/img/spotted/covers/05": {
+  "h": 1280,
+  "ratio": 1.0,
+  "w": 1280
+ },
+ "/assets/img/spotted/covers/06": {
+  "h": 971,
+  "ratio": 1.3182,
+  "w": 1280
  },
  "/assets/img/spotted/design-system/01": {
   "h": 1124,
