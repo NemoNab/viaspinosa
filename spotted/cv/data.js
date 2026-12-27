@@ -11,7 +11,7 @@ window.CV = {
     email: "spotted@viaspinosa.art",
     city: "Екатеринбург → Алматы"
   },
-  photo: "/assets/nab-grain.png", grain: { n: 324, th: 0.57 },   /* уже с ползунками «Зерна»: экспозиция −0.7, яркость +0.05, контраст +0.31, гамма 1.53 */
+  photo: "/assets/nab-grain.png", grain: { n: "screen", th: 0.57 },   /* уже с ползунками «Зерна»: экспозиция −0.7, яркость +0.05, контраст +0.31, гамма 1.53 */
   pitch: { ru: "Структурирую творческий процесс и привношу креатив в технические задачи. Десять лет работаю с книгами и комиксами — от продажи и продвижения до вёрстки и редактуры.", en: "I bring structure to creative work and creativity to technical tasks. For ten years I have worked with books and comics, from selling and promotion to layout and editing." },
   about: { ru: "Когда-то давно занимался комиксами. Сделал комикс о ПАУКО-ЗМЕЕ, антологию «БЕНЗИН», паблик и подкаст «ДРКШ». После 2020 года променял комиксы на книготорговлю, а сибирский андерграунд на нормисную жизнь. С тех пор о маргиналах читаю только в книжках, увлекаюсь цифровой графикой и небольшими литературными практиками.", en: "A long time ago I was into comics. I made a comic about PAUKO-ZMEYA (the Spider-Snake), the anthology BENZIN, and the DRKSH community page and podcast. After 2020 I traded comics for bookselling, and the Siberian underground for a normie life. These days I only read about outsiders in books, and I am into digital graphics and small writing practices." },
   /* факты, кейсы и навыки раскладываются по трём колонкам по cat: a структура, d креатив, pr люди */

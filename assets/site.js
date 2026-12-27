@@ -122,7 +122,9 @@
     (scope || document).querySelectorAll("canvas.gava").forEach(function (cv) {
       if (cv._g) return; cv._g = 1;
       /* data-n — точек по стороне, data-th — порог (как в «Зерне»); холст подгоняем под сетку */
-      var cell = +cv.getAttribute("data-cell") || 2, N = +cv.getAttribute("data-n") || cv.width / cell, TH = +cv.getAttribute("data-th") || .5;
+      var cell = +cv.getAttribute("data-cell") || 2, TH = +cv.getAttribute("data-th") || .5, dn = cv.getAttribute("data-n");
+      /* data-n="screen": точка = один пиксель экрана, иначе браузер растягивает холст и рисует полосы (муар) */
+      var N = dn === "screen" ? Math.round((cv.getBoundingClientRect().width || cv.width / 2) * (window.devicePixelRatio || 1)) : +dn || cv.width / cell;
       cv.width = cv.height = N * cell; var S = cv.width, ctx = cv.getContext("2d");
       var cs = getComputedStyle(cv), m = cs.color.match(/[\d.]+/g), b = cs.backgroundColor.match(/[\d.]+/g);
       var F = m ? [+m[0], +m[1], +m[2]] : [242, 240, 234], B = b && (b.length < 4 || +b[3] > 0) ? [+b[0], +b[1], +b[2]] : null;
