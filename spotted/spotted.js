@@ -68,7 +68,7 @@
     /* кейс-рассказ: только «от себя», без задачи и результата — тезисы не показываем */
     var story = !p.task && !p.did && !p.result && (p.voice || p.points);
     /* кейс тезисами: p.points = [{ h, t }] — каждый тезис своим блоком вместо задачи/результата */
-    if (p.points) p.points.forEach(function (t, n) { g.push('<div><div class="n">' + (n < 9 ? '0' : '') + (n + 1) + '</div><h3>' + (V.title ? V.title(t.h) : tx(t.h)) + '</h3>'<p>' + tx(t.t) + '</p></div>'); });
+    if (p.points) p.points.forEach(function (t, n) { g.push('<div><div class="n">' + (n < 9 ? '0' : '') + (n + 1) + '</div><h3>' + (V.title ? V.title(t.h) : tx(t.h)) + '</h3><p>' + tx(t.t) + '</p></div>'); });
     if (!story) [["Задача", p.task], ["Что я сделал", p.did], ["Результат", p.result]].forEach(function (t, n) {
       g.push('<div><div class="n">0' + (n + 1) + '</div><h3>' + esc(UI(t[0])) + '</h3><p>' + tx(t[1] || "[текст]") + '</p></div>');
     });
