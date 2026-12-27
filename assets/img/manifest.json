@@ -519,6 +519,21 @@
   "ratio": 0.7501,
   "w": 2980
  },
+ "/assets/img/strangejell/galilei/v01": {
+  "h": 1280,
+  "ratio": 0.5625,
+  "w": 720
+ },
+ "/assets/img/strangejell/galilei/v02": {
+  "h": 1280,
+  "ratio": 0.5625,
+  "w": 720
+ },
+ "/assets/img/strangejell/galilei/v03": {
+  "h": 1280,
+  "ratio": 0.5625,
+  "w": 720
+ },
  "/assets/img/strangejell/geograf/01": {
   "h": 3000,
   "ratio": 1.0,
@@ -568,6 +583,31 @@
   "h": 3000,
   "ratio": 1.0,
   "w": 3000
+ },
+ "/assets/img/strangejell/ket/v01": {
+  "h": 1280,
+  "ratio": 0.5625,
+  "w": 720
+ },
+ "/assets/img/strangejell/ket/v02": {
+  "h": 1280,
+  "ratio": 0.5625,
+  "w": 720
+ },
+ "/assets/img/strangejell/ket/v03": {
+  "h": 1280,
+  "ratio": 0.5625,
+  "w": 720
+ },
+ "/assets/img/strangejell/ket/v04": {
+  "h": 1280,
+  "ratio": 0.5625,
+  "w": 720
+ },
+ "/assets/img/strangejell/ket/v05": {
+  "h": 1280,
+  "ratio": 0.5625,
+  "w": 720
  },
  "/assets/img/strangejell/kolyuchki/01": {
   "h": 3464,
@@ -654,6 +694,11 @@
   "ratio": 0.75,
   "w": 3024
  },
+ "/assets/img/strangejell/piotrovsky-10/v01": {
+  "h": 1280,
+  "ratio": 0.5625,
+  "w": 720
+ },
  "/assets/img/strangejell/poka-tikayut/01": {
   "h": 720,
   "ratio": 1.7778,
@@ -719,6 +764,21 @@
   "ratio": 1.7778,
   "w": 1280
  },
+ "/assets/img/strangejell/poka-tikayut/v01": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/poka-tikayut/v02": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/poka-tikayut/v03": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
  "/assets/img/strangejell/scrrrat-beer/01": {
   "h": 5728,
   "ratio": 0.6641,
@@ -772,6 +832,31 @@
  "/assets/img/strangejell/scrrrat-beer/11": {
   "h": 739,
   "ratio": 1.7321,
+  "w": 1280
+ },
+ "/assets/img/strangejell/shcha5sek/v01": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/take-my-muffin/v01": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/take-my-muffin/v02": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/take-my-muffin/v03": {
+  "h": 720,
+  "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/take-my-muffin/v04": {
+  "h": 720,
+  "ratio": 1.7778,
   "w": 1280
  },
  "/assets/img/strangejell/zin-radio-5-8/01": {

@@ -243,11 +243,25 @@
       half = 1 - half;
       return half ? "grid-column:1/4" + (tall ? "" : ";margin-top:80px") : "grid-column:4/7";
     }
+    /* видео в галерее: короткие (loop) крутятся без звука, пока видны на экране; длинные — по кнопке */
+    function vid(m) {
+      if (!/^\/assets\/video\/[\w\/.-]+\.mp4$/.test(m.video)) return '';
+      var po = m.poster && /^\/assets\/img\/[\w\/.-]+$/.test(m.poster) ? ' poster="' + m.poster + '-800.webp"' : '';
+      var loop = m.loop && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      return '<video class="pic ok" src="' + m.video + '"' + po + ' playsinline' + (loop ? ' muted loop data-auto' + (m.sound ? ' controls' : '') + ' preload="metadata"' : ' controls preload="none"') +
+        ' style="aspect-ratio:' + esc(String(m.ratio || "16:9").replace(":", "/")) + ';width:100%;display:block;background:var(--ph)"></video>';
+    }
     g.push('<div class="pgal">' + imgs.map(function (m, n) {
-      return '<figure style="' + place(m, n) + '">' + V.img(m.src, m.ratio, m.cap, m.label) + (m.cap ? '<figcaption>' + tx(m.cap) + '</figcaption>' : (m.src ? '' : '<figcaption>' + tx("[подпись]") + '</figcaption>')) + '</figure>';
+      return '<figure style="' + place(m, n) + '">' + (m.video ? vid(m) : V.img(m.src, m.ratio, m.cap, m.label)) + (m.cap ? '<figcaption>' + tx(m.cap) + '</figcaption>' : (m.src || m.video ? '' : '<figcaption>' + tx("[подпись]") + '</figcaption>')) + '</figure>';
     }).join("") + '</div></div>');
     g.push('<div class="bottom"><a href="' + BASE + (x.slug ? '#' + x.slug : '') + '">← ' + esc(x.k ? cap(kname(x)) : UI("все работы")) + '</a><span>viaspinosa.art / strangejell</span><a href="' + wurl(nx) + '">' + esc(UI("дальше")) + ' →</a></div>');
     root.innerHTML = g.join("");
+    /* автозапуск коротких роликов только в зоне видимости — не грузим и не крутим то, что за экраном */
+    var auto = root.querySelectorAll("video[data-auto]");
+    if (auto.length && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: .25 });
+      auto.forEach(function (v) { io.observe(v); });
+    }
   }
 
   /* ---------- CV: отдельная страница ---------- */
