@@ -1,0 +1,50 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/fonts.css">
+<style>
+:root{--bg:#e5e4de;--f:#b03d43;--i:#1d1c19;--m:#676662;--mono:"JetBrains Mono",monospace;--sans:"Onest",sans-serif}
+*{margin:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:transparent}
+.card{position:absolute;inset:0;display:none;background:var(--bg)}
+body[data-c=intro] #intro, body[data-c=outro] #outro, body[data-c=plate] #plate{display:block}
+.grain{position:absolute;inset:0;background:url(/assets/grain.png);opacity:.3;mix-blend-mode:multiply}
+.rule{position:absolute;left:96px;right:96px;height:1px;background:color-mix(in srgb,var(--i) 18%,var(--bg))}
+.k{font:500 22px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--m)}
+.k b{color:var(--f);font-weight:500}
+canvas.gava{color:var(--f);background:var(--bg);border-radius:50%;display:block}
+h1{font:500 168px/0.9 var(--mono);letter-spacing:-.06em;text-transform:lowercase;color:var(--f)}
+.top,.bot{position:absolute;left:96px;right:96px;display:flex;justify-content:space-between}.top{top:84px}.bot{bottom:84px}
+#intro .mid{position:absolute;left:96px;right:96px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:72px}
+#intro canvas{width:300px;height:300px;flex:none}
+#intro .sub{font:400 40px/1.2 var(--sans);color:var(--i);margin-top:34px}
+#outro .mid{position:absolute;left:96px;top:220px}#outro h1{font-size:132px}
+#outro .rows{position:absolute;left:96px;bottom:220px;display:grid;grid-template-columns:260px auto;row-gap:26px;column-gap:24px;align-items:baseline}
+#outro .rows .k{font-size:20px}#outro .rows span{font:400 46px/1 var(--sans);color:var(--i)}
+#outro .qr{position:absolute;right:96px;bottom:220px;width:300px;text-align:right}#outro .qr img{width:300px;height:300px;display:block}#outro .qr .k{margin-top:22px}
+/* плашка: прозрачный кадр, плашка слева снизу */
+#plate{background:transparent}
+#plate .pl{position:absolute;left:96px;bottom:96px;background:var(--bg);padding:28px 36px 30px;min-width:560px;overflow:hidden}
+#plate .pl .k{font-size:18px}
+#plate .pl h2{font:500 64px/1 var(--mono);letter-spacing:-.05em;text-transform:lowercase;color:var(--f);margin:14px 0 16px}
+#plate .pl .meta{font:400 24px/1.2 var(--sans);color:var(--i)}
+#plate .pl .bar{position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--f)}
+#plate .pl .grain{opacity:.3}
+</style></head><body data-c="intro">
+<section class="card" id="intro">
+ <div class="top"><span class="k" data-t="site"></span><span class="k"><b>●</b> <span data-t="reel"></span></span></div><div class="rule" style="top:140px"></div>
+ <div class="mid"><canvas class="gava" data-photo="/assets/liza.jpg" width="600" height="600" data-cell="3"></canvas><div><h1 data-t="name2"></h1><div class="sub" data-t="sub"></div></div></div>
+ <div class="rule" style="bottom:140px"></div><div class="bot"><span class="k" data-t="kinds"></span><span class="k">2021–2024</span></div><div class="grain"></div>
+</section>
+<section class="card" id="outro">
+ <div class="top"><span class="k" data-t="site"></span><span class="k"><span data-t="thanks"></span> <b>☺</b></span></div><div class="rule" style="top:140px"></div>
+ <div class="mid"><h1 data-t="name"></h1></div>
+ <div class="rows"><span class="k" data-t="pf"></span><span>viaspinosa.art/strangejell</span><span class="k" data-t="mail"></span><span>strangejell@viaspinosa.art</span><span class="k" data-t="tg"></span><span>@strangejell</span></div>
+ <div class="qr"><img src="qr.svg" alt=""><div class="k" data-t="pf"></div></div>
+ <div class="rule" style="bottom:140px"></div><div class="bot"><span class="k" data-t="kinds2"></span><span class="k" data-t="city"></span></div><div class="grain"></div>
+</section>
+<section class="card" id="plate"><div class="pl"><div class="bar"></div><div class="k" data-t="pk"></div><h2 data-t="pt"></h2><div class="meta" data-t="pm"></div><div class="grain"></div></div></section>
+<script src="/config.js"></script><script src="/assets/site.js"></script>
+<script>
+var T={en:{site:"viaspinosa.art / strangejell",reel:"showreel",name:"liza konysheva",name2:"liza<br>konysheva",sub:"2D animation · showreel 2021–2024",kinds:"[A] animation · [I] illustration · [O] objects",thanks:"thanks for watching",pf:"portfolio",mail:"email",tg:"telegram",kinds2:"2D animation · illustration · objects",city:"yekaterinburg → almaty",pk:"2022–2024 · lead animator",pt:"boom earth!",pm:"Crab and Squid Save the Ocean · animated series"},
+ru:{site:"viaspinosa.art / strangejell",reel:"шоурил",name:"лиза конышева",name2:"лиза<br>конышева",sub:"2D-анимация · шоурил 2021–2024",kinds:"[А] анимация · [И] иллюстрация · [О] объекты",thanks:"спасибо за просмотр",pf:"портфолио",mail:"почта",tg:"телеграм",kinds2:"2D-анимация · иллюстрация · объекты",city:"екатеринбург → алматы",pk:"2022–2024 · ведущий аниматор",pt:"бум земли!",pm:"Краб и\u00a0Кальмар спасают океан · анимационный сериал"}};
+function L(l){document.querySelectorAll("[data-t]").forEach(function(e){e.innerHTML=T[l][e.dataset.t]})}
+L("en"); V.gava(document);
+</script></body></html>
