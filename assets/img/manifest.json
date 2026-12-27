@@ -150,9 +150,9 @@
   "w": 6000
  },
  "/assets/img/spotted/inventory/01": {
-  "h": 3943,
-  "ratio": 1.4999,
-  "w": 5914
+  "h": 3001,
+  "ratio": 1.3319,
+  "w": 3997
  },
  "/assets/img/spotted/inventory/02": {
   "h": 3937,
@@ -218,6 +218,14 @@
   "h": 905,
   "ratio": 1.4144,
   "w": 1280
+ },
+ "/assets/img/spotted/pio-posters/12": {
+  "h": 714,
+  "w": 1000
+ },
+ "/assets/img/spotted/pio-posters/13": {
+  "h": 1024,
+  "w": 1024
  },
  "/assets/img/spotted/po-krayam/01": {
   "h": 1706,
@@ -1058,13 +1066,5 @@
   "h": 1748,
   "ratio": 1.4188,
   "w": 2480
- },
- "/assets/img/spotted/pio-posters/12": {
-  "w": 1000,
-  "h": 714
- },
- "/assets/img/spotted/pio-posters/13": {
-  "w": 1024,
-  "h": 1024
  }
 }
