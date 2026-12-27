@@ -519,6 +519,56 @@
   "ratio": 0.7501,
   "w": 2980
  },
+ "/assets/img/strangejell/geograf/01": {
+  "h": 3000,
+  "ratio": 1.0,
+  "w": 3000
+ },
+ "/assets/img/strangejell/geograf/02": {
+  "h": 3000,
+  "ratio": 1.0,
+  "w": 3000
+ },
+ "/assets/img/strangejell/geograf/03": {
+  "h": 3000,
+  "ratio": 1.0,
+  "w": 3000
+ },
+ "/assets/img/strangejell/geograf/04": {
+  "h": 3000,
+  "ratio": 1.0,
+  "w": 3000
+ },
+ "/assets/img/strangejell/geograf/05": {
+  "h": 3000,
+  "ratio": 1.0,
+  "w": 3000
+ },
+ "/assets/img/strangejell/geograf/06": {
+  "h": 3000,
+  "ratio": 1.0,
+  "w": 3000
+ },
+ "/assets/img/strangejell/geograf/07": {
+  "h": 3000,
+  "ratio": 1.0,
+  "w": 3000
+ },
+ "/assets/img/strangejell/geograf/08": {
+  "h": 3000,
+  "ratio": 1.0,
+  "w": 3000
+ },
+ "/assets/img/strangejell/geograf/09": {
+  "h": 2000,
+  "ratio": 1.0,
+  "w": 2000
+ },
+ "/assets/img/strangejell/geograf/10": {
+  "h": 3000,
+  "ratio": 1.0,
+  "w": 3000
+ },
  "/assets/img/strangejell/kolyuchki/01": {
   "h": 3464,
   "ratio": 0.7999,
@@ -667,6 +717,61 @@
  "/assets/img/strangejell/poka-tikayut/13": {
   "h": 720,
   "ratio": 1.7778,
+  "w": 1280
+ },
+ "/assets/img/strangejell/scrrrat-beer/01": {
+  "h": 5728,
+  "ratio": 0.6641,
+  "w": 3804
+ },
+ "/assets/img/strangejell/scrrrat-beer/02": {
+  "h": 1280,
+  "ratio": 0.75,
+  "w": 960
+ },
+ "/assets/img/strangejell/scrrrat-beer/03": {
+  "h": 739,
+  "ratio": 1.7321,
+  "w": 1280
+ },
+ "/assets/img/strangejell/scrrrat-beer/04": {
+  "h": 904,
+  "ratio": 1.4159,
+  "w": 1280
+ },
+ "/assets/img/strangejell/scrrrat-beer/05": {
+  "h": 904,
+  "ratio": 1.4159,
+  "w": 1280
+ },
+ "/assets/img/strangejell/scrrrat-beer/06": {
+  "h": 904,
+  "ratio": 1.4159,
+  "w": 1280
+ },
+ "/assets/img/strangejell/scrrrat-beer/07": {
+  "h": 904,
+  "ratio": 1.4159,
+  "w": 1280
+ },
+ "/assets/img/strangejell/scrrrat-beer/08": {
+  "h": 904,
+  "ratio": 1.4159,
+  "w": 1280
+ },
+ "/assets/img/strangejell/scrrrat-beer/09": {
+  "h": 739,
+  "ratio": 1.7321,
+  "w": 1280
+ },
+ "/assets/img/strangejell/scrrrat-beer/10": {
+  "h": 739,
+  "ratio": 1.7321,
+  "w": 1280
+ },
+ "/assets/img/strangejell/scrrrat-beer/11": {
+  "h": 739,
+  "ratio": 1.7321,
   "w": 1280
  },
  "/assets/img/strangejell/zin-radio-5-8/01": {
