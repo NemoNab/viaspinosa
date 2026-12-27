@@ -74,7 +74,7 @@
     var ln = (p.links || []).filter(function (l) { return l && V.safe(l.u); });
     if (ln.length) g.push('<div class="pills plinks">' + ln.map(function (l) { return '<a class="pill" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + tx(l.t || "публикация") + ' ↗</a>'; }).join("") + '</div>');
     /* необязательный блок от первого лица: если поле пустое, его нет */
-    if (p.voice) g.push('<div class="voice"><div class="n">' + (story ? '01' : '04') + '</div><h3>' + esc(UI("От себя")) + '</h3>' + String(V.pick(p.voice)).split(/\n\s*\n/).map(function (x) { return '<p>' + tx(x) + '</p>'; }).join("") + '</div>');
+    if (p.voice) g.push('<div class="voice">' +   /* без подзаголовка «от себя»: голос и так читается по цвету и шрифту */ String(V.pick(p.voice)).split(/\n\s*\n/).map(function (x) { return '<p>' + tx(x) + '</p>'; }).join("") + '</div>');
     g.push('<div class="next">' + esc(UI("следующий проект")) + ': <a href="' + url(nx) + '">' + tx(nx.title) + ' →</a></div></div>');
     /* галерея: p.images = [{ src, ratio, cap }]; пока картинок нет — три плашки */
     var imgs = p.images && p.images.length ? p.images : [{ ratio: "3:2", label: "главная картинка 3:2" }, { ratio: "3:4", label: "картинка 3:4" }, { ratio: "1:1", label: "картинка 1:1" }];
