@@ -134,21 +134,6 @@
   "ratio": 1.6,
   "w": 3200
  },
- "/assets/img/spotted/events/01": {
-  "h": 4000,
-  "ratio": 1.5,
-  "w": 6000
- },
- "/assets/img/spotted/events/02": {
-  "h": 4000,
-  "ratio": 1.5,
-  "w": 6000
- },
- "/assets/img/spotted/events/03": {
-  "h": 4000,
-  "ratio": 1.5,
-  "w": 6000
- },
  "/assets/img/spotted/events/expert": {
   "h": 930,
   "ratio": 1.5,
@@ -157,6 +142,11 @@
  "/assets/img/spotted/events/mhff": {
   "h": 959,
   "ratio": 1.3347,
+  "w": 1280
+ },
+ "/assets/img/spotted/events/nlo": {
+  "h": 786,
+  "ratio": 1.6285,
   "w": 1280
  },
  "/assets/img/spotted/events/rrf": {
@@ -173,6 +163,16 @@
   "h": 1280,
   "ratio": 0.5625,
   "w": 720
+ },
+ "/assets/img/spotted/events/vvg-august": {
+  "h": 1080,
+  "ratio": 1.0,
+  "w": 1080
+ },
+ "/assets/img/spotted/events/vvg-june": {
+  "h": 1080,
+  "ratio": 1.0,
+  "w": 1080
  },
  "/assets/img/spotted/inventory/01": {
   "h": 3001,

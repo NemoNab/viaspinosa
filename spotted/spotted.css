@@ -112,3 +112,11 @@ a.entry:hover h3, a.entry:hover .meta i { color: var(--f); text-decoration: unde
 .card p { margin: 0; color: var(--t); font-size: 15px; line-height: 1.45; }
 .card .cl { font: 400 12px/1.4 var(--mono); color: var(--m); margin-top: 4px; } .card .cl:hover { color: var(--f); }
 @media (max-width: 900px) { .cards { padding: 0 16px 56px; } .cgrid { grid-template-columns: 1fr 1fr; gap: 24px 12px; } .card .noimg { font-size: 17px; } }
+
+/* карточки вместо галереи: правая колонка, по две в ряд */
+.cards.side { grid-column: 6 / 13; padding: 0; }
+.cards.side .chd { border-top: 0; padding-top: 0; }
+.cards.side .cgrid { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
+.cards.side .card .pic { aspect-ratio: 1 / 1; }
+.cards.side .card h3 { font-size: 22px; } .cards.side .card p { font-size: 16px; }
+@media (max-width: 900px) { .cards.side { grid-column: 1 / -1; } .cards.side .cgrid { grid-template-columns: 1fr 1fr; gap: 28px 12px; } .cards.side .card h3 { font-size: 18px; } .cards.side .card p { font-size: 15px; } }

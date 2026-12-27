@@ -160,24 +160,24 @@ window.PROJECTS = [
     images: [
       { src: "/assets/img/spotted/team/01", ratio: "5920:3947", w: "full", cap: "Московский «Пиотровский»" } ] },
 
-  { id: "events", cat: "pr", title: "Ивенты и коллабы", year: "2023 — сейчас", ph: "3:2", cover: "/assets/img/spotted/events/01", tags: "[Л]",
+  { id: "events", cat: "pr", title: "Ивенты и коллабы", year: "2023 — сейчас", ph: "3:2", cover: "/assets/img/spotted/events/rrf", tags: "[Л]",
     line: "Около 100 событий за 2026 год: свои фестивали, встречи и коллаборации", where: "«Пиотровский»", role: "",
     points: [
       { h: "Ритм", t: "Около 100 событий за 2026 год: примерно семь в месяц в Москве и два в Екатеринбурге." },
-      { h: "Свои фестивали", t: "[«Веранда»](https://viaspinosa.art/spotted/veranda/) и [«По краям»](https://viaspinosa.art/spotted/po-krayam/) — отдельными кейсами. Два «Выходных в городе» на стилобате Ельцин Центра, 28 июня и 29 августа: идея формата моя, я собирал программу и книжную часть." },
+      { h: "Свои фестивали", t: "[«Веранда»](https://viaspinosa.art/spotted/veranda/) и [«По краям»](https://viaspinosa.art/spotted/po-krayam/) — отдельными кейсами, ещё два — «Выходные в городе» на стилобате Ельцин Центра. Идея этого формата моя, я собирал программу и книжную часть." },
       { h: "Манжеты", t: "Книжные манжеты с QR-кодом партнёра — моя идея, дизайн делали сами партнёры. С ними прошли почти все коллаборации года." } ],
-    cardsTitle: "коллаборации 2026",
+    cardsTitle: "фестивали и коллаборации 2026",
+    voice: "Когда я был моложе и романтичнее, я уже занимался организацией фестивалей и концертов локальных групп. К моменту работы в «Пиотровском» я зарёкся никогда больше не притрагиваться к этой работе. Но жизнь заставила, и вот я согласую по десятку паблик-токов в месяц, делаю фестивали, рассылаю пресс-релизы, и это приносит мне удовольствие! Больше не зарекаюсь, готов продолжать!",
     cards: [
+      { h: "Гуманитарный фестиваль «НЛО»", when: "Екатеринбург · апрель", img: "/assets/img/spotted/events/nlo", t: "Три дня лекций и презентаций издательства в магазине, книги «НЛО» по специальным ценам.", u: "https://piotrovsky.store/reviews/gumanitarnyy-festival-nlo-v-piotrovskom-/" },
+      { h: "Выходные в городе", when: "Ельцин Центр · 28 июня", img: "/assets/img/spotted/events/vvg-june", t: "Ярмарка на стилобате Ельцин Центра. Идея формата моя, я собирал программу и книжную часть.", u: "https://yeltsin.ru/affair/yarmarka-na-stilobate-vyhodnye-v-gorode/" },
       { h: "«Толстой»", when: "Ясная Поляна · июль", img: "/assets/img/spotted/events/tolstoy", t: "Подборка книг о театре и о Толстых разных времён, на них манжеты фестиваля.", u: "https://tolstoyfestival.ru/" },
       { h: "ТАЙГАСТРО", when: "оба магазина · июль — август", img: "/assets/img/spotted/events/taigastro", t: "Подборка книг о гастрономии и Сибири, манжеты с QR-кодом фестиваля.", u: "https://rtvi.com/lifestyle/chto-posmotret-na-festivale-tajgastro-sobytiya-kulturnoj-programmy/" },
+      { h: "Выходные в городе. Люди делают город", when: "Ельцин Центр · 29 августа", img: "/assets/img/spotted/events/vvg-august", t: "Второй выпуск ярмарки: независимые магазины, локальные бренды, лекции и концерт.", u: "https://yeltsin.ru/affair/yarmarka-na-stilobate-vyhodnye-v-gorode-lyudi-delayut-gorod/" },
+      { h: "Журнал «Эксперт»", when: "с августа 2026", img: "/assets/img/spotted/events/expert", t: "Выбираем книги для журнала, на них выходят манжеты; совместные материалы.", u: "https://expert.ru/urban/vybor/knigi/chto-chitat-etoy-osenyu/" },
       { h: "Mental Health Film Festival", when: "Москва · октябрь", img: "/assets/img/spotted/events/mhff", t: "Совместный розыгрыш, общий рид-лист и рилс.", u: "https://mentalfilmfest.com/about" },
       { h: "Российский ресторанный фестиваль", when: "Екатеринбург · октябрь", img: "/assets/img/spotted/events/rrf", t: "Полка книг о еде, ресторанах и шефах, манжеты фестиваля.", u: "https://foodfestival.ru/about/" },
-      { h: "Журнал «Эксперт»", when: "с августа 2026", img: "/assets/img/spotted/events/expert", t: "Выбираем книги для журнала, на них выходят манжеты; совместные материалы.", u: "https://expert.ru/urban/vybor/knigi/chto-chitat-etoy-osenyu/" },
-      { h: "Т-Бизнес", when: "2026", img: "/assets/img/spotted/t-business/01", t: "Первая коммерческая коллаборация магазина.", u: "/spotted/t-business/" } ],
-    images: [
-      { src: "/assets/img/spotted/events/01", ratio: "3:2", w: "full", cap: "Московский «Пиотровский»" },
-      { src: "/assets/img/spotted/events/02", ratio: "3:2", w: "half", cap: "Московский «Пиотровский»" },
-      { src: "/assets/img/spotted/events/03", ratio: "3:2", w: "half", cap: "Московский «Пиотровский»" } ] },
+      { h: "Т-Бизнес", when: "2026", img: "/assets/img/spotted/t-business/01", t: "Первая коммерческая коллаборация магазина.", u: "/spotted/t-business/" } ] },
   { id: "shop", cat: "a", title: "Интернет-магазин целиком", year: "2023 — сейчас", ph: "16:10", cover: "/assets/img/spotted/shop/01-d", tags: "[С]",
     images: [
       { src: "/assets/img/spotted/shop/01-d", ratio: "16:10", w: "full", cap: "Главная" },
