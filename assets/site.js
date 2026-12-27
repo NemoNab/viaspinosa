@@ -121,7 +121,9 @@
   function gava(scope) {
     (scope || document).querySelectorAll("canvas.gava").forEach(function (cv) {
       if (cv._g) return; cv._g = 1;
-      var S = cv.width, cell = 2, N = S / cell, ctx = cv.getContext("2d");
+      /* data-n — точек по стороне, data-th — порог (как в «Зерне»); холст подгоняем под сетку */
+      var cell = +cv.getAttribute("data-cell") || 2, N = +cv.getAttribute("data-n") || cv.width / cell, TH = +cv.getAttribute("data-th") || .5;
+      cv.width = cv.height = N * cell; var S = cv.width, ctx = cv.getContext("2d");
       var cs = getComputedStyle(cv), m = cs.color.match(/[\d.]+/g), b = cs.backgroundColor.match(/[\d.]+/g);
       var F = m ? [+m[0], +m[1], +m[2]] : [242, 240, 234], B = b && (b.length < 4 || +b[3] > 0) ? [+b[0], +b[1], +b[2]] : null;
       function paint(mask, inC, f, bg) {
@@ -146,7 +148,7 @@
           L[i] = (d[i * 4] * .299 + d[i * 4 + 1] * .587 + d[i * 4 + 2] * .114) / 255;
         }
         for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
-          var k = y * N + x, v = L[k], q = v >= .5 ? 1 : 0, e = v - q; mask[k] = q;
+          var k = y * N + x, v = L[k], q = v >= TH ? 1 : 0, e = v - q; mask[k] = q;
           if (x + 1 < N) L[k + 1] += e * 7 / 16;
           if (y + 1 < N) { if (x > 0) L[k + N - 1] += e * 3 / 16; L[k + N] += e * 5 / 16; if (x + 1 < N) L[k + N + 1] += e / 16; }
         }

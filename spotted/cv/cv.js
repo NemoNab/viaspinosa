@@ -21,7 +21,7 @@
 
   /* шапка: имя и фраза, контакты */
   h.push('<header class="hero">');
-  h.push('<div class="lead">' + (C.photo ? '<canvas class="photo gava" data-print data-photo="' + esc(C.photo) + '" width="336" height="336" role="img" aria-label="' + esc(me.name || C.name) + '"></canvas>' : ''));
+  h.push('<div class="lead">' + (C.photo ? '<canvas class="photo gava" data-print data-photo="' + esc(C.photo) + '"' + (C.grain ? ' data-n="' + C.grain.n + '" data-cell="1" data-th="' + C.grain.th + '"' : '') + ' width="336" height="336" role="img" aria-label="' + esc(me.name || C.name) + '"></canvas>' : ''));
   h.push('<h1 class="name">' + esc(String(me.name || C.name).toLowerCase()) + '</h1></div>');
   h.push('<div class="side"><p class="pitch">' + tx(C.pitch) + '</p>');
   h.push('<div class="contacts">' +
