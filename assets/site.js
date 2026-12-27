@@ -29,7 +29,8 @@
   /* текст для вывода: язык + типографика + заглушки [в скобках] подчёркнуты пунктиром.
      Метки направлений вроде [PR] [Д] [А] [И] [О] остаются как есть. */
   function tx(v) {
-    return esc(nb(pick(v))).replace(/\[([^\]]*)\]/g, function (m, x) {
+    /* ссылки в тексте — markdown: [текст](https://…) */
+    return esc(nb(pick(v))).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\[([^\]]*)\](?!\()/g, function (m, x) {
       return /^(PR|Д|А|Т|Ш|И|О|С|К|Л|A|I|T|D|S|C|P)$/.test(x) ? m : '<span class="ph-t">' + x + '</span>';
     });
   }

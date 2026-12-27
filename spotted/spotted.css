@@ -95,3 +95,4 @@ a.entry:hover h3, a.entry:hover .meta i { color: var(--f); text-decoration: unde
 .pic { display: block; width: 100%; height: auto; object-fit: cover; background: var(--ph); }
 .demo-tag { font-weight: 400; color: var(--f); }
 .voice p + p { margin-top: 1em; }   /* «от себя» из нескольких абзацев */
+.voice a, .theses a { color: inherit; text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px; } .voice a:hover, .theses a:hover { color: var(--f); }
