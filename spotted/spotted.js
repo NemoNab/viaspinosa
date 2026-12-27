@@ -62,17 +62,19 @@
     g.push('<div class="ptitle"><a class="back" href="/spotted/#' + p.cat + '">← ' + esc(UI("все проекты")) + '</a><h1>' + V.title(p.title) + '</h1>' +
       (p.concept ? '<span class="tag concept">' + esc(UI("концепт, не внедрён")) + '</span>' : '') +
       (p.demo && /^\/spotted\/demo\//.test(p.demo) ? '<div class="pills" style="margin-top:22px"><a class="pill main" href="' + esc(p.demo) + '">' + esc(UI("демо")) + ' →</a></div>' : '') + '</div>');
-    g.push('<div class="pmeta"><div>' + esc(UI("Год")) + '<b>' + tx(p.year || "[год]") + '</b></div><div>' + esc(UI("Где")) + '<b>' + tx(p.where || "[где]") + '</b></div>' +
-      '<div>' + esc(UI("Роль")) + '<b>' + tx(p.role || "[роль]") + '</b></div><div>' + esc(UI("Направление")) + '<b>' + esc(p.tags || "") + '</b></div></div>');
+    g.push('<div class="pmeta"><div>' + esc(UI("Год")) + '<b>' + tx(p.year || "[год]") + '</b></div>' + (p.where === "" ? '' : '<div>' + esc(UI("Где")) + '<b>' + tx(p.where || "[где]") + '</b></div>') +
+      (p.role === "" ? '' : '<div>' + esc(UI("Роль")) + '<b>' + tx(p.role || "[роль]") + '</b></div>') + '<div>' + esc(UI("Направление")) + '<b>' + esc(p.tags || "") + '</b></div></div>');
     g.push('<div class="pbody"><div class="theses">');
-    [["Задача", p.task], ["Что я сделал", p.did], ["Результат", p.result]].forEach(function (t, n) {
+    /* кейс-рассказ: только «от себя», без задачи и результата — тезисы не показываем */
+    var story = !p.task && !p.did && !p.result && p.voice;
+    if (!story) [["Задача", p.task], ["Что я сделал", p.did], ["Результат", p.result]].forEach(function (t, n) {
       g.push('<div><div class="n">0' + (n + 1) + '</div><h3>' + esc(UI(t[0])) + '</h3><p>' + tx(t[1] || "[текст]") + '</p></div>');
     });
     /* ссылки на публикации: p.links = [{ t, u }] */
     var ln = (p.links || []).filter(function (l) { return l && V.safe(l.u); });
     if (ln.length) g.push('<div class="pills plinks">' + ln.map(function (l) { return '<a class="pill" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + tx(l.t || "публикация") + ' ↗</a>'; }).join("") + '</div>');
     /* необязательный блок от первого лица: если поле пустое, его нет */
-    if (p.voice) g.push('<div class="voice"><div class="n">04</div><h3>' + esc(UI("От себя")) + '</h3><p>' + tx(p.voice) + '</p></div>');
+    if (p.voice) g.push('<div class="voice"><div class="n">' + (story ? '01' : '04') + '</div><h3>' + esc(UI("От себя")) + '</h3>' + String(V.pick(p.voice)).split(/\n\s*\n/).map(function (x) { return '<p>' + tx(x) + '</p>'; }).join("") + '</div>');
     g.push('<div class="next">' + esc(UI("следующий проект")) + ': <a href="' + url(nx) + '">' + tx(nx.title) + ' →</a></div></div>');
     /* галерея: p.images = [{ src, ratio, cap }]; пока картинок нет — три плашки */
     var imgs = p.images && p.images.length ? p.images : [{ ratio: "3:2", label: "главная картинка 3:2" }, { ratio: "3:4", label: "картинка 3:4" }, { ratio: "1:1", label: "картинка 1:1" }];
