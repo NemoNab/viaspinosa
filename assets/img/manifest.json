@@ -134,6 +134,31 @@
   "ratio": 1.6,
   "w": 3200
  },
+ "/assets/img/spotted/events/01": {
+  "h": 4000,
+  "ratio": 1.5,
+  "w": 6000
+ },
+ "/assets/img/spotted/events/02": {
+  "h": 4000,
+  "ratio": 1.5,
+  "w": 6000
+ },
+ "/assets/img/spotted/events/03": {
+  "h": 4000,
+  "ratio": 1.5,
+  "w": 6000
+ },
+ "/assets/img/spotted/inventory/01": {
+  "h": 3943,
+  "ratio": 1.4999,
+  "w": 5914
+ },
+ "/assets/img/spotted/inventory/02": {
+  "h": 3937,
+  "ratio": 1.4999,
+  "w": 5905
+ },
  "/assets/img/spotted/pio-posters/00": {
   "h": 914,
   "ratio": 1.4004,
@@ -249,6 +274,16 @@
   "ratio": 1.3333,
   "w": 1280
  },
+ "/assets/img/spotted/preorders/01": {
+  "h": 4000,
+  "ratio": 1.5,
+  "w": 6000
+ },
+ "/assets/img/spotted/preorders/02": {
+  "h": 4000,
+  "ratio": 1.5,
+  "w": 6000
+ },
  "/assets/img/spotted/reports/01": {
   "h": 1800,
   "ratio": 1.6,
@@ -357,6 +392,16 @@
  "/assets/img/spotted/t-business/11": {
   "h": 2667,
   "ratio": 1.4998,
+  "w": 4000
+ },
+ "/assets/img/spotted/team/01": {
+  "h": 3947,
+  "ratio": 1.4999,
+  "w": 5920
+ },
+ "/assets/img/spotted/tech/01": {
+  "h": 6000,
+  "ratio": 0.6667,
   "w": 4000
  },
  "/assets/img/spotted/torzhishche/01": {
@@ -1013,5 +1058,13 @@
   "h": 1748,
   "ratio": 1.4188,
   "w": 2480
+ },
+ "/assets/img/spotted/pio-posters/12": {
+  "w": 1000,
+  "h": 714
+ },
+ "/assets/img/spotted/pio-posters/13": {
+  "w": 1024,
+  "h": 1024
  }
 }

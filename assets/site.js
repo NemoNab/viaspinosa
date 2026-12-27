@@ -91,6 +91,8 @@
     if (!src || typeof src !== "string" || !/^\/assets\/img\/[\w\/.-]+$/.test(src))
       return '<div class="ph" style="aspect-ratio:' + esc(ar) + '">' + esc(label || ratio || "") + '</div>';
     imgStyle();
+    /* гифка — как есть, без нарезки на размеры (анимация в webp выходит тяжелее исходника) */
+    if (/\.gif$/.test(src)) return '<img class="pic" src="' + src + '" alt="' + esc(nb(pick(alt)).replace(/[\[\]]/g, "")) + '" loading="lazy" decoding="async" onload="this.classList.add(\'ok\')" onerror="this.classList.add(\'ok\')" style="aspect-ratio:' + esc(ar) + '">';
     return '<img class="pic" src="' + src + '-800.webp" srcset="' + src + '-400.webp 400w, ' + src + '-800.webp 800w, ' + src + '-1600.webp 1600w" sizes="' + esc(sizes || "(max-width: 900px) 66vw, 50vw") + '"' +
       ' alt="' + esc(nb(pick(alt)).replace(/[\[\]]/g, "")) + '" loading="lazy" decoding="async" onload="this.classList.add(\'ok\')" onerror="this.classList.add(\'ok\')" style="aspect-ratio:' + esc(ar) + '">';
   }
