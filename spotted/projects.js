@@ -122,9 +122,7 @@ window.PROJECTS = [
       { src: "/assets/img/spotted/preorders/05", ratio: "640:413", w: "half", cap: "Юлия Папушина, «Мода в стране дефицита»" },
       { src: "/assets/img/spotted/preorders/06", ratio: "256:165", w: "half", cap: "Энни Джейкобсен, «Ядерная война. Сценарий»" },
       { src: "/assets/img/spotted/preorders/07", ratio: "256:165", w: "half", cap: "Екатерина Айгюн, «Дом вдали от дома»" },
-      { src: "/assets/img/spotted/preorders/08", ratio: "1280:959", w: "half", cap: "Г. Ф. Лавкрафт, «Избранные эссе»" },
-      { src: "/assets/img/spotted/preorders/01", ratio: "3:2", w: "half", cap: "Московский «Пиотровский»" },
-      { src: "/assets/img/spotted/preorders/02", ratio: "3:2", w: "half", cap: "Московский «Пиотровский»" } ] },
+      { src: "/assets/img/spotted/preorders/08", ratio: "1280:959", w: "half", cap: "Г. Ф. Лавкрафт, «Избранные эссе»" } ] },
 
   { id: "t-business", cat: "pr", title: "Интеграция Т-Бизнеса в «Пиотровском»", year: "2026", ph: "3:2", tags: "[Л]",
     line: "Первая коммерческая коллаборация магазина: книги-обложки Т-Бизнеса и встреча для предпринимателей",
