@@ -9,7 +9,7 @@ window.LIZA = {
      url — ссылка на файл .mp4 в Cloudflare R2 (или YouTube/Vimeo), poster — картинка до запуска */
   showreels: [
     { years: "2025–2026", url: "", poster: "", caption: "[подпись: что в шоуриле]" },
-    { years: "2021–2024", url: "https://media.viaspinosa.art/showreel-2021-2024.mp4", poster: "https://media.viaspinosa.art/showreel-2021-2024.jpg", caption: "[подпись: что в шоуриле]" }
+    { years: "2021–2024", url: "/assets/video/strangejell/showreel-2021-2024.mp4", poster: "/assets/video/strangejell/showreel-2021-2024.jpg", caption: "[подпись: что в шоуриле]" }
   ],
 
   /* направления: порядок планет и экраны /strangejell/<slug>/. kind у работы — одно из k; «рандом» — всё, что не попало в остальные */

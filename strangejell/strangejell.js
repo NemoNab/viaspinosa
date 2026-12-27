@@ -203,6 +203,8 @@
   }
   /* шоурил: видео грузится только по нажатию (preload="none") */
   function reels(box0) {
+    /* свои файлы с сайта тоже годятся (видео лежат рядом, на GitHub Pages) */
+    var safe = function (u) { return V.safe(u) || /^\/assets\/video\/[\w\/.-]+\.(mp4|jpg)$/.test(u || ""); };
     var box = box0.querySelector(".reelbox"); if (!box || !REELS.length) return;
     function show(n) {
       var x = REELS[n] || {}, u = x.url && safe(x.url) ? x.url : "", v;
