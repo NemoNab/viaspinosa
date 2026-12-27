@@ -114,6 +114,11 @@
   "ratio": 1.6,
   "w": 3200
  },
+ "/assets/img/spotted/pio-posters/00": {
+  "h": 914,
+  "ratio": 1.4004,
+  "w": 1280
+ },
  "/assets/img/spotted/pio-posters/01": {
   "h": 1280,
   "ratio": 0.7063,
@@ -135,9 +140,9 @@
   "w": 904
  },
  "/assets/img/spotted/pio-posters/05": {
-  "h": 914,
-  "ratio": 1.4004,
-  "w": 1280
+  "h": 1280,
+  "ratio": 0.7063,
+  "w": 904
  },
  "/assets/img/spotted/pio-posters/06": {
   "h": 1280,
