@@ -172,7 +172,7 @@ window.PROJECTS = [
       { h: "ТАЙГАСТРО", when: "оба магазина · июль — август", img: "/assets/img/spotted/events/taigastro", t: "Подборка книг о гастрономии и Сибири, манжеты с QR-кодом фестиваля.", u: "https://rtvi.com/lifestyle/chto-posmotret-na-festivale-tajgastro-sobytiya-kulturnoj-programmy/" },
       { h: "Mental Health Film Festival", when: "Москва · октябрь", img: "/assets/img/spotted/events/mhff", t: "Совместный розыгрыш, общий рид-лист и рилс.", u: "https://mentalfilmfest.com/about" },
       { h: "Российский ресторанный фестиваль", when: "Екатеринбург · октябрь", img: "/assets/img/spotted/events/rrf", t: "Полка книг о еде, ресторанах и шефах, манжеты фестиваля.", u: "https://foodfestival.ru/about/" },
-      { h: "Журнал «Эксперт»", when: "с августа 2026", img: "/assets/img/spotted/events/expert", t: "Выбираем книги для журнала, на них выходят манжеты; совместные материалы." },
+      { h: "Журнал «Эксперт»", when: "с августа 2026", img: "/assets/img/spotted/events/expert", t: "Выбираем книги для журнала, на них выходят манжеты; совместные материалы.", u: "https://expert.ru/urban/vybor/knigi/chto-chitat-etoy-osenyu/" },
       { h: "Т-Бизнес", when: "2026", img: "/assets/img/spotted/t-business/01", t: "Первая коммерческая коллаборация магазина.", u: "/spotted/t-business/" } ],
     images: [
       { src: "/assets/img/spotted/events/01", ratio: "3:2", w: "full", cap: "Московский «Пиотровский»" },
