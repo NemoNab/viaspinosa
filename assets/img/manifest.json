@@ -149,6 +149,11 @@
   "ratio": 1.5,
   "w": 6000
  },
+ "/assets/img/spotted/events/expert": {
+  "h": 930,
+  "ratio": 1.5,
+  "w": 1395
+ },
  "/assets/img/spotted/events/mhff": {
   "h": 959,
   "ratio": 1.3347,
@@ -311,6 +316,46 @@
   "h": 4000,
   "ratio": 1.5,
   "w": 6000
+ },
+ "/assets/img/spotted/preorders/03": {
+  "h": 825,
+  "ratio": 1.5515,
+  "w": 1280
+ },
+ "/assets/img/spotted/preorders/04": {
+  "h": 825,
+  "ratio": 1.5515,
+  "w": 1280
+ },
+ "/assets/img/spotted/preorders/05": {
+  "h": 826,
+  "ratio": 1.5496,
+  "w": 1280
+ },
+ "/assets/img/spotted/preorders/06": {
+  "h": 825,
+  "ratio": 1.5515,
+  "w": 1280
+ },
+ "/assets/img/spotted/preorders/07": {
+  "h": 825,
+  "ratio": 1.5515,
+  "w": 1280
+ },
+ "/assets/img/spotted/preorders/08": {
+  "h": 959,
+  "ratio": 1.3347,
+  "w": 1280
+ },
+ "/assets/img/spotted/preorders/pekin": {
+  "h": 1000,
+  "ratio": 1.4,
+  "w": 1400
+ },
+ "/assets/img/spotted/preorders/somnambuly": {
+  "h": 1000,
+  "ratio": 1.4,
+  "w": 1400
  },
  "/assets/img/spotted/reports/01": {
   "h": 1800,

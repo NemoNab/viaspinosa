@@ -112,11 +112,19 @@ window.PROJECTS = [
       { src: "/assets/img/spotted/po-krayam/10", ratio: "4:3", w: "half", cap: "2024" },
       { src: "/assets/img/spotted/po-krayam/11", ratio: "4:3", w: "half", cap: "2024" }
     ] },
-  { id: "preorders", cat: "pr", title: "Предзаказы", year: "2024 — сейчас", cover: "/assets/img/spotted/preorders/01", tags: "[Л] [С]",
+  { id: "preorders", cat: "pr", title: "Предзаказы", year: "2024 — сейчас", cover: "/assets/img/spotted/preorders/03", tags: "[Л] [С]",
     line: "[подпись]", where: "«Пиотровский»", role: "запуск без разработчиков, кросс-промо с издателями",
     images: [
-      { src: "/assets/img/spotted/preorders/01", ratio: "3:2", w: "full", cap: "Московский «Пиотровский»" },
-      { src: "/assets/img/spotted/preorders/02", ratio: "3:2", w: "full", cap: "Московский «Пиотровский»" } ] },
+      { video: "/assets/video/spotted/preorders/somnambuly.mp4", src: "/assets/img/spotted/preorders/somnambuly-800.webp", ratio: "7:5", w: "half", cap: "Кристофер Кларк, «Сомнамбулы. Как Европа пришла к войне 1914 года»" },
+      { video: "/assets/video/spotted/preorders/pekin.mp4", src: "/assets/img/spotted/preorders/pekin-800.webp", ratio: "7:5", w: "half", cap: "«Пекинские правила. Как Китай превратил свою экономику в оружие»" },
+      { src: "/assets/img/spotted/preorders/03", ratio: "256:165", w: "half", cap: "«Китайское искусство. 5000 лет истории»" },
+      { src: "/assets/img/spotted/preorders/04", ratio: "256:165", w: "half", cap: "Наталия Семенова, «Амбруаз Воллар. Открыватель талантов»" },
+      { src: "/assets/img/spotted/preorders/05", ratio: "640:413", w: "half", cap: "Юлия Папушина, «Мода в стране дефицита»" },
+      { src: "/assets/img/spotted/preorders/06", ratio: "256:165", w: "half", cap: "Энни Джейкобсен, «Ядерная война. Сценарий»" },
+      { src: "/assets/img/spotted/preorders/07", ratio: "256:165", w: "half", cap: "Екатерина Айгюн, «Дом вдали от дома»" },
+      { src: "/assets/img/spotted/preorders/08", ratio: "1280:959", w: "half", cap: "Г. Ф. Лавкрафт, «Избранные эссе»" },
+      { src: "/assets/img/spotted/preorders/01", ratio: "3:2", w: "half", cap: "Московский «Пиотровский»" },
+      { src: "/assets/img/spotted/preorders/02", ratio: "3:2", w: "half", cap: "Московский «Пиотровский»" } ] },
 
   { id: "t-business", cat: "pr", title: "Интеграция Т-Бизнеса в «Пиотровском»", year: "2026", ph: "3:2", tags: "[Л]",
     line: "Первая коммерческая коллаборация магазина: книги-обложки Т-Бизнеса и встреча для предпринимателей",
@@ -162,7 +170,7 @@ window.PROJECTS = [
       { h: "ТАЙГАСТРО", when: "оба магазина · июль — август", img: "/assets/img/spotted/events/taigastro", t: "Подборка книг о гастрономии и Сибири, манжеты с QR-кодом фестиваля.", u: "https://rtvi.com/lifestyle/chto-posmotret-na-festivale-tajgastro-sobytiya-kulturnoj-programmy/" },
       { h: "Mental Health Film Festival", when: "Москва · октябрь", img: "/assets/img/spotted/events/mhff", t: "Совместный розыгрыш, общий рид-лист и рилс.", u: "https://mentalfilmfest.com/about" },
       { h: "Российский ресторанный фестиваль", when: "Екатеринбург · октябрь", img: "/assets/img/spotted/events/rrf", t: "Полка книг о еде, ресторанах и шефах, манжеты фестиваля.", u: "https://foodfestival.ru/about/" },
-      { h: "Журнал «Эксперт»", when: "с августа 2026", t: "Выбираем книги для журнала, на них выходят манжеты; совместные материалы." },
+      { h: "Журнал «Эксперт»", when: "с августа 2026", img: "/assets/img/spotted/events/expert", t: "Выбираем книги для журнала, на них выходят манжеты; совместные материалы." },
       { h: "Т-Бизнес", when: "2026", img: "/assets/img/spotted/t-business/01", t: "Первая коммерческая коллаборация магазина.", u: "/spotted/t-business/" } ],
     images: [
       { src: "/assets/img/spotted/events/01", ratio: "3:2", w: "full", cap: "Московский «Пиотровский»" },
