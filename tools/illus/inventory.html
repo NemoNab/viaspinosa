@@ -1,0 +1,69 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<style>
+@font-face{font-family:JBM;src:url(/assets/fonts/jetbrains-mono-cyrillic-400-normal.woff2);font-weight:400;unicode-range:U+0400-04FF}
+@font-face{font-family:JBM;src:url(/assets/fonts/jetbrains-mono-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:JBM;src:url(/assets/fonts/jetbrains-mono-cyrillic-500-normal.woff2);font-weight:500;unicode-range:U+0400-04FF}
+@font-face{font-family:JBM;src:url(/assets/fonts/jetbrains-mono-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:On;src:url(/assets/fonts/onest-cyrillic-400-normal.woff2);font-weight:400;unicode-range:U+0400-04FF}
+@font-face{font-family:On;src:url(/assets/fonts/onest-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:On;src:url(/assets/fonts/onest-cyrillic-500-normal.woff2);font-weight:500;unicode-range:U+0400-04FF}
+@font-face{font-family:On;src:url(/assets/fonts/onest-latin-500-normal.woff2);font-weight:500}
+:root{--bg:#0d1017;--f:#f2f0ea;--t:#c9c6bf;--m:#8b8880;--dim:#4d4f55;--ln:#262a33;--a:#e3a857;--box:#151922}
+body{margin:0;background:#000;font-family:On}
+.s{position:relative;background:var(--bg);color:var(--f);overflow:hidden;margin-bottom:40px}
+.wide{width:1600px;height:800px}.sq{width:1000px;height:1000px}
+.z{transform:scale(1.449);transform-origin:0 0}.z .chat,.z>div{padding:44px 40px}
+.zi{transform:scale(1.351);transform-origin:0 0}
+.lab{font:400 18px/1.3 JBM;letter-spacing:.06em;text-transform:uppercase;color:var(--m)}
+.box{position:absolute;border:2px solid var(--f);border-radius:6px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.box b{font:500 64px/1 JBM;letter-spacing:-.04em}
+.box.s2 b{font-size:30px;letter-spacing:-.02em}
+.dash{border-style:dashed;border-color:var(--a);color:var(--a)}
+svg{position:absolute;inset:0}
+/* чат */
+.chat{position:absolute;inset:0;padding:70px 64px;display:flex;flex-direction:column;gap:26px}
+.hd{display:flex;align-items:center;gap:18px;padding-bottom:26px;border-bottom:2px solid var(--ln)}
+.av{width:64px;height:64px;border-radius:50%;background:var(--f);color:var(--bg);display:flex;align-items:center;justify-content:center;font:500 26px JBM}
+.hd .n{font:500 30px/1.1 JBM;letter-spacing:-.03em}.hd .st{font:400 18px JBM;color:var(--m);margin-top:6px}
+.msg{max-width:78%;padding:20px 26px;border-radius:22px;font:400 27px/1.42 On}
+.me{align-self:flex-end;background:var(--f);color:var(--bg);border-bottom-right-radius:6px}
+.bot{align-self:flex-start;background:var(--box);border:2px solid var(--ln);border-bottom-left-radius:6px;color:var(--t)}
+.bot strong{color:var(--f);font-weight:500}
+.k{font:400 22px/1.5 JBM;color:var(--m)}.k em{font-style:normal;color:var(--a)}
+.btns{display:flex;gap:14px;flex-wrap:wrap}.btn{border:2px solid var(--ln);border-radius:99px;padding:14px 22px;font:400 20px JBM;letter-spacing:.04em;text-transform:uppercase;color:var(--t)}
+/* таблица */
+table{border-collapse:collapse;width:100%;font:400 21px/1.3 JBM}
+th{font:400 16px JBM;letter-spacing:.06em;text-transform:uppercase;color:var(--m);text-align:left;padding:14px 12px;border-bottom:2px solid var(--ln)}
+td{padding:16px 12px;border-bottom:1px solid var(--ln);color:var(--t);white-space:nowrap}
+td.ok{color:var(--a)} td.f{color:var(--f)}
+</style>
+
+
+<div class="s" id="inv" style="width:1600px;height:1000px">
+ <div class="lab" style="position:absolute;left:64px;top:56px">инвентаризация срезами</div>
+ <div style="position:absolute;left:64px;top:120px;width:640px">
+  <div class="lab">было · 2020</div>
+  <div style="font:500 44px/1.15 JBM;letter-spacing:-.04em;margin:14px 0 26px">весь магазин за раз,<br>несколько недель</div>
+  <div id="g1" style="display:grid;grid-template-columns:repeat(12,1fr);gap:8px"></div>
+  <div class="lab" style="margin-top:18px"><span style="display:inline-block;width:14px;height:14px;background:#3a1f1f;border:2px solid #4d4f55;border-radius:2px;margin-right:8px;box-sizing:border-box;vertical-align:-2px"></span>расхождения остаются</div>
+ </div>
+ <div style="position:absolute;right:64px;top:120px;width:640px">
+  <div class="lab" style="color:var(--a)">стало · каждый месяц</div>
+  <div style="font:500 44px/1.15 JBM;letter-spacing:-.04em;margin:14px 0 26px">по срезу: поставщик<br>или категория</div>
+  <div id="g2" style="display:grid;grid-template-columns:repeat(12,1fr);gap:8px"></div>
+  <div class="lab" style="margin-top:18px;display:flex;gap:28px"><span><span style="display:inline-block;width:14px;height:14px;background:#e3a857;border-radius:2px;margin-right:8px"></span>срез этого месяца</span><span><span style="display:inline-block;width:14px;height:14px;background:#2a2e37;border:2px solid #4d4f55;border-radius:2px;margin-right:8px;box-sizing:border-box"></span>уже пересчитано</span></div>
+ </div>
+ <div style="position:absolute;left:64px;right:64px;bottom:64px;display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid var(--ln);padding-top:32px">
+  <div><div class="lab">расхождение остатков</div><div style="font:500 72px/1 JBM;letter-spacing:-.05em;margin-top:12px">13–15%</div></div>
+  <div style="font:400 48px JBM;color:var(--dim)">→</div>
+  <div><div class="lab">за год, без закрытия магазина</div><div style="font:500 72px/1 JBM;letter-spacing:-.05em;margin-top:12px;color:var(--a)">выровнено</div></div>
+  <div style="text-align:right"><div class="lab">отмены из-за отсутствия товара</div><div style="font:500 72px/1 JBM;letter-spacing:-.05em;margin-top:12px;color:var(--a)">в разы меньше</div></div>
+ </div>
+</div>
+<script>
+var g1=document.getElementById('g1'),g2=document.getElementById('g2');
+for(var i=0;i<72;i++){var a=document.createElement('div');a.style.cssText='aspect-ratio:1;border:2px solid #4d4f55;border-radius:3px;background:'+(i%7==3||i%11==5?'#3a1f1f':'transparent');g1.appendChild(a);
+ var b=document.createElement('div');var r=Math.floor(i/12),c=i%12;var on=(c==2||c==7)||(r==3);var done=(c<2&&r<3)||(c>8&&r>3);
+ b.style.cssText='aspect-ratio:1;border-radius:3px;border:2px solid '+(on?'#e3a857':'#4d4f55')+';background:'+(on?'#e3a857':done?'#2a2e37':'transparent');g2.appendChild(b);}
+</script>
+</html>
