@@ -402,6 +402,51 @@
   "ratio": 1.6,
   "w": 2880
  },
+ "/assets/img/spotted/site/01-sun": {
+  "h": 1350,
+  "ratio": 1.6,
+  "w": 2160
+ },
+ "/assets/img/spotted/site/02-home": {
+  "h": 1350,
+  "ratio": 1.6,
+  "w": 2160
+ },
+ "/assets/img/spotted/site/03-spotted": {
+  "h": 1350,
+  "ratio": 1.6,
+  "w": 2160
+ },
+ "/assets/img/spotted/site/04-case": {
+  "h": 1350,
+  "ratio": 1.6,
+  "w": 2160
+ },
+ "/assets/img/spotted/site/05-liza": {
+  "h": 1350,
+  "ratio": 1.6,
+  "w": 2160
+ },
+ "/assets/img/spotted/site/06-cv": {
+  "h": 1350,
+  "ratio": 1.6,
+  "w": 2160
+ },
+ "/assets/img/spotted/site/07-m-home": {
+  "h": 1688,
+  "ratio": 0.4621,
+  "w": 780
+ },
+ "/assets/img/spotted/site/08-m-spotted": {
+  "h": 1688,
+  "ratio": 0.4621,
+  "w": 780
+ },
+ "/assets/img/spotted/site/09-m-case": {
+  "h": 1688,
+  "ratio": 0.4621,
+  "w": 780
+ },
  "/assets/img/spotted/t-business/01": {
   "h": 2667,
   "ratio": 1.4998,
