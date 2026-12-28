@@ -467,6 +467,31 @@
   "ratio": 0.6667,
   "w": 4000
  },
+ "/assets/img/spotted/tech/bot": {
+  "h": 1000,
+  "ratio": 1.0,
+  "w": 1000
+ },
+ "/assets/img/spotted/tech/card": {
+  "h": 1000,
+  "ratio": 1.0,
+  "w": 1000
+ },
+ "/assets/img/spotted/tech/isbn": {
+  "h": 1000,
+  "ratio": 1.0,
+  "w": 1000
+ },
+ "/assets/img/spotted/tech/scheme": {
+  "h": 800,
+  "ratio": 2.0,
+  "w": 1600
+ },
+ "/assets/img/spotted/tech/talk": {
+  "h": 992,
+  "ratio": 1.0,
+  "w": 992
+ },
  "/assets/img/spotted/torzhishche/01": {
   "h": 4961,
   "ratio": 0.7071,

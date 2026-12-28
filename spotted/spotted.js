@@ -87,7 +87,7 @@
       var body = c.rows ? '<dl class="crows">' + c.rows.map(function (r) { return '<dt>' + esc(UI(r[0])) + '</dt><dd>' + tx(r[1] || "[" + r[0] + "]") + '</dd>'; }).join("") + '</dl>' : '<p>' + tx(c.t || "[что делали]") + '</p>';
       var ratio = c.big ? "2:1" : (side ? "1:1" : "4:5");
       return '<article class="card' + (c.big ? ' big' : '') + '">' + (c.img ? V.img(c.img, ratio, c.h, "", c.big ? "(max-width: 900px) 100vw, 60vw" : side ? "(max-width: 900px) 50vw, 30vw" : "(max-width: 900px) 50vw, 20vw") : '<div class="pic noimg"><span>' + tx(c.h) + '</span></div>') +
-        '<div class="cw">' + tx(c.when || "") + '</div><h3>' + (V.title ? V.title(c.h) : tx(c.h)) + '</h3>' + body +
+        '<div class="cw">' + tx(c.when || "") + '</div><h3>' + (V.title ? V.title(c.h) : tx(c.h)) + '</h3>' + body + (c.note ? '<div class="cnote">' + tx(c.note).split(/\n\s*\n/).map(function (x) { return '<p>' + x + '</p>'; }).join("") + '</div>' : '') +
         (link ? '<a class="cl" href="' + esc(c.u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(UI(c.ul || (ext ? "подробнее" : "кейс"))) + (ext ? ' ↗' : ' →') + '</a>' : '') + '</article>';
     }).join("") + '</div></div>');
     if (side) g.push(cardsHtml + '</div>');   /* закрываем .pbody */
