@@ -82,10 +82,13 @@
     var side = !!(p.cards && p.cards.length && !(p.images && p.images.length));
     /* карточки коллабораций: p.cards = [{ h, when, t, img, u }] — фото, название, когда, что делали, ссылка */
     var cardsHtml = !(p.cards && p.cards.length) ? '' : ('<div class="cards' + (side ? ' side' : '') + '"><div class="chd">' + esc(UI(p.cardsTitle || "коллаборации")) + '</div><div class="cgrid">' + p.cards.map(function (c) {
-      var link = c.u && (V.safe(c.u) || /^\/spotted\/[\w-]+\/$/.test(c.u)), ext = link && !/^\//.test(c.u);
-      return '<article class="card">' + (c.img ? V.img(c.img, side ? "1:1" : "4:5", c.h, "", side ? "(max-width: 900px) 50vw, 30vw" : "(max-width: 900px) 50vw, 20vw") : '<div class="pic noimg"><span>' + tx(c.h) + '</span></div>') +
-        '<div class="cw">' + tx(c.when || "") + '</div><h3>' + (V.title ? V.title(c.h) : tx(c.h)) + '</h3><p>' + tx(c.t || "[что делали]") + '</p>' +
-        (link ? '<a class="cl" href="' + esc(c.u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(UI(ext ? "подробнее" : "кейс")) + (ext ? ' ↗' : ' →') + '</a>' : '') + '</article>';
+      var link = c.u && (V.safe(c.u) || /^\/spotted\/[\w\/-]+\/$/.test(c.u)), ext = link && !/^\//.test(c.u);
+      /* c.big — карточка во всю ширину блока; c.rows = [[подпись, текст], …] — вместо одной строки t */
+      var body = c.rows ? '<dl class="crows">' + c.rows.map(function (r) { return '<dt>' + esc(UI(r[0])) + '</dt><dd>' + tx(r[1] || "[" + r[0] + "]") + '</dd>'; }).join("") + '</dl>' : '<p>' + tx(c.t || "[что делали]") + '</p>';
+      var ratio = c.big ? "2:1" : (side ? "1:1" : "4:5");
+      return '<article class="card' + (c.big ? ' big' : '') + '">' + (c.img ? V.img(c.img, ratio, c.h, "", c.big ? "(max-width: 900px) 100vw, 60vw" : side ? "(max-width: 900px) 50vw, 30vw" : "(max-width: 900px) 50vw, 20vw") : '<div class="pic noimg"><span>' + tx(c.h) + '</span></div>') +
+        '<div class="cw">' + tx(c.when || "") + '</div><h3>' + (V.title ? V.title(c.h) : tx(c.h)) + '</h3>' + body +
+        (link ? '<a class="cl" href="' + esc(c.u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(UI(c.ul || (ext ? "подробнее" : "кейс"))) + (ext ? ' ↗' : ' →') + '</a>' : '') + '</article>';
     }).join("") + '</div></div>');
     if (side) g.push(cardsHtml + '</div>');   /* закрываем .pbody */
     else {

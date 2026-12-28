@@ -120,3 +120,14 @@ a.entry:hover h3, a.entry:hover .meta i { color: var(--f); text-decoration: unde
 .cards.side .card .pic { aspect-ratio: 1 / 1; }
 .cards.side .card h3 { font-size: 22px; } .cards.side .card p { font-size: 16px; }
 @media (max-width: 900px) { .cards.side { grid-column: 1 / -1; } .cards.side .cgrid { grid-template-columns: 1fr 1fr; gap: 28px 12px; } .cards.side .card h3 { font-size: 18px; } .cards.side .card p { font-size: 15px; } }
+
+/* большая карточка и карточки с рядами «проблема / решение / итог» */
+.card.big { grid-column: 1 / -1; }
+.card.big .pic, .cards.side .card.big .pic { aspect-ratio: 2 / 1; }
+.cards.side .card.big h3 { font-size: 28px; }
+.crows { margin: 2px 0 0; display: grid; gap: 8px; }
+.crows dt { font: 400 11px/1.3 var(--mono); color: var(--m); text-transform: uppercase; letter-spacing: .06em; }
+.crows dd { margin: 0 0 4px; color: var(--t); font-size: 15px; line-height: 1.45; }
+.card.big .crows { grid-template-columns: repeat(3, 1fr); gap: 6px 24px; }
+.card.big .crows dt { grid-row: 1; } .card.big .crows dd { grid-row: 2; }
+@media (max-width: 900px) { .card.big .crows { grid-template-columns: 1fr; } .card.big .crows dt, .card.big .crows dd { grid-row: auto; } .cards.side .card.big h3 { font-size: 22px; } }
