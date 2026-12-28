@@ -141,3 +141,15 @@ a.entry:hover h3, a.entry:hover .meta i { color: var(--f); text-decoration: unde
 /* закреплённые кейсы: блок только на телефоне, в колонках на телефоне не повторяются */
 .col.pins { display: none; }
 @media (max-width: 900px) { .col.pins { display: flex; } .entry.pinned { display: none; } }
+
+/* левая и правая колонки едут вместе с экраном (на компьютере) */
+.col > .stick { display: flex; flex-direction: column; gap: 36px; }
+.col > .stick > .meta:first-child { margin-bottom: -20px; }
+@media (min-width: 901px) {
+  .col.profile > .stick, .col.side > .stick { position: sticky; top: 80px; max-height: calc(100vh - 100px); overflow-y: auto; scrollbar-width: none; }
+  .col.profile > .stick::-webkit-scrollbar, .col.side > .stick::-webkit-scrollbar { display: none; }
+}
+/* о себе */
+.about { display: flex; flex-direction: column; gap: 12px; }
+.about p { margin: 0; color: var(--t); }
+@media (max-width: 900px) { .col > .stick { gap: 28px; } }

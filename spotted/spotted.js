@@ -23,12 +23,15 @@
     var h = [draft, top("")];
     h.push('<div class="cols">');
     /* профиль */
-    h.push('<div class="col profile"><div><div class="meta">' + esc(UI("Профиль")) + '</div><h1>' + tx(me.name || "Сергей Потапов") + '</h1><p>' + tx(me.desc || "") + '</p></div>');
+    h.push('<div class="col profile"><div class="stick"><div><div class="meta">' + esc(UI("Профиль")) + '</div><h1>' + tx(me.name || "Сергей Потапов") + '</h1><p>' + tx(me.desc || "") + '</p></div>');
+    /* о себе от первого лица: window.ABOUT в projects.js, абзацы через пустую строку */
+    var ab = window.ABOUT ? (typeof window.ABOUT === "string" ? window.ABOUT : (window.ABOUT[V.lang] || window.ABOUT.ru)) : "";
+    if (ab) h.push('<div class="about">' + tx(ab).split(/\n\s*\n/).map(function (x) { return '<p>' + x + '</p>'; }).join("") + '</div>');
     if (stText) h.push('<div class="status">' + tx(stText) + '</div>');
     h.push('<div class="meta">' + tx(me.city || "") + '</div>');
     h.push('<div class="legend">' + (V.lang === "en" ? '<b>[S]</b> structure: processes, systems, automation<br><b>[C]</b> creative: design and images<br><b>[P]</b> people: PR, events, partnerships' : '<b>[С]</b> структура: процессы, системы, автоматизация<br><b>[К]</b> креатив: дизайн и картинки<br><b>[Л]</b> люди: пиар, события, партнёрства') + '</div>');
     h.push('<div class="pills">' + (safe(me.write) ? '<a class="pill main" href="' + esc(me.write) + '">' + esc(UI("написать")) + ' ↗</a>' : '') +
-      '<a class="pill" href="/spotted/cv/">CV</a></div></div>');
+      '<a class="pill" href="/spotted/cv/">CV</a></div></div></div>');
     /* одна карточка в списке; cls — доп. класс */
     function entry(p, cls) {
       var h = [];
@@ -50,11 +53,11 @@
       h.push('</div>');
     });
     /* канал и контакты */
-    h.push('<div class="col"><div class="meta">' + esc(UI("Канал и контакты")) + '</div>');
+    h.push('<div class="col side"><div class="stick"><div class="meta">' + esc(UI("Канал и контакты")) + '</div>');
     if (safe(me.channel)) h.push('<a class="entry" href="' + esc(me.channel) + '"><div class="meta"><i>' + esc(UI("незаметные слова")) + '</i></div><p>' + esc(UI("рефлексия и картинки")) + '</p><span class="tag">' + esc(me.channel.replace(/^https?:\/\//, "")) + ' ↗</span></a>');
     h.push('<div class="entry"><div class="meta">CV</div><p><a href="/spotted/cv/">' + esc(V.lang === "en" ? "structure, creative, people →" : "структура, креатив, люди →") + '</a></p></div>');
     h.push('<div class="entry"><div class="meta">' + esc(UI("Контакты")) + '</div><p>' + (safe(me.write) ? '<a href="' + esc(me.write) + '">Telegram ↗</a><br>' : '') + '<a href="mailto:spotted@viaspinosa.art">spotted@viaspinosa.art</a></p></div>');
-    h.push('</div></div>');
+    h.push('</div></div></div>');
     h.push('<div class="bottom"><a href="/">← viaspinosa.art</a><span>viaspinosa.art / spotted</span><span>' + P.length + ' ' + esc(UI("проектов")) + '</span></div>');
     root.innerHTML = h.join("");
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
