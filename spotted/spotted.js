@@ -29,14 +29,23 @@
     h.push('<div class="legend">' + (V.lang === "en" ? '<b>[S]</b> structure: processes, systems, automation<br><b>[C]</b> creative: design and images<br><b>[P]</b> people: PR, events, partnerships' : '<b>[С]</b> структура: процессы, системы, автоматизация<br><b>[К]</b> креатив: дизайн и картинки<br><b>[Л]</b> люди: пиар, события, партнёрства') + '</div>');
     h.push('<div class="pills">' + (safe(me.write) ? '<a class="pill main" href="' + esc(me.write) + '">' + esc(UI("написать")) + ' ↗</a>' : '') +
       '<a class="pill" href="/spotted/cv/">CV</a></div></div>');
+    /* одна карточка в списке; cls — доп. класс */
+    function entry(p, cls) {
+      var h = [];
+        if (p.short) { h.push('<div class="entry short' + (cls ? ' ' + cls : '') + '"><div class="meta"><i>' + tx(p.title) + '</i>' + (p.year ? ' / ' + esc(p.year) : '') + '</div><p>' + tx(p.line) + '</p><span class="tag">' + esc(p.tags || "") + '</span></div>'); return h.join(""); }
+        h.push('<a class="entry' + (cls ? ' ' + cls : '') + '" href="' + url(p) + '">' + (p.cover || p.ph ? V.img(p.cover, p.ph, p.title, null, "(max-width: 900px) 66vw, 20vw") : '') +
+          '<div class="meta"><i>' + tx(p.title) + '</i>' + (p.year ? ' / ' + esc(p.year) : '') + '</div>' +
+          '<p>' + tx(p.line) + '</p><span class="tag">' + esc(p.tags || "") + (p.demo ? ' · <b class="demo-tag">' + esc(UI("демо")) + '</b>' : '') + '</span></a>');
+      return h.join("");
+    }
+    /* закреплённые: на телефоне идут подряд в начале (p.pin = 1, 2, 3 — по порядку), в колонках на телефоне скрыты */
+    var PIN = P.filter(function (p) { return p.pin; }).sort(function (x, y) { return x.pin - y.pin; });
+    if (PIN.length) h.push('<div class="col pins"><div class="meta chead">' + esc(UI("главное")) + '</div>' + PIN.map(function (p) { return entry(p); }).join("") + '</div>');
     /* три колонки проектов */
     ["a", "d", "pr"].forEach(function (k) {
       h.push('<div class="col" id="' + k + '"><div class="meta chead">' + esc(CATS[k]) + '</div>');
       P.filter(function (p) { return p.cat === k; }).forEach(function (p) {
-        if (p.short) { h.push('<div class="entry short"><div class="meta"><i>' + tx(p.title) + '</i>' + (p.year ? ' / ' + esc(p.year) : '') + '</div><p>' + tx(p.line) + '</p><span class="tag">' + esc(p.tags || "") + '</span></div>'); return; }
-        h.push('<a class="entry" href="' + url(p) + '">' + (p.cover || p.ph ? V.img(p.cover, p.ph, p.title, null, "(max-width: 900px) 66vw, 20vw") : '') +
-          '<div class="meta"><i>' + tx(p.title) + '</i>' + (p.year ? ' / ' + esc(p.year) : '') + '</div>' +
-          '<p>' + tx(p.line) + '</p><span class="tag">' + esc(p.tags || "") + (p.demo ? ' · <b class="demo-tag">' + esc(UI("демо")) + '</b>' : '') + '</span></a>');
+        h.push(entry(p, p.pin ? "pinned" : ""));
       });
       h.push('</div>');
     });

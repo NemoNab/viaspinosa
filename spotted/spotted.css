@@ -137,3 +137,7 @@ a.entry:hover h3, a.entry:hover .meta i { color: var(--f); text-decoration: unde
 .cnote p { margin: 0; color: var(--f); font: 400 18px/1.5 var(--sans); max-width: 62ch; } .cnote p + p { margin-top: 1em; }
 .cnote a { color: inherit; }
 @media (max-width: 900px) { .cnote p { font-size: 16px; } }
+
+/* закреплённые кейсы: блок только на телефоне, в колонках на телефоне не повторяются */
+.col.pins { display: none; }
+@media (max-width: 900px) { .col.pins { display: flex; } .entry.pinned { display: none; } }

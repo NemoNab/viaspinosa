@@ -49,7 +49,7 @@ window.PROJECTS = [
       { src: "/assets/img/spotted/pio-posters/11", ratio: "256:181", w: "full", cap: "Обложка дайджеста «Пиотровского»" },
       { src: "/assets/img/spotted/pio-posters/12.gif", ratio: "500:357", w: "half", cap: "VODKA-post" },
       { src: "/assets/img/spotted/pio-posters/13.gif", ratio: "1:1", w: "half", cap: "Viktoria" } ] },
-  { id: "torzhishche", cat: "d", title: "«ТОРЖИЩЕ»", year: "2026 — сейчас", ph: "3508:4961", cover: "/assets/img/spotted/torzhishche/02", tags: "[К] [Л]",
+  { id: "torzhishche", pin: 3, cat: "d", title: "«ТОРЖИЩЕ»", year: "2026 — сейчас", ph: "3508:4961", cover: "/assets/img/spotted/torzhishche/02", tags: "[К] [Л]",
     images: [
       { src: "/assets/img/spotted/torzhishche/01", ratio: "3508:4961", w: "half", cap: "Март, первое «ТОРЖИЩЕ»" },
       { src: "/assets/img/spotted/torzhishche/02", ratio: "3508:4961", w: "half", cap: "Май" },
@@ -88,7 +88,7 @@ window.PROJECTS = [
       { src: "/assets/img/spotted/site/08-m-spotted", ratio: "195:422", w: "third", cap: "Раздел на телефоне" },
       { src: "/assets/img/spotted/site/09-m-case", ratio: "195:422", w: "third", cap: "Кейс на телефоне" } ] },
 
-  { id: "veranda", cat: "pr", title: "Фестиваль «Веранда»", year: "2025, 2026", ph: "3:2", tags: "[Л]",
+  { id: "veranda", pin: 2, cat: "pr", title: "Фестиваль «Веранда»", year: "2025, 2026", ph: "3:2", tags: "[Л]",
     line: "Фестиваль «Альпины» в атриуме Ельцин Центра — два года подряд с рекордом", where: "Ельцин Центр, Екатеринбург",
     role: "программа, площадка и техника, местное промо, работа с Ельцин Центром и PR-подрядчиками",
     task: "Провести в Екатеринбурге «Веранду» — книжный фестиваль издательства «Альпина».",
@@ -201,7 +201,7 @@ window.PROJECTS = [
       { h: "Mental Health Film Festival", when: "Москва · октябрь", img: "/assets/img/spotted/events/mhff", t: "Совместный розыгрыш, общий рид-лист и рилс.", u: "https://mentalfilmfest.com/about" },
       { h: "Российский ресторанный фестиваль", when: "Екатеринбург · октябрь", img: "/assets/img/spotted/events/rrf", t: "Полка книг о еде, ресторанах и шефах, манжеты фестиваля.", u: "https://foodfestival.ru/about/" },
       { h: "Т-Бизнес", when: "2026", img: "/assets/img/spotted/t-business/01", t: "Первая коммерческая коллаборация магазина.", u: "/spotted/t-business/" } ] },
-  { id: "shop", cat: "a", title: "Интернет-магазин целиком", year: "2023 — сейчас", ph: "16:10", cover: "/assets/img/spotted/shop/01-d", tags: "[С]",
+  { id: "shop", pin: 1, cat: "a", title: "Интернет-магазин целиком", year: "2023 — сейчас", ph: "16:10", cover: "/assets/img/spotted/shop/01-d", tags: "[С]",
     images: [
       { src: "/assets/img/spotted/shop/01-d", ratio: "16:10", w: "full", cap: "Главная" },
       { src: "/assets/img/spotted/shop/02-d", ratio: "16:10", w: "half", cap: "Карточка книги" },
