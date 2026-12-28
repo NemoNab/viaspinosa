@@ -227,7 +227,7 @@ window.PROJECTS = [
     images: [
       { src: "/assets/img/spotted/reports/01", ratio: "16:10", w: "full", href: "/spotted/demo/report/", cap: "Демо панели на выдуманных данных: нажмите, чтобы открыть и потрогать" },
       { src: "/assets/img/spotted/reports/02", ratio: "16:10", w: "full", href: "/spotted/demo/report/", cap: "Поиск по книге, города, доставка и оплата" } ] },
-  { id: "tech", cat: "a", title: "Техника по мелочи", year: "2023 — сейчас", ph: "2:3", cover: "/assets/img/spotted/tech/01", tags: "[С]",
+  { id: "tech", cat: "a", title: "Технические проблемы и их решения", year: "2023 — сейчас", ph: "2:3", cover: "/assets/img/spotted/tech/01", tags: "[С]",
     line: "Боты, скрипты и обходные схемы — по строке на каждый", where: "", role: "",
     points: [
       { h: "Бот для накладных", t: "Telegram-бот на сервере ищет накладные ТОРГ-12 по части названия книги. Python, aiogram." },
