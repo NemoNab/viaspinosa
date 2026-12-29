@@ -165,7 +165,7 @@ window.PROJECTS = [
       { src: "/assets/img/spotted/t-business/03", ratio: "3:2", w: "half", cap: "фото: Вадим Поляков" },
       { src: "/assets/img/spotted/t-business/04", ratio: "3:2", w: "half", cap: "фото: Вадим Поляков" },
       { src: "/assets/img/spotted/t-business/05", ratio: "3:2", w: "half", cap: "фото: Вадим Поляков" },
-      { src: "/assets/img/spotted/t-business/06", ratio: "3:2", w: "full", cap: "Книжный клуб с Сообществом изионистов, фото: Вадим Поляков" },
+      { src: "/assets/img/spotted/t-business/06", ratio: "3:2", w: "full", cap: "Книжный клуб с «Сообществом изионистов», фото: Вадим Поляков" },
       { src: "/assets/img/spotted/t-business/07", ratio: "3:2", w: "half", cap: "фото: Вадим Поляков" },
       { src: "/assets/img/spotted/t-business/08", ratio: "3:2", w: "half", cap: "фото: Вадим Поляков" },
       { src: "/assets/img/spotted/t-business/09", ratio: "3:2", w: "third", cap: "фото: Вадим Поляков" },
